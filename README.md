@@ -1,6 +1,6 @@
 # Backend and Frontend Template
 
-Latest version: https://git.chalmers.se/courses/dit342/group-00-web
+Latest version: <https://git.chalmers.se/courses/dit342/group-00-web>
 
 This template refers to itself as `group-00-web`. In your project, use your group number in place of `00`.
 
@@ -25,11 +25,11 @@ You can also use alternative tools if you know how to configure them (e.g., Fire
     * `git config --global user.email "email@example.com"` => check `git config --global user.email`
   * > **Windows users**: We recommend to use the [Git Bash](https://www.atlassian.com/git/tutorials/git-bash) shell from your Git installation or the Bash shell from the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to run all shell commands for this project.
 * [Chalmers GitLab](https://git.chalmers.se/) => Login with your **Chalmers CID** choosing "Sign in with" **Chalmers Login**. (contact [support@chalmers.se](mailto:support@chalmers.se) if you don't have one)
-  * DIT342 course group: https://git.chalmers.se/courses/dit342
+  * DIT342 course group: <https://git.chalmers.se/courses/dit342>
   * [Setup SSH key with Gitlab](https://docs.gitlab.com/ee/ssh/)
     * Create an SSH key pair `ssh-keygen -t ed25519 -C "email@example.com"` (skip if you already have one)
-    * Add your public SSH key to your Gitlab profile under https://git.chalmers.se/profile/keys
-    * Make sure the email you use to commit is registered under https://git.chalmers.se/profile/emails
+    * Add your public SSH key to your Gitlab profile under <https://git.chalmers.se/profile/keys>
+    * Make sure the email you use to commit is registered under <https://git.chalmers.se/profile/emails>
   * Checkout the [Backend-Frontend](https://git.chalmers.se/courses/dit342/group-00-web) template `git clone git@git.chalmers.se:courses/dit342/group-00-web.git`
 * [Server Requirements](./server/README.md#Requirements)
 * [Client Requirements](./client/README.md#Requirements)
@@ -62,12 +62,14 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
+The system provides a platform for readers to stay up-to-date with the book(ish) community, discover new books, review them and manage their reading lists. It allows them to share their thoughts with like-minded individuals in a space that contains all book genres and ensures a new discovery for everyone.
 
 ### Pages
 
-* Home: 1-3 sentences describing what the page displays and what a user can do
-* Shopping cart: ...
+* The <em>Home page</em> should include a searching function (both for lists and books), keep up with the best-sellers of the moment and follow-up with their friends and other users.
+* The <em>Profile page</em> should include the user information (i.e., profile picture, username, bio, statistics), their current read, and reading lists (either public or private). All of these elements should include the option to edit/update.
+* <em>Book pages:</em> each book should have its own page, which should include their reviews, rating, author and other books from the same series.
+* <em>Author Page:</em> each author should have their own page, including their books and a summarized biography.
 
 ### Entity-Relationship (ER) Diagram
 
