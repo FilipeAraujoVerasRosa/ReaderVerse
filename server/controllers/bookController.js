@@ -3,7 +3,7 @@ const router = express.Router();
 var mongoose = require("mongoose");
 const Book = require("../models/Books");
 
-const postBook = async function (req, res) {
+const registerBook = async function (req, res) {
 
     var book = new Book(req.body);
     await book.save();
@@ -30,7 +30,7 @@ const deleteBooks = async function (req, res) {
 
 
 module.exports = {
-    postBook,
+    registerBook,
     getBooks,
     deleteBooks,
 };
