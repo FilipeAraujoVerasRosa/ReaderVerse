@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 var mongoose = require("mongoose");
-const Book = require("../models/Books");
+const Book = require("../models/book");
 
 const registerBook = async function (req, res) {
 
