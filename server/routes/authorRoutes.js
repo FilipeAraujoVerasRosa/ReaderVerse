@@ -2,16 +2,17 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  getAllAuthors,
-  getAuthorById,
-  createAuthor,
-  updateAuthor,
-  deleteAuthor,
-  getBooksByAuthor
+    getAllAuthors,
+    getAuthorById,
+    createAuthor,
+    updateAuthor,
+    deleteAuthor,
+    getBooksByAuthor,
+    deleteAllAuthors
 } = require('../controllers/authorController');
 
 
-
+router.delete('/', deleteAllAuthors)
 router.get('/', getAllAuthors);              
 router.get('/:id', getAuthorById);          
 router.post('/', createAuthor);              
