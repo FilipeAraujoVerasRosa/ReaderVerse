@@ -12,10 +12,25 @@ var userSchema = new Schema({
         type: String,
         required: true
     },
-    id: {
-        type: Number,
+
+    email: {
+        type: String,
         required: true,
         unique: true
+    },
+
+    name: {
+        type: String,
+        required: true
+    },
+
+    followers: {
+        type: Number,
+        required: true
+    },
+
+    bio: {
+        type: String
     }
 
 });

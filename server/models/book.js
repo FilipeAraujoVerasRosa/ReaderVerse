@@ -19,6 +19,6 @@ var bookSchema = new Schema({
 
 });
 
-var Book = mongoose.model("book", bookSchema)
+var Book = mongoose.model("books", bookSchema);
 
 module.exports = Book;
