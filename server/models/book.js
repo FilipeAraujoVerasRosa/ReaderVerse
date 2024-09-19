@@ -8,8 +8,9 @@ var bookSchema = new Schema({
         required: true,
     },
     author: {
-        type: String,
-        required: true,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Author', // Reference to the Author model
+        required: true
     },
     isbn: {
         type: Number,
