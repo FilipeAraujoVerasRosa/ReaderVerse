@@ -7,11 +7,13 @@ var bookSchema = new Schema({
         type: String,
         required: true,
     },
-    author: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Author', // Reference to the Author model
+
+    authors: [{
+        type: Schema.Types.ObjectId,
+        ref: 'author', // Reference to the Author model
         required: true
-    },
+    }],
+
     isbn: {
         type: Number,
         required: true,
@@ -20,6 +22,6 @@ var bookSchema = new Schema({
 
 });
 
-var Book = mongoose.model("books", bookSchema);
+var Book = mongoose.model("book", bookSchema);
 
 module.exports = Book;

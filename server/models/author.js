@@ -22,11 +22,10 @@ var authorSchema = new Schema({
         required: true
     },
 
-    id: {
-        type: Number,
-        required: true,
-        unique: true
-    }
+    books: [{
+        type: Schema.Types.ObjectId,
+        ref: 'book' 
+    }]
 // What about image?
     
 });
