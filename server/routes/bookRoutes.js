@@ -1,22 +1,22 @@
 const express = require("express");
 const router = express.Router();
 const {
-    registerBook,
-    getBooks,
-    deleteBooks,
-    getBook,
+    createBook,
+    getAllBooks,
+    deleteAllBooks,
+    getBookById,
     deleteBook,
-    putBook,
+    updateBook,
     patchBook
 } = require('../controllers/bookController');
 
-router.post("/", registerBook);
-router.get("/", getBooks);
-router.delete("/", deleteBooks);
+router.post("/", createBook);
+router.get("/", getAllBooks);
+router.delete("/", deleteAllBooks);
 
-router.get("/:isbn", getBook);
+router.get("/:isbn", getBookById);
 router.delete("/:isbn", deleteBook);
-router.put("/:isbn", putBook);
+router.put("/:isbn", updateBook);
 router.patch("/:isbn", patchBook);
 
 module.exports = router;

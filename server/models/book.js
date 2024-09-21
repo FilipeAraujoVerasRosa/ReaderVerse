@@ -8,7 +8,7 @@ var bookSchema = new Schema({
         required: true,
     },
     author: {
-        type: mongoose.Schema.Types.ObjectId,
+        type: mongoose.Schema.Types.Number,
         ref: 'Author', // Reference to the Author model
         required: true
     },
@@ -16,6 +16,14 @@ var bookSchema = new Schema({
         type: Number,
         required: true,
         unique: true,
+    },
+    genre: {
+        type: [String],
+        required: true,
+    },
+    publication_date: {
+        type: Date,
+        required: true
     }
 
 });
