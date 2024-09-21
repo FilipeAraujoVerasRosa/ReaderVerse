@@ -10,7 +10,7 @@ var bookSchema = new Schema({
 
     authors: [{
         type: Schema.Types.ObjectId,
-        ref: 'author', // Reference to the Author model
+        ref: 'author', 
         required: true
     }],
 
@@ -18,6 +18,14 @@ var bookSchema = new Schema({
         type: Number,
         required: true,
         unique: true,
+    },
+    genre: {
+        type: [String],
+        required: true,
+    },
+    publication_date: {
+        type: Date,
+        required: true
     }
 
 });

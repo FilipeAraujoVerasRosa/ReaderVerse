@@ -3,96 +3,131 @@ const router = express.Router();
 var mongoose = require("mongoose");
 const Book = require("../models/book");
 
-const registerBook = async function (req, res) {
+const createBook = async function (req, res) {
+    try {
+        const book = new Book(req.body);
+        await book.save();
+        console.log("Saved");
+        res.status(201).json(book);
 
-    var book = new Book(req.body);
-    await book.save();
-    console.log("Saved");
-
-    res.status(201).json(book);
-
-};
-
-const getBooks = async function (req, res) {
-
-    var books = await Book.find();
-    res.json({ "Books": books });
-
-};
-
-
-const deleteBooks = async function (req, res) {
-
-    var result = await Book.deleteMany({});
-    res.json({ "message": "All books deleted" });
-
-};
-
-const getBook = async function (req, res) {
-
-    var isbn = req.params.isbn;
-    var book = await Book.findOne({ "isbn": isbn });
-
-    if (!book) {
-        return res.status(404).json({ "message": "Book not found" });
+    } catch (err) {
+        res.status(500).json({ message: 'Error creating book', error: err });
     }
 
-    res.json(book);
+};
 
+const getAllBooks = async function (req, res) {
+    try {
+        const books = await Book.find();
+        res.status(200).json({ "Books": books });
+
+    } catch (err) {
+        res.status(500), json({ message: 'Error fecthing books', error: err });
+    }
+};
+
+const deleteAllBooks = async function (req, res) {
+    try {
+        const result = await Book.deleteMany({});
+
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ message: 'No books found to delete' });
+        }
+
+        res.status(200).json({ "message": 'All books deleted successfully' });
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error deleting books', error: err });
+    }
+};
+
+const getBookById = async function (req, res) {
+    try {
+        const isbn = req.params.isbn;
+        const book = await Book.findOne({ "isbn": isbn });
+
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        res.status(200).json(book);
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error fetching book', error: err });
+    }
 };
 
 const deleteBook = async function (req, res) {
-    var isbn = req.params.isbn;
-    var book = await Book.findOneAndDelete({ "isbn": isbn });
+    try {
+        const isbn = req.params.isbn;
+        const deletedBook = await Book.findOneAndDelete({ "isbn": isbn });
 
-    if (!book) {
-        return res.status(404).json({ "message": "Book not found" });
+        if (!deletedBook) {
+            return res.status(404).json({ "message": "Book not found" });
+        }
+
+        res.status(200).json(deletedBook);
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error deleting book', error: err });
     }
+};
 
-    res.json(book);
+const updateBook = async function (req, res) {
+    try {
+        const isbn = req.params.isbn;
+        const updatedBook = await Book.findOne({ "isbn": isbn });
+
+        if (!updatedBook) {
+            res.status(404).json({ message: 'Book not found', error: err });
+        }
+
+        updatedBook.name = req.body.name;
+        updatedBook.author = req.body.author;
+        updatedBook.isbn = req.body.isbn;
+        updatedBook.genre = req.body.genre;
+        updatedBook.publication_date = req.body.publication_date;
+
+        await updatedBook.save();
+        res.status(200).json(updatedBook);
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error updating book', error: err });
+    }
+};
+
+const patchBook = async function (req, res) {
+    try {
+
+        const isbn = req.params.isbn;
+        const updatedBook = await Book.findOne({ "isbn": isbn });
+
+        if (!updatedBook) {
+            return res.status(404).json({ "message": "Book not found" });
+        }
+
+        updatedBook.name = (req.body.name || updatedBook.name);
+        updatedBook.author = (req.body.author || updatedBook.author);
+        updatedBook.isbn = (req.body.isbn || updatedBook.isbn);
+        updatedBook.genre = (req.body.genre || updatedBook.genre);
+        updatedBook.publication_date = (req.body.publication_date || updatedBook.publication_date);
 
 
+        await updatedBook.save();
+        res.status(200).json(updatedBook);
+
+    } catch (err) {
+        res.status(500), json({ message: 'Error updating book', error: err });
+    }
 };
 
 
-const putBook = async function (req, res) {
-    var isbn = req.params.isbn;
-    var book = await Book.findOne({ "isbn": isbn });
-
-    if (!book) {
-        return res.status(404).json({ "message": "Book not found" });
-    }
-
-    book.author = req.body.author;
-    book.name = req.body.name;
-    book.isbn = req.body.isbn;
-
-    await book.save();
-    res.json(book);
-}
-
-const patchBook = async function (req, res) {
-    var isbn = req.params.isbn;
-    var book = await Book.findOne({ "isbn": isbn });
-
-    if (!book) {
-        return res.status(404).json({ "message": "Book not found" });
-    }
-
-    book.name = (req.body.name || book.name);
-    book.author = (req.body.author || book.author);
-
-    await book.save();
-    res.json(book);
-}
-
-
 module.exports = {
-    registerBook,
-    getBooks,
-    deleteBooks,
-    getBook,
+    createBook,
+    getAllBooks,
+    deleteAllBooks,
+    getBookById,
     deleteBook,
-    putBook,
+    updateBook,
     patchBook
 };

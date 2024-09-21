@@ -3,96 +3,122 @@ const router = express.Router();
 var mongoose = require("mongoose");
 const User = require("../models/user");
 
-const registerUser = async function (req, res) {
+const createUser = async function (req, res) {
 
-    var user = new User(req.body);
-    await user.save();
-    console.log("Saved");
-
-    res.status(201).json(user);
-
-};
-
-const getUsers = async function (req, res) {
-
-    var users = await User.find();
-    res.json({ "Users": users });
-
-};
-
-
-const deleteUsers = async function (req, res) {
-
-    var result = await User.deleteMany({});
-    res.json({ "message": "All users deleted" });
-
-};
-
-const getUser = async function (req, res) {
-    var username = req.params.username;
-    var user = await User.findOne(username);
-
-    if (!user) {
-        res.status(404).json({ "message": "Book not found" });
+    try {
+        var newUser = new User(req.body);
+        await newUser.save();
+        console.log("Saved");
+        res.status(201).json(newUser);
+    } catch (err) {
+        res.status(500).json({ message: 'Error creating user', error: err });
     }
 
-    res.json(user);
+};
+
+const getAllUsers = async function (req, res) {
+    try {
+        var users = await User.find();
+        res.status(200).json({ "Users": users });
+    } catch (err) {
+        res.status(500).json({ message: 'Error fetching authors', error: err });
+    }
+};
+
+
+const deleteAllUsers = async function (req, res) {
+    try {
+        const result = await User.deleteMany({});
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ message: 'No users found to delete' });
+        }
+        res.status(200).json({ message: 'All users deleted successfully' });
+    } catch (err) {
+        res.status(500).json({ message: 'Error deleting authors', error: err });
+    }
+};
+
+const getUserById = async function (req, res) {
+    try {
+        const username = req.params.username;
+        var user = await User.findOne(username);
+        if (!user) {
+            res.status(404).json({ message: "User not found" });
+        }
+        res.status(200).json(user);
+    } catch (err) {
+        res.status(500).json({ message: 'Error fetching user', error: err });
+    }
 }
 
 const deleteUser = async function (req, res) {
-    var username = req.params.username;
-    var user = await User.findOneAndDelete(username);
-
-    res.json(user);
+    try {
+        const username = req.params.username;
+        var deletedUser = await User.findOneAndDelete(username);
+        if (!deletedUser) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.json(deletedUser);
+    } catch (err) {
+        res.status(500).json({ message: 'Error fetching user', error: err });
+    }
 };
 
-const putUser = async function (req, res) {
-    var username = req.params.username;
-    var user = await User.findOne(username);
+const updatedUser = async function (req, res) {
+    try {
+        var username = req.params.username;
+        var updatedUser = await User.findOne(username);
 
-    if (!user) {
-        return res.status(404).json({ "message": "User not found" });
+        if (!updatedUser) {
+            return res.status(404).json({ message: 'User not found' });
 
+        }
+
+        updatedUser.username = req.body.username;
+        updatedUser.password = req.body.password;
+        updatedUser.email = req.body.email;
+        updatedUser.name = req.body.name;
+        updatedUser.followers = req.body.followers;
+        updatedUser.bio = req.body.bio;
+
+        await updatedUser.save();
+        res.status(200).json(updatedUser);
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error updating user', error: err });
     }
-
-    user.username = req.body.username;
-    user.password = req.body.password;
-    user.email = req.body.email;
-    user.name = req.body.name;
-    user.followers = req.body.followers;
-    user.bio = req.body.bio;
-
-    await user.save();
-    res.json(user);
-
 };
 
 const patchUser = async function (req, res) {
-    var username = req.params.username;
-    var user = await User.findOne(username);
+    try {
+        const username = req.params.username;
+        var user = await User.findOne(username);
 
-    if (!user) {
-        return res.status(404).json({ "message": "User not found" });
+        if (!user) {
+            return res.status(404).json({ "message": "User not found" });
+        }
 
+        user.username = (req.body.username || user.username);
+        user.password = (req.body.password || user.password);
+        user.email = (req.body.email || user.email);
+        user.name = (req.body.name || user.name);
+        user.followers = (req.body.followers || user.followers);
+        user.bio = (req.body.bio || user.bio);
+
+        await user.save();
+        res.status(200).json(user);
+
+    } catch (err) {
+        res.status(500).json({ message: 'Error updating user', error: err });
     }
-
-    user.username = (req.body.username || user.username);
-    user.password = (req.body.password || user.password);
-    user.email = (req.body.email || user.email);
-    user.name = (req.body.name || user.name);
-    user.followers = (req.body.followers || user.followers);
-    user.bio = (req.body.bio || user.bio);
-
-    await user.save();
-    res.json(user);
 };
 
 module.exports = {
-    registerUser,
-    getUsers,
-    deleteUsers,
-    getUser,
+    createUser,
+    getAllUsers,
+    deleteAllUsers,
+    getUserById,
     deleteUser,
-    putUser,
+    updatedUser,
     patchUser
 };
