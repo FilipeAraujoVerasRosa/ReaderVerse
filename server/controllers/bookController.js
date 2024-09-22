@@ -44,7 +44,7 @@ const deleteAllBooks = async function (req, res) {
 const getBookById = async function (req, res) {
     try {
         const isbn = req.params.isbn;
-        const book = await Book.findOne({ "isbn": isbn });
+        const book = await Book.findOne({ "isbn": isbn }).populate('authors', 'fullname');
 
         if (!book) {
             return res.status(404).json({ message: 'Book not found' });
