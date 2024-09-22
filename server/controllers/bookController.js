@@ -18,11 +18,37 @@ const createBook = async function (req, res) {
 
 const getAllBooks = async function (req, res) {
     try {
-        const books = await Book.find();
+
+        const {sort, fields, page=1, limit=6, ...filters} = req.query;
+        //filter query
+        let query = Book.find(filters);
+
+        query.populate("authors", "fullname");
+
+        //use filtered query and sort it
+        if (sort){
+            const sortBy = req.query.sort.split(',').join(' ');
+            query = query.sort(sortBy);
+        } else {
+            query = query.sort("createdAt");
+        }
+
+        //use sorted query and select its fields
+        if (fields) {
+            const chosenFields = req.query.fields.split(',').join(' '); 
+            query = query.select(chosenFields); 
+        } else {
+            query = query.select('-__v'); 
+        }
+
+        //paginate and retrive books
+        const skip = (parseInt(page) - 1) * parseInt(limit);
+        const books = await query.skip(skip).limit(parseInt(limit));
+
         res.status(200).json({ "Books": books });
 
     } catch (err) {
-        res.status(500), json({ message: 'Error fecthing books', error: err });
+        res.status(500).json({ message: 'Error fecthing books', error: err });
     }
 };
 
@@ -44,7 +70,7 @@ const deleteAllBooks = async function (req, res) {
 const getBookById = async function (req, res) {
     try {
         const isbn = req.params.isbn;
-        const book = await Book.findOne({ "isbn": isbn }).populate('authors', 'fullname');
+        const book = await Book.findOne({ "isbn": isbn }).populate('authors', 'fullname').exec();
 
         if (!book) {
             return res.status(404).json({ message: 'Book not found' });
@@ -120,7 +146,6 @@ const patchBook = async function (req, res) {
         res.status(500), json({ message: 'Error updating book', error: err });
     }
 };
-
 
 module.exports = {
     createBook,
