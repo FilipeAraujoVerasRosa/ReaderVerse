@@ -105,11 +105,12 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors",
+							"raw": "{{host}}/api/authors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors"
 							]
 						}
@@ -175,7 +176,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var username = jsonData.username;\r",
-									"pm.collectionVariables.set(\"username\", username);\r",
+									"pm.collectionVariables.set(\"username2\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -191,7 +192,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\": \"filipe1\",\r\n    \"password\": \"filipe\",\r\n    \"email\": \"filipe@gmail.com\",\r\n    \"name\": \"Filipe\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
+							"raw": "{\r\n    \"username\": \"Dummy\",\r\n    \"password\": \"dummy2\",\r\n    \"email\": \"dummy@gmail.com\",\r\n    \"name\": \"Dummy\",\r\n    \"followers\": 9,\r\n    \"bio\": \"this is my bio\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -306,14 +307,14 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}",
+							"raw": "{{host}}/api/users/{{username2}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{username}}"
+								"{{username2}}"
 							]
 						}
 					},
@@ -420,7 +421,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var isbn = jsonData.isbn;\r",
-									"pm.collectionVariables.set(\"isbn\", isbn);\r",
+									"pm.environment.set(\"isbn\", isbn);\r",
 									"\r",
 									"pm.test(\"Books is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -446,7 +447,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{authorId}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\"\r\n    \r\n}",
+							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\"\r\n    \r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -591,7 +592,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"A new book\",\r\n    \"author\": {{authorId}},\r\n    \"genre\": [\"fantasy\"],\r\n    \"isbn\": 2,\r\n    \"publication_date\": \"2024-09-22\"\r\n\r\n}",
+							"raw": "{\r\n    \"name\": \"A new book\",\r\n    \"author\": \"{{author_2_Id}}\",\r\n    \"genre\": [\"fantasy\"],\r\n    \"isbn\": 2,\r\n    \"publication_date\": \"2024-09-22\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -887,12 +888,25 @@
 			"item": [
 				{
 					"name": "Create a book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"bookId\", jsonData._id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"fullname\": \"J.K. Rowling\",\r\n  \"birthdate\": \"1965-07-31\",\r\n  \"bio\": \"Author of the Harry Potter series\"\r\n}\r\n",
+							"raw": "{\r\n  \"name\": \"The Cuckoo's Calling\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 9780747532699,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2010-09-01\"\r\n}\r\n\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -900,12 +914,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors",
+							"raw": "{{host}}/api/books",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
-								"authors"
+								"api",
+								"books"
 							]
 						}
 					},
@@ -918,7 +933,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"name\": \"Harry Potter and the Sorcerer's Stone\",\r\n  \"isbn\": 9780747532699\r\n}\r\n",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Sorcerer's Stone\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 1,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2010-09-01\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -926,13 +941,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors/66edde8a0c0f2854b1b48769/books",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66edde8a0c0f2854b1b48769",
+								"{{author_1_Id}}",
 								"books"
 							]
 						}
@@ -946,7 +962,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"name\": \"Harry Potter and the Chamber of Secrets\",\r\n  \"isbn\": 9780747538493\r\n}\r\n",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Chamber of Secrets\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 2,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2000-09-01\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -954,13 +970,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors/66edde8a0c0f2854b1b48769/books",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66edde8a0c0f2854b1b48769",
+								"{{author_1_Id}}",
 								"books"
 							]
 						}
@@ -971,7 +988,17 @@
 					"name": "Get all authors",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors"
+							]
+						}
 					},
 					"response": []
 				},
@@ -979,7 +1006,18 @@
 					"name": "Get a specific author by id",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors/{{author_1_Id}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"{{author_1_Id}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -990,7 +1028,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"fullname\": \"George Orwell\",\r\n  \"birthdate\": \"1903-06-25\",\r\n  \"deathdate\": \"1950-01-21\",\r\n  \"bio\": \"Author of '1984' and 'Animal Farm'. Update: Eric Arthur Blair was a British novelist, poet, essayist, journalist, and critic who wrote under the pen name of George Orwell, a name inspired by his favourite place, the River Orwell.\"\r\n}",
+							"raw": "{\r\n  \"fullname\": \"J.K. Rowling\",\r\n  \"birthdate\": \"1965-07-31\",\r\n  \"bio\": \"Author of the Harry Potter series. Update: Also wrote the Cuckoo's Calling under a pen name.\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -998,13 +1036,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors/66edc8b9f5f1894a0f45019c",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66edc8b9f5f1894a0f45019c"
+								"{{author_1_Id}}"
 							]
 						}
 					},
@@ -1025,15 +1064,16 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/authors/66edc888f5f1894a0f45019a/books/66eea0c1c54a68dded987d7b",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books/{{bookId}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66edc888f5f1894a0f45019a",
+								"{{author_1_Id}}",
 								"books",
-								"66eea0c1c54a68dded987d7b"
+								"{{bookId}}"
 							]
 						}
 					},
@@ -1043,7 +1083,19 @@
 					"name": "All books of a specific author",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"{{author_1_Id}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1051,7 +1103,20 @@
 					"name": "Get a specific book by an author",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books/{{bookId}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"{{author_1_Id}}",
+								"books",
+								"{{bookId}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1061,15 +1126,16 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/authors/66edc888f5f1894a0f45019a/books/66eea0c1c54a68dded987d7b",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}/books/{{bookId}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66edc888f5f1894a0f45019a",
+								"{{author_1_Id}}",
 								"books",
-								"66eea0c1c54a68dded987d7b"
+								"{{bookId}}"
 							]
 						}
 					},
@@ -1081,13 +1147,14 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/authors/66ee9eccc54a68dded987d77",
+							"raw": "{{host}}/api/authors/{{author_1_Id}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors",
-								"66ee9eccc54a68dded987d77"
+								"{{author_1_Id}}"
 							]
 						}
 					},
@@ -1136,11 +1203,12 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/authors",
+							"raw": "{{host}}/api/authors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
+								"api",
 								"authors"
 							]
 						}
