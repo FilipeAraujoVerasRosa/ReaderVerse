@@ -1,38 +1,24 @@
 {
 	"info": {
-		"_postman_id": "ebb09182-e293-4784-8ec2-47ae12acea34",
+		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38095729"
+		"_exporter_id": "38096908",
+		"_collection_link": "https://web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
-			"name": "Books",
+			"name": "Create Authors",
 			"item": [
 				{
-					"name": "Book",
+					"name": "Create author 1",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn\", isbn);\r",
-									"\r",
-									"pm.test(\"Books is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"author_1_Id\", jsonData._id);"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -44,7 +30,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{authorId}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\"\r\n    \r\n}",
+							"raw": "{\r\n  \"fullname\": \"J.K. Rowling\",\r\n  \"birthdate\": \"1965-07-31\",\r\n  \"bio\": \"Author of the Harry Potter series\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -52,73 +38,27 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/books",
+							"raw": "{{host}}/api/authors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
-								"books"
+								"authors"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Books",
+					"name": "Create author 2",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Retrieve all books\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Books",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete all books\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"author_2_Id\", jsonData._id);"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -126,11 +66,11 @@
 						}
 					],
 					"request": {
-						"method": "DELETE",
+						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "",
+							"raw": "{\r\n  \"fullname\": \"J.R.R. Tolkien\",\r\n  \"birthdate\": \"1892-01-03\",\r\n  \"deathdate\": \"1973-09-02\",\r\n  \"bio\": \"Author of 'The Lord of the Rings' series\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -138,43 +78,26 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/books",
+							"raw": "{{host}}/api/authors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
-								"books"
+								"authors"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Specific book",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Retrieve specific books\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
+					"name": "Create author 3",
 					"request": {
-						"method": "GET",
+						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "",
+							"raw": "{\r\n  \"fullname\": \"George Orwell\",\r\n  \"birthdate\": \"1903-06-25\",\r\n  \"deathdate\": \"1950-01-21\",\r\n  \"bio\": \"Author of '1984' and 'Animal Farm'\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -182,140 +105,12 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/books/{{isbn}}",
+							"raw": "{{host}}/authors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
-								"api",
-								"books",
-								"{{isbn}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Specific book",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete specific book\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/{{isbn}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"{{isbn}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Specific book",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn\", isbn);\r",
-									"\r",
-									"pm.test(\"Update book\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PUT",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"A new book\",\r\n    \"author\": {{authorId}},\r\n    \"genre\": [\"fantasy\"],\r\n    \"isbn\": 2,\r\n    \"publication_date\": \"2024-09-22\"\r\n\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/{{isbn}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"{{isbn}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Specific book",
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\":  \"Bonato\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/{{isbn}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"{{isbn}}"
+								"authors"
 							]
 						}
 					},
@@ -335,7 +130,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var username = jsonData.username;\r",
-									"pm.environment.set(\"username\", username);\r",
+									"pm.collectionVariables.set(\"username\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -351,7 +146,52 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\": \"jululu1\",\r\n    \"password\": \"jululu\",\r\n    \"email\": \"jululu@gmail.com\",\r\n    \"name\": \"Julia\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this is my bio\"\r\n\r\n}",
+							"raw": "{\r\n    \"username\": \"filipe1\",\r\n    \"password\": \"filipe\",\r\n    \"email\": \"filipe@gmail.com\",\r\n    \"name\": \"Filipe\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var username = jsonData.username;\r",
+									"pm.collectionVariables.set(\"username\", username);\r",
+									"\r",
+									"pm.test(\"User is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"filipe1\",\r\n    \"password\": \"filipe\",\r\n    \"email\": \"filipe@gmail.com\",\r\n    \"name\": \"Filipe\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -389,38 +229,6 @@
 					],
 					"request": {
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/users",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Users",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete all users\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
 						"header": [],
 						"url": {
 							"raw": "{{host}}/api/users",
@@ -599,6 +407,765 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "Book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.collectionVariables.set(\"isbn\", isbn);\r",
+									"\r",
+									"pm.test(\"Books is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{authorId}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\"\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Books",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all books\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Specific book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve specific books\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"{{isbn}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Specific book",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn\", isbn);\r",
+									"\r",
+									"pm.test(\"Update book\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"A new book\",\r\n    \"author\": {{authorId}},\r\n    \"genre\": [\"fantasy\"],\r\n    \"isbn\": 2,\r\n    \"publication_date\": \"2024-09-22\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"{{isbn}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Specific book",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":  \"Bonato\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"{{isbn}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Specific book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete specific book\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"{{isbn}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "BookList",
+			"item": [
+				{
+					"name": "Book list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var bookList = jsonData._id;\r",
+									"pm.collectionVariables.set(\"bookList\", bookList);\r",
+									"\r",
+									"pm.test(\"Create book list\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"This is a book list test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/{{username}}/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"{{username}}",
+								"bookLists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All book lists",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all book lists\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"bookLists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book lists from user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve book lists from user\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/{{username}}/bookLists/",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"{{username}}",
+								"bookLists",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change list name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Change book list name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"I changed the book list name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All book lists from a user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete all book lists from user\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/{{username}}/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"{{username}}",
+								"bookLists"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Authors",
+			"item": [
+				{
+					"name": "Create a book",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullname\": \"J.K. Rowling\",\r\n  \"birthdate\": \"1965-07-31\",\r\n  \"bio\": \"Author of the Harry Potter series\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/authors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add new book to author 1",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Sorcerer's Stone\",\r\n  \"isbn\": 9780747532699\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/authors/66edde8a0c0f2854b1b48769/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66edde8a0c0f2854b1b48769",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add second book to author 1",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Chamber of Secrets\",\r\n  \"isbn\": 9780747538493\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/authors/66edde8a0c0f2854b1b48769/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66edde8a0c0f2854b1b48769",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all authors",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get a specific author by id",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Update an author by id",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullname\": \"George Orwell\",\r\n  \"birthdate\": \"1903-06-25\",\r\n  \"deathdate\": \"1950-01-21\",\r\n  \"bio\": \"Author of '1984' and 'Animal Farm'. Update: Eric Arthur Blair was a British novelist, poet, essayist, journalist, and critic who wrote under the pen name of George Orwell, a name inspired by his favourite place, the River Orwell.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/authors/66edc8b9f5f1894a0f45019c",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66edc8b9f5f1894a0f45019c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add an existing book to an author",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/authors/66edc888f5f1894a0f45019a/books/66eea0c1c54a68dded987d7b",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66edc888f5f1894a0f45019a",
+								"books",
+								"66eea0c1c54a68dded987d7b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All books of a specific author",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get a specific book by an author",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a book from an author",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/authors/66edc888f5f1894a0f45019a/books/66eea0c1c54a68dded987d7b",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66edc888f5f1894a0f45019a",
+								"books",
+								"66eea0c1c54a68dded987d7b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete author by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/authors/66ee9eccc54a68dded987d77",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors",
+								"66ee9eccc54a68dded987d77"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Delete collections",
+			"item": [
+				{
+					"name": "Users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete all users\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete all authors",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/authors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"authors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete all books",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"event": [
@@ -626,6 +1193,22 @@
 			"key": "host",
 			"value": "http://localhost:3000",
 			"type": "string"
+		},
+		{
+			"key": "username",
+			"value": ""
+		},
+		{
+			"key": "bookList",
+			"value": ""
+		},
+		{
+			"key": "isbn",
+			"value": ""
+		},
+		{
+			"key": "username2",
+			"value": ""
 		}
 	]
 }
