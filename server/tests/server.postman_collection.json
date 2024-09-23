@@ -131,7 +131,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var username = jsonData.username;\r",
-									"pm.collectionVariables.set(\"username\", username);\r",
+									"pm.environment.set(\"username\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -176,7 +176,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var username = jsonData.username;\r",
-									"pm.collectionVariables.set(\"username2\", username);\r",
+									"pm.environment.set(\"username2\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
