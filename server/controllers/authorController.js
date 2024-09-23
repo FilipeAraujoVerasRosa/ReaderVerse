@@ -97,7 +97,7 @@ const addNewBookToAuthor = async (req, res) => {
             return res.status(404).json({ error: 'Author not found' });
         }
   
-        const { isbn, name } = req.body;
+        const { name, isbn, genre, publication_date } = req.body;
 
         if (!isbn || !name) {
             return res.status(400).json({ error: 'isbn and name are required fields' });
@@ -106,7 +106,9 @@ const addNewBookToAuthor = async (req, res) => {
         const newBook = new Book({
             name,
             authors: [author._id],
-            isbn
+            isbn,
+            genre,
+            publication_date
         });
 
         await newBook.save();
@@ -159,7 +161,7 @@ const getBook = async (req, res) => {
             return res.status(404).json({ error: 'Author not found' });
         }
   
-        const book =  await Book.findById(_bookId)
+        const book = author.books.find(book => book._id.toString() === _bookId);
   
         if (!book) {
             return res.status(404).json({ error: 'Book not found for this author' });
