@@ -34,9 +34,9 @@ app.get('/api', function (req, res) {
     res.json({ 'message': 'Welcome to your DIT342 backend ExpressJS project!' });
 });
 
-app.use("/api/books", require('./routes/bookRoutes'));
-app.use("/api/users", require('./routes/userRoutes'));
-app.use("/api/authors", require('./routes/authorRoutes'));
+app.use("/api/books/v1", require('./routes/bookRoutes'));
+app.use("/api/users/v1", require('./routes/userRoutes'));
+app.use("/api/authors/v1", require('./routes/authorRoutes'));
 
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
