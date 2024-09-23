@@ -38,7 +38,7 @@ const deleteAllUsers = async function (req, res) {
 const getUserById = async function (req, res) {
     try {
         const username = req.params.username;
-        var user = await User.findOne(username);
+        var user = await User.findOne({"username": username});
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
@@ -51,7 +51,7 @@ const getUserById = async function (req, res) {
 const deleteUser = async function (req, res) {
     try {
         const username = req.params.username;
-        var deletedUser = await User.findOneAndDelete(username);
+        var deletedUser = await User.findOneAndDelete({"username": username});
         if (!deletedUser) {
             return res.status(404).json({ message: 'User not found' });
         }
@@ -64,7 +64,7 @@ const deleteUser = async function (req, res) {
 const updatedUser = async function (req, res) {
     try {
         var username = req.params.username;
-        var updatedUser = await User.findOne(username);
+        var updatedUser = await User.findOne({"username": username});
 
         if (!updatedUser) {
             return res.status(404).json({ message: 'User not found' });
@@ -89,7 +89,7 @@ const updatedUser = async function (req, res) {
 const patchUser = async function (req, res) {
     try {
         const username = req.params.username;
-        var user = await User.findOne(username);
+        var user = await User.findOne({"username": username});
 
         if (!user) {
             return res.status(404).json({ "message": "User not found" });

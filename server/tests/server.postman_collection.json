@@ -394,14 +394,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}",
+							"raw": "{{host}}/api/users/{{newUsername}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{username}}"
+								"{{newUsername}}"
 							]
 						}
 					},
