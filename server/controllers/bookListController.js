@@ -1,7 +1,6 @@
 var BookList = require('../models/bookList');
 var User = require('../models/user');
 
-
 const createBookList = async function (req, res) {
     try {
 
@@ -97,7 +96,7 @@ const updateListName = async function (req, res) {
     } catch (err) {
         return res.status(500).json({ message: 'Error updating the list', error: err });
     }
-}
+};
 
 
 module.exports = {
@@ -107,4 +106,4 @@ module.exports = {
     getAllUserLists,
     updateListName
 
-}
+};

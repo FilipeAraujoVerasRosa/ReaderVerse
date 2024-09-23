@@ -18,7 +18,7 @@ const {
     getAllUserLists,
     updateListName
 
-} = require('../controllers/bookListController');
+} = require("../controllers/bookListController");
 
 //Book list routes
 router.get("/bookLists", getAllBookLists); //might not be useful
