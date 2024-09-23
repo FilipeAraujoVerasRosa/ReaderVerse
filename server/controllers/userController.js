@@ -79,7 +79,7 @@ const updateUser = async function (req, res) {
         updatedUser.bio = req.body.bio;
 
         await updatedUser.save();
-        return res.status(200).json(updatedUser);
+        return res.status(201).json(updatedUser);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error updating user', error: err });
