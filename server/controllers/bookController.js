@@ -112,7 +112,7 @@ const updateBook = async function (req, res) {
         updatedBook.publication_date = req.body.publication_date;
 
         await updatedBook.save();
-        return res.status(200).json(updatedBook);
+        return res.status(201).json(updatedBook);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error updating book', error: err });
@@ -137,7 +137,7 @@ const patchBook = async function (req, res) {
 
 
         await updatedBook.save();
-        return res.status(200).json(updatedBook);
+        return res.status(201).json(updatedBook);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error updating book', error: err });

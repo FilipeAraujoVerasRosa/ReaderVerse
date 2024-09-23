@@ -58,7 +58,7 @@ const updateAuthor = async (req, res) => {
             return res.status(404).json({ message: 'Author not found' });
         }
 
-        return res.status(200).json(updatedAuthor);
+        return res.status(201).json(updatedAuthor);
     } catch (err) {
         return res.status(500).json({ message: 'Error updating author', error: err });
     }
@@ -146,7 +146,7 @@ const addExistingBookToAuthor = async (req, res) => {
             await author.save();
         }
 
-        return res.status(200).json({ message: 'Author linked to book successfully', book, author });
+        return res.status(201).json({ message: 'Author linked to book successfully', book, author });
     } catch (err) {
         return res.status(400).json({ error: err.message });
     }

@@ -6,7 +6,7 @@ const {
     deleteAllUsers,
     getUserById,
     deleteUser,
-    updatedUser,
+    updateUser,
     patchUser
 
 } = require('../controllers/userController');
@@ -33,7 +33,7 @@ router.get("/", getAllUsers);
 router.delete("/", deleteAllUsers);
 router.get("/:username", getUserById);
 router.delete("/:username", deleteUser);
-router.put("/:username", updatedUser);
+router.put("/:username", updateUser);
 router.patch("/:username", patchUser);
 
 module.exports = router;
