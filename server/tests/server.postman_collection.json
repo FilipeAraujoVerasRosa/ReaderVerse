@@ -357,7 +357,7 @@
 									"pm.environment.set(\"newUsername\", responseData.username);\r",
 									"\r",
 									"pm.test(\"Update user\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
+									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
 								"type": "text/javascript",
