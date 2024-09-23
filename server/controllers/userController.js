@@ -9,7 +9,7 @@ const createUser = async function (req, res) {
         var newUser = new User(req.body);
         await newUser.save();
         console.log("Saved");
-        res.status(201).json(newUser);
+        return res.status(201).json(newUser);
     } catch (err) {
         res.status(500).json({ message: 'Error creating user', error: err });
     }
