@@ -761,14 +761,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists",
+							"raw": "{{host}}/api/users/{{newUsername}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{username}}",
+								"{{newUsername}}",
 								"bookLists"
 							]
 						}
@@ -828,14 +828,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists/",
+							"raw": "{{host}}/api/users/{{newUsername}}/bookLists/",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{username}}",
+								"{{newUsername}}",
 								"bookLists",
 								""
 							]
@@ -863,14 +863,14 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists",
+							"raw": "{{host}}/api/users/{{newUsername}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{username}}",
+								"{{newUsername}}",
 								"bookLists"
 							]
 						}
