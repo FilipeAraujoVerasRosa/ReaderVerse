@@ -18,7 +18,7 @@ const createBookList = async function (req, res) {
         console.log("Saved");
         return res.status(201).json(bookList);
 
-    } catch (error) {
+    } catch (err) {
         return res.status(500).json({ message: 'Error creating bookList', error: err });
     }
 };
