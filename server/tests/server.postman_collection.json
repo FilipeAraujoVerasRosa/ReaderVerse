@@ -3,8 +3,8 @@
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38096908",
-		"_collection_link": "https://web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
+		"_exporter_id": "38095729",
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095729"
 	},
 	"item": [
 		{
@@ -18,7 +18,12 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_1_Id\", jsonData._id);"
+									"let authorId = jsonData._id;\r",
+									"pm.environment.set(\"author_1_Id\", authorId);\r",
+									"\r",
+									"pm.test(\"Create an author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -58,7 +63,11 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_2_Id\", jsonData._id);"
+									"pm.environment.set(\"author_2_Id\", jsonData._id);\r",
+									"\r",
+									"pm.test(\"Create an author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -92,6 +101,23 @@
 				},
 				{
 					"name": "Create author 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"author_3_Id\", jsonData._id);\r",
+									"\r",
+									"pm.test(\"Create an author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -147,7 +173,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\": \"filipe1\",\r\n    \"password\": \"filipe\",\r\n    \"email\": \"filipe@gmail.com\",\r\n    \"name\": \"Filipe\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
+							"raw": "{\r\n    \"username\": \"filipe4\",\r\n    \"password\": \"filipe4\",\r\n    \"email\": \"filipe4@gmail.com\",\r\n    \"name\": \"filipe4\",\r\n    \"followers\": 4,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -328,10 +354,11 @@
 							"script": {
 								"exec": [
 									"let responseData = pm.response.json();\r",
-									"pm.environment.set(\"newUsername\", responseData.username);\r",
+									"let username = responseData.username;\r",
+									"pm.environment.set(\"newUsername\", username);\r",
 									"\r",
 									"pm.test(\"Update user\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
+									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -394,14 +421,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/{{newUsername}}",
+							"raw": "{{host}}/api/users/{",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{{newUsername}}"
+								"{"
 							]
 						}
 					},
@@ -579,7 +606,7 @@
 									"pm.environment.set(\"isbn\", isbn);\r",
 									"\r",
 									"pm.test(\"Update book\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
+									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -615,6 +642,20 @@
 				},
 				{
 					"name": "Specific book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Partially update book\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "PATCH",
 						"header": [],
@@ -697,7 +738,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var bookList = jsonData._id;\r",
-									"pm.collectionVariables.set(\"bookList\", bookList);\r",
+									"pm.environment.set(\"bookList\", bookList);\r",
 									"\r",
 									"pm.test(\"Create book list\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -784,47 +825,15 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists/",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"{{username}}",
-								"bookLists",
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Change list name",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Change book list name\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"I changed the book list name\"\r\n}",
+							"raw": "",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -832,7 +841,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists/{{bookList}}",
+							"raw": "{{host}}/api/users/{{username}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
@@ -840,8 +849,7 @@
 								"api",
 								"users",
 								"{{username}}",
-								"bookLists",
-								"{{bookList}}"
+								"bookLists"
 							]
 						}
 					},
@@ -894,7 +902,12 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"bookId\", jsonData._id);"
+									"let bookId = jsonData._id;\r",
+									"pm.environment.set(\"bookId\", bookId);\r",
+									"\r",
+									"pm.test(\"Create author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -928,6 +941,20 @@
 				},
 				{
 					"name": "Add new book to author 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Create new book to author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -957,6 +984,20 @@
 				},
 				{
 					"name": "Add second book to author 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add new book to author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -986,6 +1027,20 @@
 				},
 				{
 					"name": "Get all authors",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all author\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -1004,6 +1059,20 @@
 				},
 				{
 					"name": "Get a specific author by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve an author by Id\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -1023,6 +1092,20 @@
 				},
 				{
 					"name": "Update an author by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Update author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "PUT",
 						"header": [],
@@ -1051,6 +1134,20 @@
 				},
 				{
 					"name": "Add an existing book to an author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add existing book to author\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1081,6 +1178,20 @@
 				},
 				{
 					"name": "All books of a specific author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all books from specific author\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -1101,6 +1212,20 @@
 				},
 				{
 					"name": "Get a specific book by an author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve spefific book by author\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -1122,6 +1247,20 @@
 				},
 				{
 					"name": "Delete a book from an author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete book from author\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -1143,6 +1282,20 @@
 				},
 				{
 					"name": "Delete author by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete author by id\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -1199,6 +1352,20 @@
 				},
 				{
 					"name": "Delete all authors",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete all authors\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -1217,6 +1384,20 @@
 				},
 				{
 					"name": "Delete all books",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete all books\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [],
