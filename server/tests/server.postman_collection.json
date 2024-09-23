@@ -3,8 +3,8 @@
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38095729",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095729"
+		"_exporter_id": "38096908",
+		"_collection_link": "https://web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -173,7 +173,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\": \"filipe4\",\r\n    \"password\": \"filipe4\",\r\n    \"email\": \"filipe4@gmail.com\",\r\n    \"name\": \"filipe4\",\r\n    \"followers\": 4,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
+							"raw": "{\r\n    \"username\": \"filipe1\",\r\n    \"password\": \"filipe\",\r\n    \"email\": \"filipe@gmail.com\",\r\n    \"name\": \"Filipe\",\r\n    \"followers\": 0,\r\n    \"bio\": \"this Filipe's my bio\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -354,11 +354,10 @@
 							"script": {
 								"exec": [
 									"let responseData = pm.response.json();\r",
-									"let username = responseData.username;\r",
-									"pm.environment.set(\"newUsername\", username);\r",
+									"pm.environment.set(\"newUsername\", responseData.username);\r",
 									"\r",
 									"pm.test(\"Update user\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -421,14 +420,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/{",
+							"raw": "{{host}}/api/users/{{newUsername}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"{"
+								"{{newUsername}}"
 							]
 						}
 					},
@@ -647,7 +646,7 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Partially update book\", function(){\r",
+									"pm.test(\"Patch book\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
@@ -825,23 +824,11 @@
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "{{host}}/api/users/{{username}}/bookLists",
+							"raw": "{{host}}/api/users/{{username}}/bookLists/",
 							"host": [
 								"{{host}}"
 							],
@@ -849,7 +836,8 @@
 								"api",
 								"users",
 								"{{username}}",
-								"bookLists"
+								"bookLists",
+								""
 							]
 						}
 					},
