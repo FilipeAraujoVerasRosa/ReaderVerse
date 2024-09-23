@@ -31,9 +31,14 @@ var userSchema = new Schema({
 
     bio: {
         type: String
-    }
+    },
+
+    bookLists: [{
+        type: Schema.Types.ObjectId,
+        ref: 'bookList',
+    }]
 
 });
 
-
-module.exports = mongoose.model("users", userSchema);
+var User = mongoose.model('user', userSchema);
+module.exports = User;

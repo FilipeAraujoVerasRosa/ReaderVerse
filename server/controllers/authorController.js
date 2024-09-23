@@ -8,18 +8,18 @@ const deleteAllAuthors = async function (req, res) {
         if (result.deletedCount === 0) {
             return res.status(404).json({ message: 'No authors found to delete' });
         }
-        res.status(200).json({ message: 'All authors deleted successfully' });
+        return res.status(200).json({ message: 'All authors deleted successfully' });
     } catch (err) {
-        res.status(500).json({ message: 'Error deleting authors', error: err });
+        return res.status(500).json({ message: 'Error deleting authors', error: err });
     }
 };
 
 const getAllAuthors = async (req, res) => {
     try {
         const authors = await Author.find();
-        res.status(200).json({ "Authors": authors });
+        return res.status(200).json({ "Authors": authors });
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching authors', error: err });
+        return res.status(500).json({ message: 'Error fetching authors', error: err });
     }
 };
 
@@ -29,9 +29,9 @@ const getAuthorById = async (req, res) => {
         if (!author) {
             return res.status(404).json({ message: 'Author not found' });
         }
-        res.status(200).json(author);
+        return res.status(200).json(author);
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching author', error: err });
+        return res.status(500).json({ message: 'Error fetching author', error: err });
     }
 };
 
@@ -40,27 +40,27 @@ const createAuthor = async (req, res) => {
         var newAuthor = new Author(req.body);
         await newAuthor.save();
         console.log("Saved");
-        res.status(201).json(newAuthor);
+        return res.status(201).json(newAuthor);
     } catch (err) {
-        res.status(500).json({ message: 'Error creating author', error: err });
+        return res.status(500).json({ message: 'Error creating author', error: err });
     }
 };
 
 const updateAuthor = async (req, res) => {
     try {
         const updatedAuthor = await Author.findByIdAndUpdate(
-        req.params._id,
-        req.body,
-        { new: true, runValidators: true }
+            req.params._id,
+            req.body,
+            { new: true, runValidators: true }
         );
-    
+
         if (!updatedAuthor) {
             return res.status(404).json({ message: 'Author not found' });
         }
 
-        res.status(200).json(updatedAuthor);
+        return res.status(200).json(updatedAuthor);
     } catch (err) {
-        res.status(500).json({ message: 'Error updating author', error: err });
+        return res.status(500).json({ message: 'Error updating author', error: err });
     }
 };
 
@@ -70,9 +70,9 @@ const deleteAuthor = async (req, res) => {
         if (!deletedAuthor) {
             return res.status(404).json({ message: 'Author not found' });
         }
-        res.status(200).json({ message: 'Author deleted successfully' });
+        return res.status(200).json({ message: 'Author deleted successfully' });
     } catch (err) {
-        res.status(500).json({ message: 'Error deleting author', error: err });
+        return res.status(500).json({ message: 'Error deleting author', error: err });
     }
 };
 
@@ -82,21 +82,21 @@ const getBooksByAuthor = async (req, res) => {
         if (!author) {
             return res.status(404).json({ error: 'Author not found' });
         }
-        res.status(200).json(author);
+        return res.status(200).json(author);
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        return res.status(400).json({ error: err.message });
     }
 };
 
 const addNewBookToAuthor = async (req, res) => {
     try {
-         
+
         const author = await Author.findById(req.params._id).populate('books');
-  
+
         if (!author) {
             return res.status(404).json({ error: 'Author not found' });
         }
-  
+
         const { name, isbn, genre, publication_date } = req.body;
 
         if (!isbn || !name) {
@@ -112,43 +112,43 @@ const addNewBookToAuthor = async (req, res) => {
         });
 
         await newBook.save();
-  
+
         author.books.push(newBook._id);
-        await author.save(); 
-     
-        res.status(201).json({ message: 'Book added to author successfully', newBook, author });
+        await author.save();
+
+        return res.status(201).json({ message: 'Book added to author successfully', newBook, author });
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        return res.status(400).json({ error: err.message });
     }
 };
 
 const addExistingBookToAuthor = async (req, res) => {
     try {
         const { _authorId, _bookId } = req.params;
-  
+
         const book = await Book.findById(_bookId);
         const author = await Author.findById(_authorId);
-        
-        if(!author) {
+
+        if (!author) {
             return res.status(404).json({ error: 'Author not found' });
         }
-        if(!book) {
+        if (!book) {
             return res.status(404).json({ error: 'Book not found' });
         }
-  
+
         if (!book.authors.includes(author._id)) {
             book.authors.push(author._id);
             await book.save();
         }
-  
+
         if (!author.books.includes(book._id)) {
             author.books.push(book._id);
             await author.save();
         }
-  
-        res.status(200).json({ message: 'Author linked to book successfully', book, author });
+
+        return res.status(200).json({ message: 'Author linked to book successfully', book, author });
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        return res.status(400).json({ error: err.message });
     }
 };
 
@@ -156,48 +156,48 @@ const getBook = async (req, res) => {
     try {
         const { _authorId, _bookId } = req.params;
         const author = await Author.findById(_authorId).populate('books');
-  
+
         if (!author) {
             return res.status(404).json({ error: 'Author not found' });
         }
-  
+
         const book = author.books.find(book => book._id.toString() === _bookId);
-  
+
         if (!book) {
             return res.status(404).json({ error: 'Book not found for this author' });
         }
-  
-        res.status(200).json(book);
+
+        return res.status(200).json(book);
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        return res.status(400).json({ error: err.message });
     }
 };
 
 const deleteBook = async (req, res) => {
     try {
         const { _authorId, _bookId } = req.params;
-  
+
         const author = await Author.findById(_authorId);
-  
+
         if (!author) {
             return res.status(404).json({ error: 'Author not found' });
         }
-  
+
         const bookIndex = author.books.indexOf(_bookId);
         if (bookIndex === -1) {
             return res.status(404).json({ error: 'Book not found in author\'s list' });
         }
-  
+
         author.books.splice(bookIndex, 1);
-        await author.save();  
-  
-        res.status(200).json({ message: 'Book removed from author\'s list successfully' });
+        await author.save();
+
+        return res.status(200).json({ message: 'Book removed from author\'s list successfully' });
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        return res.status(400).json({ error: err.message });
     }
 };
-  
-  
+
+
 
 module.exports = {
     deleteAllAuthors,

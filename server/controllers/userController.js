@@ -1,6 +1,3 @@
-const express = require("express");
-const router = express.Router();
-var mongoose = require("mongoose");
 const User = require("../models/user");
 
 const createUser = async function (req, res) {
@@ -11,7 +8,7 @@ const createUser = async function (req, res) {
         console.log("Saved");
         return res.status(201).json(newUser);
     } catch (err) {
-        res.status(500).json({ message: 'Error creating user', error: err });
+        return res.status(500).json({ message: 'Error creating user', error: err });
     }
 
 };
@@ -19,9 +16,9 @@ const createUser = async function (req, res) {
 const getAllUsers = async function (req, res) {
     try {
         var users = await User.find();
-        res.status(200).json({ "Users": users });
+        return res.status(200).json({ "Users": users });
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching authors', error: err });
+        return res.status(500).json({ message: 'Error fetching authors', error: err });
     }
 };
 
@@ -32,9 +29,9 @@ const deleteAllUsers = async function (req, res) {
         if (result.deletedCount === 0) {
             return res.status(404).json({ message: 'No users found to delete' });
         }
-        res.status(200).json({ message: 'All users deleted successfully' });
+        return res.status(200).json({ message: 'All users deleted successfully' });
     } catch (err) {
-        res.status(500).json({ message: 'Error deleting authors', error: err });
+        return res.status(500).json({ message: 'Error deleting authors', error: err });
     }
 };
 
@@ -43,11 +40,11 @@ const getUserById = async function (req, res) {
         const username = req.params.username;
         var user = await User.findOne(username);
         if (!user) {
-            res.status(404).json({ message: "User not found" });
+            return res.status(404).json({ message: "User not found" });
         }
-        res.status(200).json(user);
+        return res.status(200).json(user);
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching user', error: err });
+        return res.status(500).json({ message: 'Error fetching user', error: err });
     }
 }
 
@@ -58,9 +55,9 @@ const deleteUser = async function (req, res) {
         if (!deletedUser) {
             return res.status(404).json({ message: 'User not found' });
         }
-        res.json(deletedUser);
+        return res.json(deletedUser);
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching user', error: err });
+        return res.status(500).json({ message: 'Error fetching user', error: err });
     }
 };
 
@@ -82,10 +79,10 @@ const updatedUser = async function (req, res) {
         updatedUser.bio = req.body.bio;
 
         await updatedUser.save();
-        res.status(200).json(updatedUser);
+        return res.status(200).json(updatedUser);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error updating user', error: err });
+        return res.status(500).json({ message: 'Error updating user', error: err });
     }
 };
 
@@ -106,10 +103,10 @@ const patchUser = async function (req, res) {
         user.bio = (req.body.bio || user.bio);
 
         await user.save();
-        res.status(200).json(user);
+        return res.status(200).json(user);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error updating user', error: err });
+        return res.status(500).json({ message: 'Error updating user', error: err });
     }
 };
 

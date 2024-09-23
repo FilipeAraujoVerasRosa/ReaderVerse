@@ -24,10 +24,11 @@ var authorSchema = new Schema({
 
     books: [{
         type: Schema.Types.ObjectId,
-        ref: 'book' 
+        ref: 'book'
     }]
-// What about image?
-    
+    // What about image?
+
 });
 
-module.exports = mongoose.model("author", authorSchema);
+const Author = mongoose.model('author', authorSchema);
+module.exports = Author;

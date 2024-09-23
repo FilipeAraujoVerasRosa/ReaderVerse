@@ -1,6 +1,3 @@
-const express = require("express");
-const router = express.Router();
-var mongoose = require("mongoose");
 const Book = require("../models/book");
 
 const createBook = async function (req, res) {
@@ -8,10 +5,10 @@ const createBook = async function (req, res) {
         const book = new Book(req.body);
         await book.save();
         console.log("Saved");
-        res.status(201).json(book);
+        return res.status(201).json(book);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error creating book', error: err });
+        return res.status(500).json({ message: 'Error creating book', error: err });
     }
 
 };
@@ -19,14 +16,14 @@ const createBook = async function (req, res) {
 const getAllBooks = async function (req, res) {
     try {
 
-        const {sort, fields, page=1, limit=6, ...filters} = req.query;
+        const { sort, fields, page = 1, limit = 6, ...filters } = req.query;
         //filter query
         let query = Book.find(filters);
 
         query.populate("authors", "fullname");
 
         //use filtered query and sort it
-        if (sort){
+        if (sort) {
             const sortBy = req.query.sort.split(',').join(' ');
             query = query.sort(sortBy);
         } else {
@@ -35,20 +32,20 @@ const getAllBooks = async function (req, res) {
 
         //use sorted query and select its fields
         if (fields) {
-            const chosenFields = req.query.fields.split(',').join(' '); 
-            query = query.select(chosenFields); 
+            const chosenFields = req.query.fields.split(',').join(' ');
+            query = query.select(chosenFields);
         } else {
-            query = query.select('-__v'); 
+            query = query.select('-__v');
         }
 
         //paginate and retrive books
         const skip = (parseInt(page) - 1) * parseInt(limit);
         const books = await query.skip(skip).limit(parseInt(limit));
 
-        res.status(200).json({ "Books": books });
+        return res.status(200).json({ "Books": books });
 
     } catch (err) {
-        res.status(500).json({ message: 'Error fecthing books', error: err });
+        return res.status(500).json({ message: 'Error fecthing books', error: err });
     }
 };
 
@@ -60,10 +57,10 @@ const deleteAllBooks = async function (req, res) {
             return res.status(404).json({ message: 'No books found to delete' });
         }
 
-        res.status(200).json({ "message": 'All books deleted successfully' });
+        return res.status(200).json({ "message": 'All books deleted successfully' });
 
     } catch (err) {
-        res.status(500).json({ message: 'Error deleting books', error: err });
+        return res.status(500).json({ message: 'Error deleting books', error: err });
     }
 };
 
@@ -76,10 +73,10 @@ const getBookById = async function (req, res) {
             return res.status(404).json({ message: 'Book not found' });
         }
 
-        res.status(200).json(book);
+        return res.status(200).json(book);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error fetching book', error: err });
+        return res.status(500).json({ message: 'Error fetching book', error: err });
     }
 };
 
@@ -92,10 +89,10 @@ const deleteBook = async function (req, res) {
             return res.status(404).json({ "message": "Book not found" });
         }
 
-        res.status(200).json(deletedBook);
+        return res.status(200).json(deletedBook);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error deleting book', error: err });
+        return res.status(500).json({ message: 'Error deleting book', error: err });
     }
 };
 
@@ -105,7 +102,7 @@ const updateBook = async function (req, res) {
         const updatedBook = await Book.findOne({ "isbn": isbn });
 
         if (!updatedBook) {
-            res.status(404).json({ message: 'Book not found', error: err });
+            return res.status(404).json({ message: 'Book not found', error: err });
         }
 
         updatedBook.name = req.body.name;
@@ -115,10 +112,10 @@ const updateBook = async function (req, res) {
         updatedBook.publication_date = req.body.publication_date;
 
         await updatedBook.save();
-        res.status(200).json(updatedBook);
+        return res.status(200).json(updatedBook);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error updating book', error: err });
+        return res.status(500).json({ message: 'Error updating book', error: err });
     }
 };
 
@@ -140,10 +137,10 @@ const patchBook = async function (req, res) {
 
 
         await updatedBook.save();
-        res.status(200).json(updatedBook);
+        return res.status(200).json(updatedBook);
 
     } catch (err) {
-        res.status(500).json({ message: 'Error updating book', error: err });
+        return res.status(500).json({ message: 'Error updating book', error: err });
     }
 };
 
