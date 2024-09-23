@@ -55,7 +55,7 @@ const deleteAllUserLists = async function (req, res) {
         // Clear the bookLists reference from the user
         user.bookLists = [];
         await user.save();
-        return res.json(user);
+        return res.status(200).json(user);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error deleting bookLists', error: err });
