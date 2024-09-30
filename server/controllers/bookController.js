@@ -2,7 +2,10 @@ const Book = require("../models/book");
 
 const createBook = async function (req, res) {
     try {
-        const book = new Book(req.body);
+        const book = new Book({
+            ...req.body, 
+            synopsis: req.body.synopsis
+        });
         await book.save();
         console.log("Saved");
         return res.status(201).json(book);
@@ -110,6 +113,7 @@ const updateBook = async function (req, res) {
         updatedBook.isbn = req.body.isbn;
         updatedBook.genre = req.body.genre;
         updatedBook.publication_date = req.body.publication_date;
+        updatedBook.synopsis = req.body.synopsis || updatedBook.synopsis;
 
         await updatedBook.save();
         return res.status(201).json(updatedBook);
@@ -134,6 +138,8 @@ const patchBook = async function (req, res) {
         updatedBook.isbn = (req.body.isbn || updatedBook.isbn);
         updatedBook.genre = (req.body.genre || updatedBook.genre);
         updatedBook.publication_date = (req.body.publication_date || updatedBook.publication_date);
+        updatedBook.synopsis = (req.body.synopsis || updatedBook.synopsis);
+
 
 
         await updatedBook.save();
