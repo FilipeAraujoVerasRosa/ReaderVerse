@@ -2,9 +2,9 @@
 	"info": {
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
-		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
-		"_exporter_id": "38095824",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095824"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38096908",
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -42,7 +42,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1"
+						"url": {
+							"raw": "{{host}}/api/authors/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -77,7 +87,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1"
+						"url": {
+							"raw": "{{host}}/api/authors/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -112,7 +132,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1"
+						"url": {
+							"raw": "{{host}}/api/authors/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				}
@@ -153,7 +183,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1"
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -189,7 +229,63 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1"
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var username = jsonData.username;\r",
+									"pm.environment.set(\"username3\", username);\r",
+									"\r",
+									"pm.test(\"User is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"Dummy (copy)\",\r\n    \"password\": \"dummy3\",\r\n    \"email\": \"dummy.copy@gmail.com\",\r\n    \"name\": \"Dummy\",\r\n    \"followers\": 1111111,\r\n    \"bio\": \"this is my bio. I'm a copy\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -212,7 +308,17 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/users/v1"
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -245,7 +351,18 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/users/v1/{{username}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -268,7 +385,18 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/users/v1/{{username2}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username2}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -304,7 +432,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -336,7 +475,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}"
+							]
+						}
 					},
 					"response": []
 				}
@@ -387,7 +537,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -423,7 +583,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -436,7 +606,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn\", isbn);\r",
+									"pm.environment.set(\"isbn3\", isbn);\r",
 									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -459,7 +629,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -472,7 +652,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn\", isbn);\r",
+									"pm.environment.set(\"isbn4\", isbn);\r",
 									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -505,7 +685,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -518,7 +708,7 @@
 								"exec": [
 									"var jsonData = pm.response.json();\r",
 									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn\", isbn);\r",
+									"pm.environment.set(\"isbn5\", isbn);\r",
 									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -551,7 +741,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -586,7 +786,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -806,7 +1016,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1/{{isbn}}"
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -852,7 +1073,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1/{{isbn}}"
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -884,7 +1116,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1/{{isbn}}"
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -916,7 +1159,382 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1/{{isbn}}"
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "Create review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 5,\r\n    \"reviewText\": \"An absolutely thrilling adventure. Couldn't put it down!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 5,\r\n    \"reviewText\": \"An absolutely thrilling adventure. Couldn't put it down!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn3}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"rating\": 3,\r\n   \"reviewText\": \"Not bad, but I expected more action.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn4}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn4}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review for second user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 1,\r\n    \"reviewText\": \"I hate this.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username3}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username3}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All reviews of a user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all reviews of a user\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"users",
+								"{{username}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All reviews of a book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all reviews of a book\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/books/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"books",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Update a review\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 3\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete a review\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn3}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete book deletes all reviews",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete specific book and cascade to its reviews\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn2}}"
+							]
+						}
 					},
 					"response": []
 				}
@@ -957,7 +1575,19 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists"
+							]
+						}
 					},
 					"response": []
 				},
@@ -993,7 +1623,19 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1018,14 +1660,28 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
+							"raw": "{\r\n    \"isbn\": \"{{isbn3}}\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1048,7 +1704,18 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/users/v1/bookLists"
+						"url": {
+							"raw": "{{host}}/api/users/v1/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"bookLists"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1071,7 +1738,20 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/users/v1/{{newUsername}}/bookLists/"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists/",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{newUsername}}",
+								"bookLists",
+								""
+							]
+						}
 					},
 					"response": []
 				},
@@ -1106,7 +1786,20 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1138,7 +1831,20 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1163,14 +1869,28 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
+							"raw": "{\r\n    \"isbn\": \"{{isbn3}}\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1193,7 +1913,20 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}"
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
 					},
 					"response": []
 				}
@@ -1234,7 +1967,17 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1266,7 +2009,19 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1298,7 +2053,19 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1321,7 +2088,17 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/authors/v1"
+						"url": {
+							"raw": "{{host}}/api/authors/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1344,7 +2121,18 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1376,7 +2164,18 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1408,7 +2207,20 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books",
+								"{{bookId}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1431,7 +2243,19 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1454,7 +2278,20 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books",
+								"{{bookId}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1477,7 +2314,20 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books/{{bookId}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}",
+								"books",
+								"{{bookId}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1500,7 +2350,18 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/authors/v1/{{author_1_Id}}"
+						"url": {
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"{{author_1_Id}}"
+							]
+						}
 					},
 					"response": []
 				}
@@ -1528,7 +2389,17 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/users/v1"
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1551,7 +2422,17 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/authors/v1"
+						"url": {
+							"raw": "{{host}}/api/authors/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1574,7 +2455,17 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/books/v1"
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
 					},
 					"response": []
 				}
