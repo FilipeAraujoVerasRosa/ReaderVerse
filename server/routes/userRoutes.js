@@ -13,23 +13,25 @@ const {
 
 const {
     createBookList,
+    deleteUserList,
     getAllBookLists,
-    deleteAllUserLists,
     getAllUserLists,
     getList,
     updateListName,
-    addBookToList
+    addBookToList,
+    deleteBookFromList
 
 } = require("../controllers/bookListController");
 
 //Book list routes
 router.get("/bookLists", getAllBookLists); //might not be useful
 router.post("/:username/bookLists", createBookList);
-router.delete("/:username/bookLists", deleteAllUserLists);
+router.delete("/:username/bookLists/:_bookListsId", deleteUserList);
 router.get("/:username/bookLists", getAllUserLists);
 router.get("/:username/bookLists/:_bookListsId", getList);
 router.patch("/:username/bookLists/:_bookListsId", updateListName);
 router.post("/:username/bookLists/:_bookListsId/books", addBookToList);
+router.delete("/:username/bookLists/:_bookListsId/books", deleteBookFromList);
 
 //User routes
 router.post("/", createUser);

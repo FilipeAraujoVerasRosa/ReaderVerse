@@ -4,7 +4,7 @@
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "38096908",
-		"_collection_link": "https://web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -244,6 +244,52 @@
 					"response": []
 				},
 				{
+					"name": "User 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var username = jsonData.username;\r",
+									"pm.environment.set(\"username3\", username);\r",
+									"\r",
+									"pm.test(\"User is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"Dummy (copy)\",\r\n    \"password\": \"dummy3\",\r\n    \"email\": \"dummy.copy@gmail.com\",\r\n    \"name\": \"Dummy\",\r\n    \"followers\": 1111111,\r\n    \"bio\": \"this is my bio. I'm a copy\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Users",
 					"event": [
 						{
@@ -362,7 +408,8 @@
 							"script": {
 								"exec": [
 									"let responseData = pm.response.json();\r",
-									"pm.environment.set(\"newUsername\", responseData.username);\r",
+									"var username = responseData.username;\r",
+									"pm.environment.set('username', username);\r",
 									"\r",
 									"pm.test(\"Update user\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -429,7 +476,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}",
+							"raw": "{{host}}/api/users/v1/{{username}}",
 							"host": [
 								"{{host}}"
 							],
@@ -437,7 +484,7 @@
 								"api",
 								"users",
 								"v1",
-								"{{newUsername}}"
+								"{{username}}"
 							]
 						}
 					},
@@ -511,6 +558,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn2\", isbn);\r",
+									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
@@ -553,6 +604,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn3\", isbn);\r",
+									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
@@ -595,6 +650,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn4\", isbn);\r",
+									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
@@ -647,6 +706,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn5\", isbn);\r",
+									"\r",
 									"pm.test(\"Book is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
@@ -1114,10 +1177,374 @@
 			]
 		},
 		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "Create review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 5,\r\n    \"reviewText\": \"An absolutely thrilling adventure. Couldn't put it down!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 5,\r\n    \"reviewText\": \"An absolutely thrilling adventure. Couldn't put it down!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn3}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"rating\": 3,\r\n   \"reviewText\": \"Not bad, but I expected more action.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn4}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn4}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create review for second user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 1,\r\n    \"reviewText\": \"I hate this.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username3}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username3}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All reviews of a user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all reviews of a user\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"users",
+								"{{username}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All reviews of a book",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve all reviews of a book\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/books/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"books",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Update a review\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rating\": 3\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete a review\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"v1",
+								"{{username}}",
+								"{{isbn3}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete book deletes all reviews",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete specific book and cascade to its reviews\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/books/v1/{{isbn2}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1",
+								"{{isbn2}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "BookList",
 			"item": [
 				{
-					"name": "Book list",
+					"name": "List",
 					"event": [
 						{
 							"listen": "test",
@@ -1141,7 +1568,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"This is a book list test\"\r\n}",
+							"raw": "{\r\n    \"name\": \"This is Filipe's specific book list\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1149,7 +1576,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
@@ -1157,7 +1584,7 @@
 								"api",
 								"users",
 								"v1",
-								"{{newUsername}}",
+								"{{username}}",
 								"bookLists"
 							]
 						}
@@ -1165,7 +1592,101 @@
 					"response": []
 				},
 				{
-					"name": "All book lists",
+					"name": "List 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var bookList2 = jsonData._id;\r",
+									"pm.environment.set(\"bookList\", bookList2);\r",
+									"\r",
+									"pm.test(\"Create book list\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"This is Filipe's second specific book list\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book to list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add book to list\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isbn\": \"{{isbn3}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All lists",
 					"event": [
 						{
 							"listen": "test",
@@ -1199,7 +1720,7 @@
 					"response": []
 				},
 				{
-					"name": "Book lists from user",
+					"name": "Lists from user",
 					"event": [
 						{
 							"listen": "test",
@@ -1235,13 +1756,152 @@
 					"response": []
 				},
 				{
-					"name": "All book lists from a user",
+					"name": "Specific list",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Delete all book lists from user\", function(){\r",
+									"pm.test(\"Retrieve specific list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update list name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Updated list name\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"This is a test to update the list name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book from list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete book from list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isbn\": \"{{isbn3}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List from user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete book list from user\", function(){\r",
 									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
@@ -1254,7 +1914,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1262,8 +1922,9 @@
 								"api",
 								"users",
 								"v1",
-								"{{newUsername}}",
-								"bookLists"
+								"{{username}}",
+								"bookLists",
+								"{{bookList}}"
 							]
 						}
 					},
@@ -1341,7 +2002,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"name\": \"Harry Potter and the Sorcerer's Stone\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 1,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2010-09-01\"\r\n}\r\n",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Sorcerer's Stone\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 7,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2010-09-01\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1385,7 +2046,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"name\": \"Harry Potter and the Chamber of Secrets\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 7,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2000-09-01\"\r\n}\r\n",
+							"raw": "{\r\n  \"name\": \"Harry Potter and the Chamber of Secrets\",\r\n  \"authors\": \"{{author_1_Id}}\",\r\n  \"isbn\": 8,\r\n  \"genre\": \"fantasy\",\r\n  \"publication_date\": \"2000-09-01\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1842,16 +2503,17 @@
 			"value": ""
 		},
 		{
-			"key": "bookList",
-			"value": ""
-		},
-		{
 			"key": "isbn",
 			"value": ""
 		},
 		{
 			"key": "username2",
 			"value": ""
+		},
+		{
+			"key": "bookList",
+			"value": "66faa7074985f51a2072f123",
+			"type": "string"
 		}
 	]
 }

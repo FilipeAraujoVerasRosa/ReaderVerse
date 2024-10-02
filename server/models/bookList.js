@@ -1,6 +1,6 @@
 var mongoose = require("mongoose");
 var Schema = mongoose.Schema;
-const Book = require("./book");
+const Book = require("./book");  //not used anywhere, can be removed
 
 var bookListSchema = new Schema({
 
