@@ -1,7 +1,17 @@
 <template>
   <div id="app">
     <div id="nav">
-      <router-link to="/">Home</router-link>
+      <div class="row">
+        <div class="col">
+          <router-link to="/">Home</router-link>
+        </div>
+        <div class="col">
+          <router-link to="/login">Login</router-link>
+        </div>
+        <div class="col">
+          <router-link to="/books">Books</router-link>
+        </div>
+      </div>
     </div>
     <!-- Render the content of the current page view -->
     <router-view/>

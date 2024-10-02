@@ -4,15 +4,15 @@ const Review = require('../models/review');
 const createBook = async function (req, res) {
     try {
         const book = new Book({
-            ...req.body, 
+            ...req.body,
             synopsis: req.body.synopsis
         });
-        await book.save();
+        await book.save(); s
         console.log("Saved");
         return res.status(201).json(book);
 
     } catch (err) {
-        return res.status(500).json({ message: 'Error creating book', error: err });
+        return res.status(500).json({ error: err.message });
     }
 
 };
@@ -88,7 +88,7 @@ const deleteBook = async function (req, res) {
     try {
         const isbn = req.params.isbn;
         const book = await Book.findOne({ isbn: isbn });
-        
+
         if (!book) {
             return res.status(404).json({ "message": "Book not found" });
         }
@@ -101,7 +101,7 @@ const deleteBook = async function (req, res) {
             return res.status(500).json({ message: 'Error deleting book' });
         }
 
-        return res.status(200).json({ 
+        return res.status(200).json({
             message: 'Book deleted successfully',
             deletedReviewsCount: deleteResult.deletedCount
         });
