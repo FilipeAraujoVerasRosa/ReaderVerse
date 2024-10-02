@@ -37,6 +37,7 @@ app.get('/api', function (req, res) {
 app.use("/api/books/v1", require('./routes/bookRoutes'));
 app.use("/api/users/v1", require('./routes/userRoutes'));
 app.use("/api/authors/v1", require('./routes/authorRoutes'));
+app.use("/api/reviews/v1", require('./routes/reviewRoutes'));
 
 
 // Catch all non-error handler for api (i.e., 404 Not Found)

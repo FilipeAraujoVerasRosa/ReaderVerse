@@ -1,4 +1,5 @@
 const Book = require("../models/book");
+const Review = require('../models/review');
 
 const createBook = async function (req, res) {
     try {
@@ -86,13 +87,24 @@ const getBookById = async function (req, res) {
 const deleteBook = async function (req, res) {
     try {
         const isbn = req.params.isbn;
-        const deletedBook = await Book.findOneAndDelete({ "isbn": isbn });
-
-        if (!deletedBook) {
+        const book = await Book.findOne({ isbn: isbn });
+        
+        if (!book) {
             return res.status(404).json({ "message": "Book not found" });
         }
 
-        return res.status(200).json(deletedBook);
+        const deleteResult = await Review.deleteMany({ book: book._id });
+
+        const deletedBook = await Book.deleteOne({ _id: book._id });
+
+        if (deletedBook.deletedCount === 0) {
+            return res.status(500).json({ message: 'Error deleting book' });
+        }
+
+        return res.status(200).json({ 
+            message: 'Book deleted successfully',
+            deletedReviewsCount: deleteResult.deletedCount
+        });
 
     } catch (err) {
         return res.status(500).json({ message: 'Error deleting book', error: err });
