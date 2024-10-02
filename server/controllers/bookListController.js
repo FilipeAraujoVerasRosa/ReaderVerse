@@ -117,7 +117,7 @@ const updateListName = async function (req, res) {
         updatedList.name = req.body.name;
         await updatedList.save();
 
-        return res.status(200).json(updatedList);
+        return res.status(201).json(updatedList);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching the list', error: err });
@@ -153,7 +153,7 @@ const addBookToList = async function (req, res) {
             await bookList.save();
             await user.save();
 
-            return res.status(200).json(bookList);
+            return res.status(201).json(bookList);
 
         } else {
             return res.status(404).json({ error: 'Book already included' })
