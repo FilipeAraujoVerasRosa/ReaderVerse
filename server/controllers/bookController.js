@@ -7,7 +7,7 @@ const createBook = async function (req, res) {
             ...req.body,
             synopsis: req.body.synopsis
         });
-        await book.save(); s
+        await book.save(); 
         console.log("Saved");
         return res.status(201).json(book);
 

@@ -13,19 +13,18 @@
                   </div>
               </div>
               <div class="col">
-                  <!--TODO: fix the formatting and sending the information-->
                   <b-button class="btn_message" v-on:click="postBook()">Post book</b-button><br>
-                  Name: <input v-model="name"><br>
-                  Author: <input v-model="author"><br>
-                  Isbn: <input v-model="isbn"><br>
-                  Genre: <input v-model="genre"><br>
-                  Publication: <input v-model="publication_date"><br>
-                  Synopsis: <input v-model="synopsis"><br>
-                  <p>{{ message }}</p>
+                  Name: <br><input v-model="name"><br>
+                  Author: <br><input v-model="author"><br>
+                  Isbn: <br><input v-model="isbn"><br>
+                  Genre: <br><input v-model="genre"><br>
+                  Publication: <br><input v-model="publication_date" placeholder="yyyy-mm-dd"><br>
+                  Synopsis: <br><input v-model="synopsis"><br>
+                  <p class="col-xl-12">{{ postMessage }}</p>
               </div>
               <div class="col">
                   <b-button class="btn_message" v-on:click="deleteBooks()">Delete books</b-button>
-                  <p class="col-xl-12">{{message}}</p>
+                  <p class="col-xl-12">{{deleteMessage}}</p>
               </div>
           </div>
       </div>
@@ -42,7 +41,8 @@ export default {
   data() {
     return {
       books: [],
-      message: '',
+      deleteMessage: '',
+      postMessage: '',
       name: '',
       author: '',
       isbn: '',
@@ -74,9 +74,8 @@ export default {
           publication_date: this.publication_date,
           synopsis: this.synopsis
         })
-
         this.books.push(response.data)
-        this.message = 'Book posted!'
+        this.postMessage = 'Book posted!'
       } catch (error) {
         console.log('Error posting book', error)
       }
@@ -86,7 +85,7 @@ export default {
       try {
         const response = await Api.delete('/books/v1')
         this.books = response
-        this.message = 'Books deleted sucessfully!'
+        this.deleteMessage = 'Books deleted sucessfully!'
       } catch (error) {
         console.log('Error deleting books', error)
       }
