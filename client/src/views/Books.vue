@@ -26,6 +26,16 @@
                   <b-button class="btn_message" v-on:click="deleteBooks()">Delete books</b-button>
                   <p class="col-xl-12">{{deleteMessage}}</p>
               </div>
+              <div class="col">
+                  <b-button class="btn_message" v-on:click="getBook(isbn)">Get book</b-button><br>
+                  Isbn: <br><input v-model="isbn"><br><br>
+                  <p>{{ book.name }}</p>
+              </div>
+              <div class="col">
+                  <b-button class="btn_message" v-on:click="deleteBook(isbn)">Delete book</b-button><br>
+                  Isbn: <br><input v-model="isbn"><br><br>
+                  <p>{{ deleteMessage }}</p>
+              </div>
           </div>
       </div>
       </b-container>
@@ -41,6 +51,7 @@ export default {
   data() {
     return {
       books: [],
+      book: '',
       deleteMessage: '',
       postMessage: '',
       name: '',
@@ -88,6 +99,24 @@ export default {
         this.deleteMessage = 'Books deleted sucessfully!'
       } catch (error) {
         console.log('Error deleting books', error)
+      }
+    },
+    async getBook(isbn) {
+      try {
+        const response = await Api.get(`/books/v1/${isbn}`)
+        this.book = response.data
+        console.log(this.book)
+      } catch (error) {
+        console.log('Error retrieving book', error)
+      }
+    },
+    async deleteBook(isbn) {
+      try {
+        const response = await Api.delete(`/books/v1/${isbn}`)
+        this.book = response.data
+        this.deleteMessage = 'Book deleted successfully'
+      } catch (error) {
+        console.log('Error deleting book', error)
       }
     }
   }
