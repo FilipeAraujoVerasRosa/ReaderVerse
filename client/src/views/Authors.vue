@@ -5,7 +5,7 @@
             <div class="buttons">
                 <div class="row">
                     <div class="col">
-                        <b-button class="btn_message" v-on:click="getAllAuthors">Get authors</b-button>
+                        <b-button class="btn_message" v-on:click="getAllAuthors()">Get authors</b-button>
                         <p class="col-xl-12">All authors on the server:</p>
                         <div v-for="author in authors" :key="author._id"><br>
                             <p>{{ author.fullname }}</p>
