@@ -47,13 +47,13 @@ export default {
       try {
         console.log(this.authorData)
         const response = await Api.post('/authors/v1', {
-          name: this.authorData.fullname,
+          fullname: this.authorData.fullname,
           birthdate: this.authorData.birthdate,
           deathdate: this.authorData.deathdate,
           bio: this.authorData.bio,
           books: this.authorData.books
         })
-        this.author.push(response.data)
+        this.authors.push(response.data)
         this.message = 'Author created successfully!'
       } catch (error) {
         this.message = 'Error creating author'
