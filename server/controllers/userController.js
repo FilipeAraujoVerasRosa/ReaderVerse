@@ -42,7 +42,15 @@ const getUserById = async function (req, res) {
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
-        return res.status(200).json(user);
+        return res.status(200).json({
+            "user": user,
+            "links": {
+                "ref": "User lists",
+                "href": "http://localhost:3000/api/users/v1/:username/bookLists"
+            }
+        });
+        //TODO: improve how the hateoas is used
+        //TODO: add implementation to use the link in the frontend
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching user', error: err });
     }
