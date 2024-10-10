@@ -1,0 +1,65 @@
+<template>
+    <div>
+        <form>
+            <b-button @click="createAuthor">Create Author</b-button><br><br>
+
+            <label>Author name:</label><br>
+            <input type="text" required v-model="authorData.fullname"><br>
+
+            <label>Birthdate: </label><br>
+            <input type="text" required v-model="authorData.birthdate"><br>
+
+            <label>Deathdate:</label><br>
+            <input type="text" required v-model="authorData.deathdate"><br>
+
+            <label>Bio:</label><br>
+            <input type="text" required v-model="authorData.bio"><br>
+
+            <label>Books: </label><br>
+            <input type="text" required v-model="authorData.books"
+            placeholder="Book isbn"><br>
+
+        </form><br>
+        <p>{{ message }}</p>
+    </div>
+</template>
+
+<script>
+import { Api } from '@/Api'
+
+export default {
+  name: 'Create Author',
+  data() {
+    return {
+      authors: [],
+      authorData: {
+        fullname: '',
+        birthdate: '',
+        deathdate: '',
+        bio: '',
+        books: []
+      },
+      message: ''
+    }
+  },
+  methods: {
+    async createAuthor() {
+      try {
+        console.log(this.authorData)
+        const response = await Api.post('/authors/v1', {
+          name: this.authorData.fullname,
+          birthdate: this.authorData.birthdate,
+          deathdate: this.authorData.deathdate,
+          bio: this.authorData.bio,
+          books: this.authorData.books
+        })
+        this.author.push(response.data)
+        this.message = 'Author created successfully!'
+      } catch (error) {
+        this.message = 'Error creating author'
+        console.log(error)
+      }
+    }
+  }
+}
+</script>
