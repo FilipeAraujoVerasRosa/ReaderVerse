@@ -35,4 +35,9 @@
   text-align: center;
   color: #2c3e50;
 }
+#nav {
+  background-color: whitesmoke;
+  width: 100%;
+  height: 100px;
+}
 </style>
