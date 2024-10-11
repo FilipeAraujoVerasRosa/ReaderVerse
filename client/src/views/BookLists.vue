@@ -5,8 +5,9 @@
             <div class="buttons">
                 <div class="row">
                     <div class="col">
-                        <b-button class="btn_message" v-on:click="getAllBookLists()">Get BookLists</b-button>
-                        <p class="col-xl-12">All bookLists on the server:</p>
+                        <b-button class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
+                        Username: <input v-model="username"><br><br>
+                        <p class="col-xl-12">Booklists for {{ username }}:</p>
                         <div v-for="bookList in bookLists" :key="bookList._id"><br>
                             <p>{{ bookList.name }}</p>
                         </div>
@@ -39,17 +40,23 @@ export default {
     }
   },
   methods: {
-    async getAllBookLists() {
+    async getAllBookLists(username) {
       try {
-        console.log('Post bookLists first')
-        const response = await Api.get('/users/v1/bookLists')
+        console.log(`Fetching book lists for ${username}`)
+        const response = await Api.get(`/users/v1/${username}/bookLists`)
         console.log(response)
-        this.bookLists = response.data.BookLists
+        if (response.data.bookLists) {
+          this.bookLists = response.data.bookLists
+        } else {
+          this.bookLists = []
+          console.log('No book lists found for this user')
+        }
       } catch (error) {
         this.bookLists = []
-        console.log('Failed to get bookLists', error)
+        console.log('Failed to get book lists', error)
       }
     },
+
     async createBookList(username) {
       try {
         const response = await Api.post(`/users/v1/${username}/bookLists`, {
