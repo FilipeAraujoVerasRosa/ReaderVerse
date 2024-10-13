@@ -10,6 +10,7 @@ const createBookList = async function (req, res) {
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
+        console.log(req.body);
 
         const bookList = new BookList(req.body);
         await bookList.save();
