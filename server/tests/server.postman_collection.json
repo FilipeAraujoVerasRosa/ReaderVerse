@@ -1089,7 +1089,7 @@
 					"response": []
 				},
 				{
-					"name": "Specific book",
+					"name": "Patch specific book",
 					"event": [
 						{
 							"listen": "test",
@@ -1109,13 +1109,13 @@
 						"header": [
 							{
 								"key": "X-HTTP-Method-Override",
-								"value": "PUT",
+								"value": "PATCH",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"synopsis\":  \"Now has a synopsis\"\r\n}",
+							"raw": "{\r\n    \"synopsis\":  \"Now it has another synopsis\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
