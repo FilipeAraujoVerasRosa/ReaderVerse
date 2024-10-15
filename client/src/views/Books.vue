@@ -9,6 +9,9 @@
               <update-book></update-book>
             </b-col>
             <b-col>
+              <partial-update-book></partial-update-book>
+            </b-col>
+            <b-col>
               <b-button variant="primary" @click="getBooks">Retrieve books</b-button><br><br>
               <p v-if="books.length > 0">Here are all books: </p>
               <p v-show="books.length <= 0">No books in the system</p>
@@ -42,9 +45,10 @@ import { Api } from '@/Api'
 import IsbnInput from '../components/IsbnInput.vue'
 import CreateBook from '@/components/CreateBook.vue'
 import UpdateBook from '@/components/UpdateBook.vue'
+import PartialUpdateBook from '@/components/PartialUpdateBook.vue'
 
 export default {
-  components: { CreateBook, IsbnInput, UpdateBook },
+  components: { CreateBook, IsbnInput, UpdateBook, PartialUpdateBook },
   name: 'Book',
   data() {
     return {
