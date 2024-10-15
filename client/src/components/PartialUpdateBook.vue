@@ -2,26 +2,26 @@
     <div>
         <form>
 
-            <b-button @click="createBook">Create Book</b-button><br><br>
+            <b-button variant="primary" @click="patchBook()">Partial Update</b-button><br><br>
+
             <label>Book name:</label><br>
+            <input type="text" v-model="bookData.name"><br>
 
-            <input type="text" required v-model="bookData.name"><br>
             <label>Author:</label><br>
+            <input type="text" v-model="bookData.author"><br>
 
-            <input type="text" required v-model="bookData.author"><br>
             <label>Isbn:</label><br>
-
             <input type="text" required v-model="bookData.isbn"><br>
+
             <label>Genre:</label><br>
+            <input type="text" v-model="bookData.genre"><br>
 
-            <input type="text" required v-model="bookData.genre"><br>
             <label>Publication date:</label><br>
-
-            <input type="text" required v-model="bookData.publication_date"
+            <input type="text" v-model="bookData.publication_date"
             placeholder="yyyy-mm-dd"><br>
 
             <label>Synopsis:</label><br>
-            <input type="text" required v-model="bookData.synopsis"><br>
+            <input type="text" v-model="bookData.synopsis"><br>
         </form><br>
         <p>{{ message }}</p>
     </div>
@@ -31,10 +31,9 @@
 import { Api } from '@/Api'
 
 export default {
-  name: 'BookForm',
+  name: 'PartialUpdate',
   data() {
     return {
-      isEdit: false,
       bookData: {
         name: '',
         author: '',
@@ -47,10 +46,11 @@ export default {
     }
   },
   methods: {
-    async createBook() {
+    async patchBook() {
       try {
         console.log(this.bookData)
-        const response = await Api.post('/books/v1', {
+        console.log(this.bookData.isbn)
+        await Api.patch(`/books/v1/${this.bookData.isbn}`, {
           name: this.bookData.name,
           author: this.bookData.author,
           isbn: this.bookData.isbn,
@@ -58,10 +58,10 @@ export default {
           publication_date: this.bookData.publication_date,
           synopsis: this.bookData.synopsis
         })
-        this.books.push(response.data)
-        this.message = 'Book created successfully!'
+        this.message = 'Book updated successfully!'
       } catch (error) {
-        this.message = 'Error creating book'
+        this.message = 'Error updating book'
+        console.log(error.message)
       }
     }
   }

@@ -1,49 +1,54 @@
 <template>
-      <b-container fluid>
-        <h1>Our book app</h1>
-        <p>Welcome to our beautiful app</p>
-        <div class="buttons">
-          <div class="row">
-            <div class="col">
-              <book-form></book-form>
-            </div>
-            <div class="col">
-              <b-button @click="getBooks">Retrieve books</b-button><br><br>
+      <b-container fluid><br>
+        <h1>Our book app</h1><br>
+          <b-row>
+            <b-col>
+              <create-book></create-book>
+            </b-col>
+            <b-col>
+              <update-book></update-book>
+            </b-col>
+            <b-col>
+              <partial-update-book></partial-update-book>
+            </b-col>
+            <b-col>
+              <b-button variant="primary" @click="getBooks">Retrieve books</b-button><br><br>
               <p v-if="books.length > 0">Here are all books: </p>
               <p v-show="books.length <= 0">No books in the system</p>
               <div v-for="book in books" :key="book._id">
                 {{ book.name }}
               </div>
-            </div>
-            <div class="col">
-              <b-button @click="deleteBooks">Delete books</b-button><br><br>
+            </b-col>
+            <b-col>
+              <b-button variant="primary" @click="deleteBooks">Delete books</b-button><br><br>
               <p>{{message}}</p>
-            </div>
-            <div class="col">
-              <b-button @click="getBook(isbn)">Retrieve book</b-button><br><br>
+            </b-col>
+            <b-col>
+              <b-button variant="primary" @click="getBook(isbn)">Retrieve book</b-button><br><br>
               <isbn-input @update:isbn="isbn = $event"></isbn-input><br><br>
               <p v-if="book.name">Book Name: {{ book.name }}</p>
               <p v-else>No book found</p>
-            </div>
-            <div class="col">
-              <b-button @click="deleteBook(isbn)">Delete book</b-button><br><br>
+            </b-col>
+            <b-col>
+              <b-button variant="primary" @click="deleteBook(isbn)">Delete book</b-button><br><br>
               <isbn-input @update:isbn="isbn = $event"></isbn-input><br><br>
               <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
               <p v-else>Error deleting book</p>
-            </div>
-          </div>
-        </div>
+            </b-col>
+          </b-row>
       </b-container>
 </template>
 
 <script>
 // @ is an alias to /src
 import { Api } from '@/Api'
-import BookForm from '@/components/BookForm.vue'
 import IsbnInput from '../components/IsbnInput.vue'
+import CreateBook from '@/components/CreateBook.vue'
+import UpdateBook from '@/components/UpdateBook.vue'
+import PartialUpdateBook from '@/components/PartialUpdateBook.vue'
 
 export default {
-  components: { BookForm, IsbnInput },
+  components: { CreateBook, IsbnInput, UpdateBook, PartialUpdateBook },
   name: 'Book',
   data() {
     return {

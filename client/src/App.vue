@@ -6,7 +6,7 @@
           <router-link to="/">Home</router-link>
         </div>
         <div class="col">
-          <router-link to="/login">Login</router-link>
+          <router-link to="/users">User</router-link>
         </div>
         <div class="col">
           <router-link to="/signup">Sign Up</router-link> <!-- New sign-up link -->
@@ -34,5 +34,10 @@
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
+}
+#nav {
+  background-color: whitesmoke;
+  width: 100%;
+  height: 100px;
 }
 </style>
