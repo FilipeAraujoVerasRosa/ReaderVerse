@@ -5,13 +5,15 @@ import Books from './views/Books.vue'
 import Authors from './views/Authors.vue'
 import SignUp from './views/SignUp.vue'
 import BookLists from './views/BookLists.vue'
+import Users from './views/Users.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
   { path: '/books', name: 'books', component: Books },
   { path: '/authors', name: 'authors', component: Authors },
   { path: '/signup', name: 'signup', component: SignUp },
-  { path: '/bookLists', name: 'bookLists', component: BookLists }
+  { path: '/bookLists', name: 'bookLists', component: BookLists },
+  { path: '/users', name: 'users', component: Users }
 ]
 
 const router = createRouter({

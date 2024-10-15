@@ -6,7 +6,7 @@
           <router-link to="/">Home</router-link>
         </div>
         <div class="col">
-          <router-link to="/login">Login</router-link>
+          <router-link to="/users">User</router-link>
         </div>
         <div class="col">
           <router-link to="/signup">Sign Up</router-link> <!-- New sign-up link -->
