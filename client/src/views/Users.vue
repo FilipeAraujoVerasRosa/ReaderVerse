@@ -2,34 +2,32 @@
     <b-container fluid>
       <h1>Our User page</h1>
       <p>Hopefully it works</p>
-      <div class="buttons">
-        <div class="row">
-          <div class="col">
-            <b-button @click="getUsers()">Retrieve Users</b-button><br><br>
-            <p v-if="users.length > 0">Here are all users: </p>
-            <p v-show="users.length <= 0">No users in the system</p>
-            <div v-for="user in users" :key="user.username">
-              {{ user.username }}
-            </div>
+      <b-row>
+        <b-col>
+          <b-button variant="primary" @click="getUsers()">Retrieve Users</b-button><br><br>
+          <p v-if="users.length > 0">Here are all users: </p>
+          <p v-show="users.length <= 0">No users in the system</p>
+          <div v-for="user in users" :key="user.username">
+            {{ user.username }}
           </div>
-          <div class="col">
-            <b-button @click="deleteUsers()">Delete users</b-button><br><br>
-            <p>{{message}}</p>
-          </div>
-          <div class="col">
-            <b-button @click="getUser(username)">Retrieve user</b-button><br><br>
-            <username-input @update:username="username = $event"></username-input><br><br>
-            <p v-if="user.username">The user's username: {{ user.username }}</p>
-            <p v-else>No user found</p>
-          </div>
-          <div class="col">
-            <b-button @click="deleteUser(username)">Delete user</b-button><br><br>
-            <username-input @update:username="username = $event"></username-input><br><br>
-            <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-            <p v-else>Error deleting user</p>
-          </div>
-        </div>
-      </div>
+        </b-col>
+        <b-col>
+          <b-button variant="primary" @click="deleteUsers()">Delete users</b-button><br><br>
+          <p>{{message}}</p>
+        </b-col>
+        <b-col>
+          <b-button variant="primary" @click="getUser(username)">Retrieve user</b-button><br><br>
+          <username-input @update:username="username = $event"></username-input><br><br>
+          <p v-if="user.username">The user's username: {{ user.username }}</p>
+          <p v-else>No user found</p>
+        </b-col>
+        <b-col>
+          <b-button variant="primary" @click="deleteUser(username)">Delete user</b-button><br><br>
+          <username-input @update:username="username = $event"></username-input><br><br>
+          <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
+          <p v-else>Error deleting user</p>
+        </b-col>
+      </b-row>
     </b-container>
 </template>
 

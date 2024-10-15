@@ -2,7 +2,7 @@
     <div>
         <form>
 
-            <b-button @click="createBook">Create Book</b-button><br><br>
+            <b-button variant="primary" @click="createBook">Create Book</b-button><br><br>
             <label>Book name:</label><br>
 
             <input type="text" required v-model="bookData.name"><br>
@@ -21,7 +21,7 @@
             placeholder="yyyy-mm-dd"><br>
 
             <label>Synopsis:</label><br>
-            <input type="text" required v-model="bookData.synopsis"><br>
+            <input type="text" v-model="bookData.synopsis"><br>
         </form><br>
         <p>{{ message }}</p>
     </div>
@@ -31,10 +31,9 @@
 import { Api } from '@/Api'
 
 export default {
-  name: 'BookForm',
+  name: 'CreateBook',
   data() {
     return {
-      isEdit: false,
       bookData: {
         name: '',
         author: '',

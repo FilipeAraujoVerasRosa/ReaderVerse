@@ -1,28 +1,24 @@
 <template>
-    <div>
-        <b-container fluid>
-            <h1 class="display-5 fw bold">Our BookLists page</h1>
-            <div class="buttons">
-                <div class="row">
-                    <div class="col">
-                        <b-button class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
-                        Username: <input v-model="username"><br><br>
-                        <p class="col-xl-12">Booklists for {{ username }}:</p>
-                        <div v-for="bookList in bookLists" :key="bookList._id"><br>
-                            <p>{{ bookList.name }}</p>
-                        </div>
-                    </div>
-                    <div class="col">
-                      <b-button class="btn_message" v-on:click="createBookList(username)">Create a bookList</b-button><br>
-                      Username: <br><input v-model="username"><br>
-                      Name: <br><input v-model="name"><br>
-                      Books: <br><input v-model="books"><br>
-                      <p class="col-xl-12">{{ postMessage }}</p>
-                    </div>
-                </div>
-            </div>
-        </b-container>
-    </div>
+  <b-container fluid>
+    <h1 class="display-5 fw bold">Our BookLists page</h1>
+    <b-row>
+      <b-col>
+        <b-button variant="primary" class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
+        Username: <input v-model="username"><br><br>
+        <p class="col-xl-12">Booklists for {{ username }}:</p>
+        <div v-for="bookList in bookLists" :key="bookList._id"><br>
+          <p>{{ bookList.name }}</p>
+        </div>
+      </b-col>
+      <b-col>
+        <b-button variant="primary" class="btn_message" v-on:click="createBookList(username)">Create a bookList</b-button><br>
+        Username: <br><input v-model="username"><br>
+        Name: <br><input v-model="name"><br>
+        Books: <br><input v-model="books"><br>
+        <p class="col-xl-12">{{ postMessage }}</p>
+      </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
