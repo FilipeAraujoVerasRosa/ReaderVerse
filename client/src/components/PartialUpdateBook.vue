@@ -5,23 +5,23 @@
             <b-button variant="primary" @click="patchBook()">Partial Update</b-button><br><br>
 
             <label>Book name:</label><br>
-            <input type="text" required v-model="bookData.name"><br>
+            <input type="text" v-model="bookData.name"><br>
 
             <label>Author:</label><br>
-            <input type="text" required v-model="bookData.author"><br>
+            <input type="text" v-model="bookData.author"><br>
 
             <label>Isbn:</label><br>
             <input type="text" required v-model="bookData.isbn"><br>
 
             <label>Genre:</label><br>
-            <input type="text" required v-model="bookData.genre"><br>
+            <input type="text" v-model="bookData.genre"><br>
 
             <label>Publication date:</label><br>
-            <input type="text" required v-model="bookData.publication_date"
+            <input type="text" v-model="bookData.publication_date"
             placeholder="yyyy-mm-dd"><br>
 
             <label>Synopsis:</label><br>
-            <input type="text" required v-model="bookData.synopsis"><br>
+            <input type="text" v-model="bookData.synopsis"><br>
         </form><br>
         <p>{{ message }}</p>
     </div>
