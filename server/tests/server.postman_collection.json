@@ -3,8 +3,8 @@
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38096908",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
+		"_exporter_id": "38095729",
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095729"
 	},
 	"item": [
 		{
@@ -1105,8 +1105,14 @@
 						}
 					],
 					"request": {
-						"method": "PATCH",
-						"header": [],
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-HTTP-Method-Override",
+								"value": "PUT",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"synopsis\":  \"Now has a synopsis\"\r\n}",
@@ -1739,7 +1745,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists/",
+							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
@@ -1748,8 +1754,7 @@
 								"users",
 								"v1",
 								"{{newUsername}}",
-								"bookLists",
-								""
+								"bookLists"
 							]
 						}
 					},
