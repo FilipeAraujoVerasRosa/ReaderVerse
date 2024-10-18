@@ -3,7 +3,7 @@
     <h1>Welcome to Our Book App</h1>
     <p>Login into your account</p>
 
-    <b-form @submit.prevent="submitForm(username)">
+    <b-form @submit.prevent="submitForm()">
       <b-form-group label="Username" label-for="username">
         <b-form-input
           id="username"
@@ -42,13 +42,21 @@ export default {
     }
   },
   methods: {
-    async submitForm(username) {
+    async submitForm() {
       try {
-        const response = await Api.get(`/users/v1/${username}`)
-        this.username = response.data.username
-        this.password = response.data.password
+        const response = await Api.post('/users/v1/login', {
+          username: this.username,
+          password: this.password
+
+        })
+
+        const { token } = response.data
+        localStorage.setItem('authToken', token)
+
         this.message = 'Logged in successfully'
       } catch (error) {
+        console.error(error)// Shows the error details in the console
+
         this.message = 'Username or password incorrect'
         console.log(error)
       }

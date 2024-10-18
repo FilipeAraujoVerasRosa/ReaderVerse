@@ -26,6 +26,7 @@ var userSchema = new Schema({
 
     followers: {
         type: Number,
+        default: 0,
         required: true
     },
 
@@ -33,9 +34,20 @@ var userSchema = new Schema({
         type: String
     },
 
+    // Default book lists
+    currentReadList: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Book'
+    }],
+
+    tbrList: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Book'
+    }],
+
     bookLists: [{
         type: Schema.Types.ObjectId,
-        ref: 'bookList',
+        ref: 'bookList'
     }]
 
 });
