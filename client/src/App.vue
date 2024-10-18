@@ -12,6 +12,9 @@
           <router-link to="/signup">Sign Up</router-link> <!-- New sign-up link -->
         </div>
         <div class="col">
+          <router-link to="/profile">Profile</router-link>
+        </div>
+        <div class="col">
           <router-link to="/books">Books</router-link>
         </div>
         <div class="col">
