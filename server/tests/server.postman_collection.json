@@ -1572,7 +1572,7 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Book is created\", function(){\r",
+									"pm.test(\"Review is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
@@ -2290,6 +2290,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "DELETE",
 						"header": [],
 						"body": {
