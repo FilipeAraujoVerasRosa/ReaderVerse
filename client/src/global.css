@@ -2,8 +2,8 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: #2c3e50;
     background-color: #CBD2A4;
-    height: 100vh;
     text-align: center;
+    height: 100vh;
 }
 
 .router {
@@ -12,7 +12,20 @@
 
 nav {
     font-size: 20px;
-    margin-left: 30px;
+    margin-bottom: 10px;
+    border-style: outset;
+    border-top: 0em;
+}
+
+.tittle {
+    text-align: left;
+    padding-left: 30px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+}
+
+h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
 }
 
 p {
@@ -20,18 +33,18 @@ p {
     line-height: 1.6;
     max-width: 700px;
     margin: 20px auto;
+    margin-left: 30px;
     font-size: 1.1rem;
     font-weight: bold;
 }
 
-#signup-container {
+#img {
+    max-height: 55%;
+}
 
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    height: 520px;
+#signup-container {
+    height: auto;
     width: 400px;
-    transform: translate(-50%, -50%);
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);

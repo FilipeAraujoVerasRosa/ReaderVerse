@@ -1,10 +1,9 @@
 <template>
   <div class="app">
       <b-navbar class="nav-background">
-        <b-navbar-brand>ReaderVerse</b-navbar-brand>
-        <div class="d-flex justify-content-center w-100">
+        <b-navbar-brand><router-link class="router" to="/">ReaderVerse</router-link></b-navbar-brand>
+        <div class="d-flex justify-content-center">
           <b-nav pills><br>
-            <b-nav-item class="m-1"><router-link class="router" to="/">Home</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/users">User</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/signup">Sign Up</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/login">Login</router-link></b-nav-item>

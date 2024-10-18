@@ -1,6 +1,6 @@
 <template>
   <b-container fluid>
-    <h1 class="display-5 fw bold">Our BookLists page</h1>
+    <h1 class="fw bold">Our BookLists page</h1>
     <b-row>
       <b-col>
         <b-button variant="primary" class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
@@ -70,7 +70,5 @@ export default {
 </script>
 
 <style>
-.btn_message{
-    margin-bottom: 1em;
-}
+@import "../global.css";
 </style>

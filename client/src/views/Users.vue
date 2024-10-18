@@ -1,6 +1,6 @@
 <template>
     <b-container fluid>
-      <h1>Our User page</h1>
+      <h1 class="fw-bold">Welcome traveler!</h1>
       <p>Hopefully it works</p>
       <b-row>
         <b-col>
@@ -89,7 +89,5 @@ export default {
 </script>
 
 <style>
-.btn_message {
-  margin-bottom: 1em;
-}
+@import "../global.css";
 </style>
