@@ -29,6 +29,8 @@ test:
   variables:
     MONGODB_URI: "mongodb://mongo:27017/serverTestDB"
   script:
+    - echo "Creating .env file in root"
+    - echo "JWT_SECRET=$JWT_SECRET" > .env
     - cd server
     - npm run ci-test
 
