@@ -21,7 +21,9 @@
           placeholder="Enter your password"
         ></b-form-input><br>
       </b-form-group>
-      <b-button id="button" type="submit" variant="primary">Log in</b-button><br><br>
+      <div class="d-flex justify-content-center">
+        <b-button type="submit" variant="primary">Log in</b-button><br><br>
+      </div>
       <p>{{ message }}</p>
     </b-form>
 

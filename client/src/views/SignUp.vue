@@ -40,7 +40,9 @@
           ></b-form-input>
         </b-form-group><br>
 
-        <b-button style="text-align: center;" size="large" type="submit" variant="primary">Sign Up</b-button><br>
+        <div class="d-flex justify-content-center">
+          <b-button type="submit" variant="primary">Sign up</b-button><br><br>
+        </div>
       </b-form>
 
       <p>{{ postMessage }}</p>
