@@ -1,42 +1,26 @@
 <template>
-  <div>
-    <b-container fluid><br>
-      <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
-      <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
-    </b-container>
+  <div id="home">
+      <b-row class="row-6">
+        <b-col class="col-6"><br>
+          <h1 class="fw-bold t-2">Welcome to our App</h1>
+          <p class="fs-4">This is group 11's App</p>
+        </b-col>
+        <b-col>
+        </b-col>
+      </b-row>
+      <b-row>
+
+      </b-row>
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
-import { Api } from '@/Api'
 
 export default {
-  name: 'home',
-  data() {
-    return {
-      message: 'none'
-    }
-  },
-  methods: {
-    getMessage() {
-      Api.get('/')
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    }
-  }
+  name: 'home'
 }
 </script>
 
 <style>
-.btn_message {
-  margin-bottom: 1em;
-}
+@import '../global.css';
 </style>
