@@ -1,10 +1,8 @@
 <template>
-    <div class="signup-container">
-      <h1>Welcome to Our Book App</h1>
-      <p>Create an account to get started</p>
-
+    <div id="signup-container">
+      <h1 style="text-align: center;">Sign up here</h1>
       <b-form @submit.prevent="submitForm">
-        <b-form-group label="Username" label-for="username">
+        <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">
           <b-form-input
             id="username"
             v-model="username"
@@ -13,7 +11,7 @@
           ></b-form-input>
         </b-form-group>
 
-        <b-form-group label="Password" label-for="password">
+        <b-form-group class="m-2" label="Password" label-for="password">
           <b-form-input
             id="password"
             type="password"
@@ -23,7 +21,7 @@
           ></b-form-input>
         </b-form-group>
 
-        <b-form-group label="Email" label-for="email">
+        <b-form-group class="m-2" label="Email" label-for="email">
           <b-form-input
             id="email"
             type="email"
@@ -33,7 +31,7 @@
           ></b-form-input>
         </b-form-group>
 
-        <b-form-group label="Name" label-for="name">
+        <b-form-group class="m-2" label="Name" label-for="name">
           <b-form-input
             id="name"
             v-model="name"
@@ -42,7 +40,9 @@
           ></b-form-input>
         </b-form-group><br>
 
-        <b-button type="submit" variant="primary">Sign Up</b-button><br>
+        <div class="d-flex justify-content-center">
+          <b-button type="submit" variant="primary">Sign up</b-button><br><br>
+        </div>
       </b-form>
 
       <p>{{ postMessage }}</p>
@@ -84,10 +84,6 @@ export default {
 }
 </script>
 
-  <style>
-  .signup-container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-  </style>
+<style>
+@import '../global.css';
+</style>

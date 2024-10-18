@@ -1,7 +1,7 @@
 <template>
     <div>
         <form>
-            <b-button @click="createAuthor">Create Author</b-button><br><br>
+            <b-button variant="primary" @click="createAuthor">Create Author</b-button><br><br>
 
             <label>Author name:</label><br>
             <input type="text" required v-model="authorData.fullname"><br>

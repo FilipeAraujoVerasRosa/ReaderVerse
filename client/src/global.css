@@ -1,0 +1,62 @@
+.app {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #2c3e50;
+    background-color: #CBD2A4;
+    height: 100vh;
+    text-align: center;
+}
+
+.router {
+    color: black
+}
+
+nav {
+    font-size: 20px;
+    margin-left: 30px;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+#signup-container {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 520px;
+    width: 400px;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 20px;
+    font-size: 18px;
+    color: black;
+    border: none;
+    text-align: left;
+}
+
+#login-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 400px;
+    width: 400px;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 20px;
+    font-size: 18px;
+    color: black;
+    border: none;
+    text-align: left;
+}

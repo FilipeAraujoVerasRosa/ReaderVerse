@@ -1,46 +1,23 @@
 <template>
-  <div id="app">
-    <div id="nav">
-      <div class="row">
-        <div class="col">
-          <router-link to="/">Home</router-link>
+  <div class="app">
+      <b-navbar class="nav-background">
+        <b-navbar-brand>ReaderVerse</b-navbar-brand>
+        <div class="d-flex justify-content-center w-100">
+          <b-nav pills><br>
+            <b-nav-item class="m-1"><router-link class="router" to="/">Home</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/users">User</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/signup">Sign Up</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/login">Login</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/books">Books</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/authors">Authors</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="router" to="/bookLists">BookLists</router-link></b-nav-item>
+          </b-nav>
         </div>
-        <div class="col">
-          <router-link to="/users">User</router-link>
-        </div>
-        <div class="col">
-          <router-link to="/signup">Sign Up</router-link> <!-- New sign-up link -->
-        </div>
-        <div class="col">
-          <router-link to="/login">Login</router-link>
-        </div>
-        <div class="col">
-          <router-link to="/books">Books</router-link>
-        </div>
-        <div class="col">
-          <router-link to="/authors">Authors</router-link>
-        </div>
-        <div class="col">
-          <router-link to="/bookLists">BookLists</router-link>
-        </div>
-      </div>
-    </div>
-    <!-- Render the content of the current page view -->
+      </b-navbar>
     <router-view/>
   </div>
 </template>
 
 <style>
-#app {
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-#nav {
-  background-color: whitesmoke;
-  width: 100%;
-  height: 100px;
-}
+@import "./global.css";
 </style>

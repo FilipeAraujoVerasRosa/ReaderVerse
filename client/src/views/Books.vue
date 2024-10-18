@@ -24,14 +24,12 @@
               <p>{{message}}</p>
             </b-col>
             <b-col>
-              <b-button variant="primary" @click="getBook(isbn)">Retrieve book</b-button><br><br>
-              <isbn-input @update:isbn="isbn = $event"></isbn-input><br><br>
+              <isbn-input @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
               <p v-if="book.name">Book Name: {{ book.name }}</p>
               <p v-else>No book found</p>
             </b-col>
             <b-col>
-              <b-button variant="primary" @click="deleteBook(isbn)">Delete book</b-button><br><br>
-              <isbn-input @update:isbn="isbn = $event"></isbn-input><br><br>
+              <isbn-input @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
               <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
               <p v-else>Error deleting book</p>
             </b-col>
@@ -84,7 +82,7 @@ export default {
         this.book = response.data
       } catch (error) {
         this.book = ''
-        console.log(error)
+        console.log(error.message)
       }
     },
     async deleteBook(isbn) {

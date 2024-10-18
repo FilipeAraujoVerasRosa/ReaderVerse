@@ -1,10 +1,9 @@
 <template>
-  <div class="login-container">
-    <h1>Welcome to Our Book App</h1>
-    <p>Login into your account</p>
+  <div id="login-container">
+    <h1 style="text-align: center;">Login here</h1>
 
-    <b-form @submit.prevent="submitForm()">
-      <b-form-group label="Username" label-for="username">
+    <b-form @submit.prevent="submitForm(username)">
+      <b-form-group label="Username" label-for="username" label-align>
         <b-form-input
           id="username"
           v-model="username"
@@ -22,7 +21,9 @@
           placeholder="Enter your password"
         ></b-form-input><br>
       </b-form-group>
-      <b-button type="submit" variant="primary">Log in</b-button><br><br>
+      <div class="d-flex justify-content-center">
+        <b-button type="submit" variant="primary">Log in</b-button><br><br>
+      </div>
       <p>{{ message }}</p>
     </b-form>
 
@@ -66,9 +67,5 @@ export default {
 </script>
 
 <style>
-  .login-container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-  }
+@import '../global.css';
 </style>
