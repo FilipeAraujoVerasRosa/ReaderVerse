@@ -120,7 +120,7 @@ const addToTBR = async function (req, res) {
             return res.status(400).json({ message: 'Book already in TBR list' });
         }
     } catch (err) {
-        console.error('Error during addToTBR:', err);  // Add detailed error logging
+        console.error('Error during addToTBR:', err);
 
         return res.status(500).json({ message: 'Error adding book to TBR list', error: err });
     }
@@ -147,7 +147,7 @@ const addToCurrentReads = async function (req, res) {
             await user.save();
             user = await user.populate('currentReadList');
 
-            return res.status(201).json(user.currentReadList);
+            return res.status(200).json(user.currentReadList);
         } else {
             return res.status(400).json({ message: 'Book already in current read list' });
         }

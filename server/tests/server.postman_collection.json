@@ -8,7 +8,7 @@
 	},
 	"item": [
 		{
-			"name": "Create Authors",
+			"name": "Create Authors and Books",
 			"item": [
 				{
 					"name": "Create author 1",
@@ -145,6 +145,108 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Book 4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn4\", isbn);\r",
+									"\r",
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Mystery of the Lost City\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 4,\r\n    \"genre\": [\"Mystery\", \"Thriller\"],\r\n    \"publication_date\": \"2020-03-18\",\r\n    \"synopsis\": \"An archaeologist discovers an ancient city that hides a deadly secret.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn2\", isbn);\r",
+									"\r",
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Sample Book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 2,\r\n    \"genre\": [\"Fiction\", \"Adventure\"],\r\n    \"publication_date\": \"2023-09-15\",\r\n    \"synopsis\": \"This is a sample book synopsis.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -257,7 +359,7 @@
 									"pm.environment.set(\"token2\", token);\r",
 									"\r",
 									"pm.test(\"Token is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -351,7 +453,7 @@
 									"pm.environment.set(\"token\", token);\r",
 									"\r",
 									"pm.test(\"Token is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -566,7 +668,7 @@
 									"pm.environment.set(\"token\", token);\r",
 									"\r",
 									"pm.test(\"Token is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -662,7 +764,7 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Add book to list\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -713,7 +815,7 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Add book to list\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -776,6 +878,16 @@
 						"disableBodyPruning": true
 					},
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "GET",
 						"header": [],
 						"body": {
@@ -922,52 +1034,6 @@
 					"response": []
 				},
 				{
-					"name": "Book 2",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn2\", isbn);\r",
-									"\r",
-									"pm.test(\"Book is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Sample Book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 2,\r\n    \"genre\": [\"Fiction\", \"Adventure\"],\r\n    \"publication_date\": \"2023-09-15\",\r\n    \"synopsis\": \"This is a sample book synopsis.\"\r\n}\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/v1",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"v1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Book 3",
 					"event": [
 						{
@@ -993,62 +1059,6 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"name\": \"The Adventure Begins\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 3,\r\n    \"genre\": [\"Adventure\", \"Fiction\"],\r\n    \"publication_date\": \"2021-06-12\",\r\n    \"synopsis\": \"A tale of a young hero embarking on an unexpected journey.\"\r\n}\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/v1",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"v1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Book 4",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn4\", isbn);\r",
-									"\r",
-									"pm.test(\"Book is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Mystery of the Lost City\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 4,\r\n    \"genre\": [\"Mystery\", \"Thriller\"],\r\n    \"publication_date\": \"2020-03-18\",\r\n    \"synopsis\": \"An archaeologist discovers an ancient city that hides a deadly secret.\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
