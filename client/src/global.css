@@ -60,6 +60,7 @@ p {
     max-height: 90%;
     max-width: 90%;
     margin: auto;
+    padding-top: 80px;
 }
 
 .auth {

@@ -1,6 +1,6 @@
 <template>
   <div class="app">
-      <b-navbar class="nav-background">
+      <b-navbar class="nav-background fixed-top">
         <b-navbar-brand><router-link class="router" to="/">ReaderVerse</router-link></b-navbar-brand>
         <div class="d-flex justify-content-center">
           <b-nav pills><br>
