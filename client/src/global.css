@@ -1,0 +1,131 @@
+.app {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #2c3e50;
+    background-color: #CBD2A4;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+b-container {
+    height: 100%
+}
+
+#pages,
+#rowBook {
+    height: 80%;
+}
+
+.router {
+    color: black
+}
+
+nav {
+    font-size: 20px;
+    border-style: outset;
+    border-top: 0em;
+}
+
+.tittle {
+    text-align: left;
+    padding-left: 30px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 20px auto;
+    margin-left: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.content-container {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-container {
+    height: 100%;
+    padding: 10px;
+}
+
+#img {
+    object-fit: contain;
+    max-height: 90%;
+    max-width: 90%;
+    margin: auto;
+    padding-top: 80px;
+}
+
+#signup-container {
+    height: auto;
+    width: 400px;
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 20px;
+    font-size: 18px;
+    color: black;
+    border: none;
+    text-align: left;
+}
+
+#login-container {
+    height: 400px;
+    width: 400px;
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 20px;
+    font-size: 18px;
+    color: black;
+    border: none;
+    text-align: left;
+}
+
+.createBooks {
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    color: black;
+    padding: 20px;
+    margin-left: 10px;
+    border: none;
+    font-size: 18px;
+    text-align: left;
+}
+
+.specificBook {
+    height: auto;
+    width: 50%;
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 10px;
+    font-size: 18px;
+    color: black;
+    border: none;
+
+}
+
+#pBook {
+    text-align: center;
+}

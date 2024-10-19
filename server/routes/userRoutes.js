@@ -1,13 +1,19 @@
 const express = require("express");
+const authenticateToken = require("../middleware/authenticateToken.js");
 const router = express.Router();
 const {
-    createUser,
+    registerUser,
     getAllUsers,
     deleteAllUsers,
     getUserById,
+    addToCurrentReads,
+    addToTBR,
+    getCurrentReadList,
+    getTBRList,
     deleteUser,
     updateUser,
-    patchUser
+    patchUser,
+    loginUser
 
 } = require('../controllers/userController');
 
@@ -23,23 +29,28 @@ const {
 
 } = require("../controllers/bookListController");
 
-//Book list routes
+// Book list routes
 router.get("/bookLists", getAllBookLists); //might not be useful
-router.post("/:username/bookLists", createBookList);
-router.delete("/:username/bookLists/:_bookListsId", deleteUserList);
+router.post("/:username/tbrList/books", authenticateToken, addToTBR);
+router.post("/:username/currentReadList/books", authenticateToken, addToCurrentReads);
+router.get("/:username/tbrList", authenticateToken, getTBRList);
+router.get("/:username/currentReadList", authenticateToken, getCurrentReadList);
+router.post("/:username/bookLists", authenticateToken, createBookList);
+router.delete("/:username/bookLists/:_bookListsId", authenticateToken, deleteUserList);
 router.get("/:username/bookLists", getAllUserLists);
 router.get("/:username/bookLists/:_bookListsId", getList);
-router.patch("/:username/bookLists/:_bookListsId", updateListName);
-router.post("/:username/bookLists/:_bookListsId/books", addBookToList);
-router.delete("/:username/bookLists/:_bookListsId/books", deleteBookFromList);
+router.patch("/:username/bookLists/:_bookListsId", authenticateToken, updateListName);
+router.post("/:username/bookLists/:_bookListsId/books", authenticateToken, addBookToList);
+router.delete("/:username/bookLists/:_bookListsId/books", authenticateToken, deleteBookFromList);
 
-//User routes
-router.post("/", createUser);
+// User routes
+router.post("/register", registerUser);
+router.post("/login", loginUser)
+router.get("/:username", getUserById);
 router.get("/", getAllUsers);
 router.delete("/", deleteAllUsers);
-router.get("/:username", getUserById);
+router.put("/:username", authenticateToken, updateUser);
+router.patch("/:username",authenticateToken, patchUser);
 router.delete("/:username", deleteUser);
-router.put("/:username", updateUser);
-router.patch("/:username", patchUser);
 
 module.exports = router;

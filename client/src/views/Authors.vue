@@ -7,7 +7,7 @@
                 <create-author></create-author>
               </b-col>
               <b-col>
-                <b-button variant="primary" class="btn_message" @click="getAuthors()">Retrieve authors</b-button>
+                <b-button variant="dark" class="btn_message" @click="getAuthors()">Retrieve authors</b-button>
                 <p v-if="authors.length > 0">Here are all authors: </p>
                 <p v-show="authors.length <= 0">No authors in the system</p>
                 <div v-for="author in authors" :key="author._id">
@@ -15,17 +15,17 @@
                 </div>
               </b-col>
               <b-col>
-                <b-button variant="primary" class="btn_message" @click="deleteAuthors()">Delete authors</b-button>
+                <b-button variant="dark" class="btn_message" @click="deleteAuthors()">Delete authors</b-button>
                 <p>{{message}}</p>
               </b-col>
               <b-col>
-                <b-button variant="primary" @click="getAuthor(id)">Retrieve Author</b-button><br><br>
+                <b-button variant="dark" @click="getAuthor(id)">Retrieve Author</b-button><br><br>
                 <author-input @update:id="id = $event"></author-input><br>
                 <p v-if="author.fullname">Author name: {{ author.fullname }}</p>
                 <p v-else>No author found</p>
               </b-col>
               <b-col>
-              <b-button variant="primary" @click="deleteAuthor(id)">Delete author</b-button><br><br>
+              <b-button variant="dark" @click="deleteAuthor(id)">Delete author</b-button><br><br>
               <author-input @update:id="id = $event"></author-input><br>
               <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
               <p v-else>Error deleting book</p>
@@ -97,7 +97,5 @@ export default {
 </script>
 
 <style>
-.btn_message{
-    margin-bottom: 1em;
-}
+@import "../global.css";
 </style>

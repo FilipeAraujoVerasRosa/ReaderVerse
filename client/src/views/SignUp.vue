@@ -1,53 +1,52 @@
 <template>
-    <div class="signup-container">
-      <h1>Welcome to Our Book App</h1>
-      <p>Create an account to get started</p>
+  <b-container fluid class="mt-3" id="signup-container">
+    <h1 style="text-align: center;">Sign up here</h1>
+    <b-form @submit.prevent="submitForm">
+      <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">
+        <b-form-input
+          id="username"
+          v-model="username"
+          required
+          placeholder="Enter your username"
+        ></b-form-input>
+      </b-form-group>
 
-      <b-form @submit.prevent="submitForm">
-        <b-form-group label="Username" label-for="username">
-          <b-form-input
-            id="username"
-            v-model="username"
-            required
-            placeholder="Enter your username"
-          ></b-form-input>
-        </b-form-group>
+      <b-form-group class="m-2" label="Password" label-for="password">
+        <b-form-input
+          id="password"
+          type="password"
+          v-model="password"
+          required
+          placeholder="Enter your password"
+        ></b-form-input>
+      </b-form-group>
 
-        <b-form-group label="Password" label-for="password">
-          <b-form-input
-            id="password"
-            type="password"
-            v-model="password"
-            required
-            placeholder="Enter your password"
-          ></b-form-input>
-        </b-form-group>
+      <b-form-group class="m-2" label="Email" label-for="email">
+        <b-form-input
+          id="email"
+          type="email"
+          v-model="email"
+          required
+          placeholder="Enter your email"
+        ></b-form-input>
+      </b-form-group>
 
-        <b-form-group label="Email" label-for="email">
-          <b-form-input
-            id="email"
-            type="email"
-            v-model="email"
-            required
-            placeholder="Enter your email"
-          ></b-form-input>
-        </b-form-group>
+      <b-form-group class="m-2" label="Name" label-for="name">
+        <b-form-input
+          id="name"
+          v-model="name"
+          required
+          placeholder="Enter your name"
+        ></b-form-input>
+      </b-form-group><br>
 
-        <b-form-group label="Name" label-for="name">
-          <b-form-input
-            id="name"
-            v-model="name"
-            required
-            placeholder="Enter your name"
-          ></b-form-input>
-        </b-form-group><br>
-
-        <b-button type="submit" variant="primary">Sign Up</b-button><br>
-      </b-form>
-
-      <p>{{ postMessage }}</p>
-    </div>
-  </template>
+      <div class="d-flex justify-content-center">
+        <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+      </div>
+    </b-form>
+    <p>{{ postMessage }}</p>
+  </b-container>
+</template>
 
 <script>
 import { Api } from '@/Api'
@@ -66,7 +65,7 @@ export default {
   methods: {
     async submitForm() {
       try {
-        const response = await Api.post('/users/v1', {
+        const response = await Api.post('/users/v1/register', {
           username: this.username,
           password: this.password,
           email: this.email,
@@ -84,10 +83,6 @@ export default {
 }
 </script>
 
-  <style>
-  .signup-container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-  </style>
+<style>
+@import '../global.css';
+</style>

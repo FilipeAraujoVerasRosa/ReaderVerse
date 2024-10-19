@@ -10,7 +10,7 @@ var reviewSchema = new Schema({
 
     book: {
         type: Schema.Types.ObjectId,
-        ref: 'book',
+        ref: 'Book',
         required: true
     },
 
