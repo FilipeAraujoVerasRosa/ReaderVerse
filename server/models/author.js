@@ -24,7 +24,7 @@ var authorSchema = new Schema({
 
     books: [{
         type: Schema.Types.ObjectId,
-        ref: 'book'
+        ref: 'Book'
     }]
     // What about image?
 

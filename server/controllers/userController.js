@@ -1,9 +1,21 @@
-const User = require("../models/user");
 
-const createUser = async function (req, res) {
+const User = require("../models/user");
+const Book = require('../models/book');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+
+const registerUser = async function (req, res) {
+    const { username, email, password, name } = req.body;
 
     try {
-        var newUser = new User(req.body);
+        const user = await User.findOne({ email })
+        if (user) {
+            return res.status(400).json({ message: 'Email already registered.'});
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = new User({ username, email, password: hashedPassword, name});
         await newUser.save();
         console.log("Saved");
         return res.status(201).json(newUser);
@@ -13,9 +25,36 @@ const createUser = async function (req, res) {
 
 };
 
+const loginUser = async function (req, res) {
+    const { username, password } = req.body;
+
+    try {
+        const user = await User.findOne({ "username": username });
+        if (!user) {
+            return res.status(400).json({ message: 'Invalid username'});
+       
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(400).json({ message: 'Invalid password'});
+
+        }
+
+        const token = jwt.sign({ id: user._id, username: user.username}, process.env.JWT_SECRET,);
+        res.json({ token, user: {id: user._id, username: user.username}});
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({ error: 'Login failed'});
+
+    }
+}
+
 const getAllUsers = async function (req, res) {
     try {
-        var users = await User.find();
+        var users = await User.find({}, '-password');
         return res.status(200).json({ "Users": users });
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching authors', error: err });
@@ -38,7 +77,7 @@ const deleteAllUsers = async function (req, res) {
 const getUserById = async function (req, res) {
     try {
         const username = req.params.username;
-        var user = await User.findOne({ "username": username });
+        var user = await User.findOne({ "username": username }).populate('tbrList currentReadList').select('-password');
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
@@ -54,7 +93,94 @@ const getUserById = async function (req, res) {
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching user', error: err });
     }
-}
+};
+
+const addToTBR = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const isbn = req.body.isbn;
+
+        let user = await User.findOne({ "username": username }).populate('tbrList');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const book = await Book.findOne({ "isbn": isbn });
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        if (!user.tbrList.some(b => b.isbn === book.isbn)) {
+            user.tbrList.push(book._id);
+            await user.save();
+            user = await user.populate('tbrList');
+
+            return res.status(200).json(user.tbrList);
+        } else {
+            return res.status(400).json({ message: 'Book already in TBR list' });
+        }
+    } catch (err) {
+        console.error('Error during addToTBR:', err);
+
+        return res.status(500).json({ message: 'Error adding book to TBR list', error: err });
+    }
+
+};
+
+const addToCurrentReads = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const isbn = req.body.isbn;
+
+        let user = await User.findOne({ "username": username }).populate('currentReadList');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const book = await Book.findOne({ "isbn": isbn });
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        if (!user.currentReadList.some(b => b.isbn === book.isbn)) {
+            user.currentReadList.push(book._id);
+            await user.save();
+            user = await user.populate('currentReadList');
+
+            return res.status(200).json(user.currentReadList);
+        } else {
+            return res.status(400).json({ message: 'Book already in current read list' });
+        }
+    } catch (err) {
+        return res.status(500).json({ message: 'Error adding book to current read list', error: err });
+    }
+};
+
+const getTBRList = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const user = await User.findOne({ "username": username }).populate('tbrList');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        return res.status(200).json(user.tbrList);
+    } catch (err) {
+        return res.status(500).json({ message: 'Error fetching TBR list', error: err });
+    }
+};
+
+const getCurrentReadList = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const user = await User.findOne({ "username": username }).populate('currentReadList');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        return res.status(200).json(user.currentReadList);
+    } catch (err) {
+        return res.status(500).json({ message: 'Error fetching current read list', error: err });
+    }
+};
 
 const deleteUser = async function (req, res) {
     try {
@@ -80,7 +206,9 @@ const updateUser = async function (req, res) {
         }
 
         updatedUser.username = req.body.username;
-        updatedUser.password = req.body.password;
+        const password = req.body.password;
+        const hashedPassword = await bcrypt.hash(password, 10);
+        updatedUser.password = hashedPassword;
         updatedUser.email = req.body.email;
         updatedUser.name = req.body.name;
         updatedUser.followers = req.body.followers;
@@ -104,7 +232,10 @@ const patchUser = async function (req, res) {
         }
 
         user.username = (req.body.username || user.username);
-        user.password = (req.body.password || user.password);
+        if (req.body.password) {
+            const hashedPassword = await bcrypt.hash(req.body.password, 10);
+            user.password = hashedPassword;
+        }
         user.email = (req.body.email || user.email);
         user.name = (req.body.name || user.name);
         user.followers = (req.body.followers || user.followers);
@@ -119,11 +250,19 @@ const patchUser = async function (req, res) {
 };
 
 module.exports = {
-    createUser,
+    registerUser,
+    loginUser,
     getAllUsers,
     deleteAllUsers,
     getUserById,
+    addToTBR,
+    addToCurrentReads,
+    getCurrentReadList,
+    getTBRList,
     deleteUser,
     updateUser,
     patchUser
 };
+
+
+

@@ -68,7 +68,7 @@ export default {
   methods: {
     async submitForm() {
       try {
-        const response = await Api.post('/users/v1', {
+        const response = await Api.post('/users/v1/register', {
           username: this.username,
           password: this.password,
           email: this.email,
