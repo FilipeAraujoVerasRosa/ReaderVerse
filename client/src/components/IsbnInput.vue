@@ -1,6 +1,6 @@
 <template>
   <b-form>
-    <b-button variant="dark" @click="emitIsbn">
+    <b-button size="lg" variant="dark" @click="emitIsbn">
       {{ buttonMessage }}</b-button><br><br>
     <b-form-group label="Book isbn:" label-for="isbn"></b-form-group>
     <b-form-input

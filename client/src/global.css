@@ -10,13 +10,21 @@
     text-align: center;
 }
 
+b-container {
+    height: 100%
+}
+
+#pages,
+#rowBook {
+    height: 80%;
+}
+
 .router {
     color: black
 }
 
 nav {
     font-size: 20px;
-    margin-bottom: 5px;
     border-style: outset;
     border-top: 0em;
 }
@@ -63,12 +71,6 @@ p {
     padding-top: 80px;
 }
 
-.auth {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 #signup-container {
     height: auto;
     width: 400px;
@@ -97,7 +99,7 @@ p {
     text-align: left;
 }
 
-.books {
+.createBooks {
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
@@ -106,6 +108,8 @@ p {
     padding: 20px;
     margin-left: 10px;
     border: none;
+    font-size: 18px;
+    text-align: left;
 }
 
 .specificBook {
@@ -119,6 +123,9 @@ p {
     font-size: 18px;
     color: black;
     border: none;
-    align-items: center;
 
+}
+
+#pBook {
+    text-align: center;
 }

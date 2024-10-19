@@ -1,55 +1,52 @@
 <template>
-  <div class="mt-3 auth">
-    <div id="signup-container">
-        <h1 style="text-align: center;">Sign up here</h1>
-        <b-form @submit.prevent="submitForm">
-          <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">
-            <b-form-input
-              id="username"
-              v-model="username"
-              required
-              placeholder="Enter your username"
-            ></b-form-input>
-          </b-form-group>
+  <b-container fluid class="mt-3" id="signup-container">
+    <h1 style="text-align: center;">Sign up here</h1>
+    <b-form @submit.prevent="submitForm">
+      <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">
+        <b-form-input
+          id="username"
+          v-model="username"
+          required
+          placeholder="Enter your username"
+        ></b-form-input>
+      </b-form-group>
 
-          <b-form-group class="m-2" label="Password" label-for="password">
-            <b-form-input
-              id="password"
-              type="password"
-              v-model="password"
-              required
-              placeholder="Enter your password"
-            ></b-form-input>
-          </b-form-group>
+      <b-form-group class="m-2" label="Password" label-for="password">
+        <b-form-input
+          id="password"
+          type="password"
+          v-model="password"
+          required
+          placeholder="Enter your password"
+        ></b-form-input>
+      </b-form-group>
 
-          <b-form-group class="m-2" label="Email" label-for="email">
-            <b-form-input
-              id="email"
-              type="email"
-              v-model="email"
-              required
-              placeholder="Enter your email"
-            ></b-form-input>
-          </b-form-group>
+      <b-form-group class="m-2" label="Email" label-for="email">
+        <b-form-input
+          id="email"
+          type="email"
+          v-model="email"
+          required
+          placeholder="Enter your email"
+        ></b-form-input>
+      </b-form-group>
 
-          <b-form-group class="m-2" label="Name" label-for="name">
-            <b-form-input
-              id="name"
-              v-model="name"
-              required
-              placeholder="Enter your name"
-            ></b-form-input>
-          </b-form-group><br>
+      <b-form-group class="m-2" label="Name" label-for="name">
+        <b-form-input
+          id="name"
+          v-model="name"
+          required
+          placeholder="Enter your name"
+        ></b-form-input>
+      </b-form-group><br>
 
-          <div class="d-flex justify-content-center">
-            <b-button type="submit" variant="dark">Sign up</b-button>
-          </div>
-        </b-form>
-
-        <p>{{ postMessage }}</p>
-    </div>
-  </div>
-  </template>
+      <div class="d-flex justify-content-center">
+        <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+      </div>
+    </b-form>
+    <p>{{ postMessage }}</p>
+  </b-container>
+</template>
 
 <script>
 import { Api } from '@/Api'

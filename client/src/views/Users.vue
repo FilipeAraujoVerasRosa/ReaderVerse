@@ -1,5 +1,5 @@
 <template>
-    <b-container fluid>
+    <b-container fluid id="pages" class="mt-5 mb-0">
       <h1 class="fw-bold">Welcome traveler!</h1>
       <p>Hopefully it works</p>
       <b-row>

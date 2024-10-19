@@ -1,8 +1,8 @@
 <template>
   <div>
-    <form class="mt-0 books">
+    <form class="mt-0 createBooks">
     <b-form-group label="Book Name:" label-for="name"></b-form-group>
-    <b-form-input
+    <b-form-input class="mb-1"
       id="name"
       v-model="bookData.name"
       type="text"
@@ -10,15 +10,15 @@
     </b-form-input>
 
     <b-form-group label="Author:" label-for="author"></b-form-group>
-    <b-form-input
+    <b-form-input class="mb-1"
       id="author"
       v-model="bookData.author"
       type="text"
       required>
     </b-form-input>
 
-    <b-form-group label="Book ISBN:" label-for="isbn"></b-form-group>
-    <b-form-input
+    <b-form-group label="Book isbn:" label-for="isbn"></b-form-group>
+    <b-form-input class="mb-1"
       id="isbn"
       v-model="bookData.isbn"
       type="text"
@@ -26,7 +26,7 @@
     </b-form-input>
 
     <b-form-group label="Genre:" label-for="genre"></b-form-group>
-    <b-form-input
+    <b-form-input class="mb-1"
       id="genre"
       v-model="bookData.genre"
       type="text"
@@ -34,7 +34,7 @@
     </b-form-input>
 
     <b-form-group label="Publication date:" label-for="date"></b-form-group>
-    <b-form-input
+    <b-form-input class="mb-1"
       id="date"
       v-model="bookData.publication_date"
       type="text"
@@ -43,17 +43,17 @@
     </b-form-input>
 
     <b-form-group label="Synopisis:" label-for="synopsis"></b-form-group>
-    <b-form-input
+    <b-form-input class="mb-1"
       id="synopsis"
       v-model="bookData.synopsis"
       type="text">
     </b-form-input>
-    <b-row class="mt-3">
+    <b-row class="mt-4">
       <b-col>
-        <b-button variant="dark" @click="createBook">Create Book</b-button>
+        <b-button size="lg" variant="dark" @click="createBook">Create Book</b-button>
       </b-col>
       <b-col>
-        <b-button variant="dark" @click="updateBook">Update Book</b-button>
+        <b-button size="lg" variant="dark" @click="updateBook">Update Book</b-button>
       </b-col>
     </b-row>
     </form>
