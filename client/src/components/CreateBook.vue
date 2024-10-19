@@ -50,14 +50,13 @@
     </b-form-input>
     <b-row class="mt-3">
       <b-col>
-        <b-button variant="primary" @click="createBook">Create Book</b-button>
+        <b-button variant="dark" @click="createBook">Create Book</b-button>
       </b-col>
       <b-col>
-        <b-button variant="primary" @click="updateBook">Update Book</b-button>
+        <b-button variant="dark" @click="updateBook">Update Book</b-button>
       </b-col>
     </b-row>
     </form>
-    <p>{{ message }}</p>
   </div>
 </template>
 
@@ -115,6 +114,7 @@ export default {
         this.message = 'Book updated successfully!'
       } catch (error) {
         this.message = 'Error updating book'
+        console.log(error)
         console.log(error.message)
       }
     }

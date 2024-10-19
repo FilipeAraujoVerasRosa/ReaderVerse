@@ -23,7 +23,7 @@
           ></b-form-input><br>
         </b-form-group>
         <div class="d-flex justify-content-center">
-          <b-button type="submit" variant="primary">Log in</b-button><br><br>
+          <b-button type="submit" variant="dark">Log in</b-button><br><br>
         </div>
         <p>{{ message }}</p>
       </b-form>

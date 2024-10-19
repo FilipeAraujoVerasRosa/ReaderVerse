@@ -5,26 +5,26 @@
           <create-book></create-book>
         </b-col>
         <b-col>
-          <b-button variant="primary" @click="getBooks">Retrieve books</b-button><br><br>
+          <b-button variant="dark" @click="getBooks">Retrieve books</b-button><br><br>
           <p v-if="books.length > 0">Here are all books: </p>
           <p v-show="books.length <= 0">No books in the system</p>
           <div v-for="book in books" :key="book._id">
             {{ book.name }}
           </div>
-        </b-col>
-        <b-col>
-          <b-button variant="primary" @click="deleteBooks">Delete books</b-button><br><br>
+          <b-button variant="dark" @click="deleteBooks">Delete books</b-button><br><br>
           <p>{{message}}</p>
         </b-col>
         <b-col>
-          <isbn-input @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
-          <p v-if="book.name">Book Name: {{ book.name }}</p>
-          <p v-else>No book found</p>
-        </b-col>
-          <b-col>
-          <isbn-input @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
-          <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-          <p v-else>Error deleting book</p>
+          <div class="specificBook mb-5">
+            <isbn-input @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
+            <p v-if="book.name">Book Name: {{ book.name }}</p>
+            <p v-else>No book found</p>
+          </div>
+          <div class="specificBook">
+            <isbn-input @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
+            <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
+            <p v-else>Error deleting book</p>
+          </div>
         </b-col>
     </b-row>
   </b-container>

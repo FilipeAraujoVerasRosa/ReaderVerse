@@ -42,7 +42,7 @@
           </b-form-group><br>
 
           <div class="d-flex justify-content-center">
-            <b-button type="submit" variant="primary">Sign up</b-button>
+            <b-button type="submit" variant="dark">Sign up</b-button>
           </div>
         </b-form>
 

@@ -3,7 +3,7 @@
     <h1 class="fw bold">Our BookLists page</h1>
     <b-row>
       <b-col>
-        <b-button variant="primary" class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
+        <b-button variant="dark" class="btn_message" v-on:click="getAllBookLists(username)">Get BookLists</b-button>
         Username: <input v-model="username"><br><br>
         <p class="col-xl-12">Booklists for {{ username }}:</p>
         <div v-for="bookList in bookLists" :key="bookList._id"><br>
@@ -11,7 +11,7 @@
         </div>
       </b-col>
       <b-col>
-        <b-button variant="primary" class="btn_message" v-on:click="createBookList(username)">Create a bookList</b-button><br>
+        <b-button variant="dark" class="btn_message" v-on:click="createBookList(username)">Create a bookList</b-button><br>
         Username: <br><input v-model="username"><br>
         Name: <br><input v-model="name"><br>
         Books: <br><input v-model="books"><br>
