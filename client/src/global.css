@@ -4,6 +4,10 @@
     background-color: #CBD2A4;
     text-align: center;
     height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
 }
 
 .router {
@@ -12,7 +16,7 @@
 
 nav {
     font-size: 20px;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     border-style: outset;
     border-top: 0em;
 }
@@ -20,7 +24,9 @@ nav {
 .tittle {
     text-align: left;
     padding-left: 30px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
 }
 
 h1 {
@@ -38,8 +44,28 @@ p {
     font-weight: bold;
 }
 
+.content-container {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-container {
+    height: 100%;
+    padding: 10px;
+}
+
 #img {
-    max-height: 55%;
+    object-fit: contain;
+    max-height: 90%;
+    max-width: 90%;
+    margin: auto;
+}
+
+.auth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 #signup-container {
@@ -57,12 +83,8 @@ p {
 }
 
 #login-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     height: 400px;
     width: 400px;
-    transform: translate(-50%, -50%);
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
@@ -72,4 +94,15 @@ p {
     color: black;
     border: none;
     text-align: left;
+}
+
+.books {
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    color: black;
+    padding: 10px;
+    margin-left: 10px;
+    border: none;
 }

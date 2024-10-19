@@ -1,40 +1,33 @@
 <template>
-      <b-container fluid><br>
-        <h1>Our book app</h1><br>
-          <b-row>
-            <b-col>
-              <create-book></create-book>
-            </b-col>
-            <b-col>
-              <update-book></update-book>
-            </b-col>
-            <b-col>
-              <partial-update-book></partial-update-book>
-            </b-col>
-            <b-col>
-              <b-button variant="primary" @click="getBooks">Retrieve books</b-button><br><br>
-              <p v-if="books.length > 0">Here are all books: </p>
-              <p v-show="books.length <= 0">No books in the system</p>
-              <div v-for="book in books" :key="book._id">
-                {{ book.name }}
-              </div>
-            </b-col>
-            <b-col>
-              <b-button variant="primary" @click="deleteBooks">Delete books</b-button><br><br>
-              <p>{{message}}</p>
-            </b-col>
-            <b-col>
-              <isbn-input @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
-              <p v-if="book.name">Book Name: {{ book.name }}</p>
-              <p v-else>No book found</p>
-            </b-col>
-            <b-col>
-              <isbn-input @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
-              <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-              <p v-else>Error deleting book</p>
-            </b-col>
-          </b-row>
-      </b-container>
+    <b-container fluid><br>
+      <b-row>
+        <b-col>
+          <create-book></create-book>
+        </b-col>
+        <b-col>
+          <b-button variant="primary" @click="getBooks">Retrieve books</b-button><br><br>
+          <p v-if="books.length > 0">Here are all books: </p>
+          <p v-show="books.length <= 0">No books in the system</p>
+          <div v-for="book in books" :key="book._id">
+            {{ book.name }}
+          </div>
+        </b-col>
+        <b-col>
+          <b-button variant="primary" @click="deleteBooks">Delete books</b-button><br><br>
+          <p>{{message}}</p>
+        </b-col>
+        <b-col>
+          <isbn-input @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
+          <p v-if="book.name">Book Name: {{ book.name }}</p>
+          <p v-else>No book found</p>
+        </b-col>
+          <b-col>
+          <isbn-input @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
+          <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
+          <p v-else>Error deleting book</p>
+        </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -42,11 +35,9 @@
 import { Api } from '@/Api'
 import IsbnInput from '../components/IsbnInput.vue'
 import CreateBook from '@/components/CreateBook.vue'
-import UpdateBook from '@/components/UpdateBook.vue'
-import PartialUpdateBook from '@/components/PartialUpdateBook.vue'
 
 export default {
-  components: { CreateBook, IsbnInput, UpdateBook, PartialUpdateBook },
+  components: { CreateBook, IsbnInput },
   name: 'Book',
   data() {
     return {
@@ -63,7 +54,7 @@ export default {
         this.books = response.data.Books
       } catch (error) {
         this.books = []
-        console.log(error)
+        console.log(error.message)
       }
     },
     async deleteBooks() {
@@ -72,7 +63,7 @@ export default {
         this.message = 'All books deleted sucessfully'
       } catch (error) {
         this.message = 'Error deleting books'
-        console.log(error)
+        console.log(error.message)
       }
     },
     async getBook(isbn) {
@@ -90,7 +81,7 @@ export default {
         await Api.delete(`/books/v1/${isbn}`)
         this.deletedMessage = 'Book deleted successfully'
       } catch (error) {
-        console.log(error)
+        console.log(error.message)
       }
     }
   }

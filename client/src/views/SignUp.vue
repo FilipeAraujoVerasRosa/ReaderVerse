@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-5 d-flex justify-content-center align-items-center">
+  <div class="mt-3 auth">
     <div id="signup-container">
         <h1 style="text-align: center;">Sign up here</h1>
         <b-form @submit.prevent="submitForm">
