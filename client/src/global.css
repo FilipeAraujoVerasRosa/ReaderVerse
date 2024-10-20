@@ -72,7 +72,6 @@
     max-height: 85%;
     padding: 10px;
     overflow: auto;
-    padding-left: 60px;
 }
 
 .router {
@@ -101,7 +100,7 @@ h1 {
     font-size: 20px;
 }
 
-.content-container {
+.home-container {
     display: flex;
     height: 100%;
 }
@@ -127,6 +126,8 @@ h1 {
     color: black;
     border: none;
     text-align: left;
+    justify-content: center;
+    align-self: center;
 }
 
 #signup-container {
@@ -137,10 +138,15 @@ h1 {
 }
 
 #login-container {
-    height: 80%;
+    height: 75%;
     width: 35%;
     padding: 20px;
     margin-top: 50px;
+}
+
+#bookPage,
+#authorPage {
+    padding-left: 60px
 }
 
 .createBooks,
@@ -159,9 +165,10 @@ h1 {
 
 .specificBook,
 .specificAuthor,
-.specificUser {
+.user {
     height: auto;
     width: 60%;
+    max-width: 60%;
     border: none;
     border-radius: 12px;
     border-style: groove;
@@ -171,9 +178,4 @@ h1 {
     font-size: 18px;
     color: black;
     text-align: center;
-}
-
-.buttons {
-    display: flex;
-    justify-content: center;
 }

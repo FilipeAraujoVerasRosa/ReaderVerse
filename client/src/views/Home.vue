@@ -1,5 +1,5 @@
 <template>
-  <div class="content-container">
+  <div class="home-container">
     <b-row>
       <b-col class="d-flex flex-column justify-content-center align-items-center">
         <h1>ReaderVerse - Bringing worlds together</h1>

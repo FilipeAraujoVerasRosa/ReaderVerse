@@ -45,7 +45,7 @@
           <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
         </b-col>
         <b-col>
-          <p>{{ postMessage }}</p>
+          <p v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
     </b-form>
@@ -59,7 +59,7 @@ export default {
   data() {
     return {
       users: [],
-      postMessage: '',
+      message: '',
       username: '',
       password: '',
       email: '',
@@ -78,9 +78,10 @@ export default {
           bio: ''
         })
         this.users.push(response.data)
-        this.postMessage = 'User created successfully!'
+        this.message = 'User created successfully!'
       } catch (error) {
-        this.postMessage = 'Error creating user'
+        console.log(error)
+        this.message = 'Error creating user'
       }
     }
   }

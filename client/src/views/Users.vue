@@ -1,27 +1,27 @@
 <template>
-    <b-container fluid class="mt-5">
+    <b-container fluid>
       <h1>Welcome traveler!</h1>
-      <b-row>
+      <b-row class="mt-4">
         <b-col>
-          <b-row  class="specificUser mb-5" style="max-width: 600px; margin: 0 auto;">
-            <b-button variant="dark" @click="getUsers()">Retrieve Users</b-button>
+          <b-row class="user mb-4 m-auto">
+            <b-button size="lg" variant="dark" @click="getUsers">Retrieve Users</b-button>
             <p class="mt-3" v-if="users.length > 0">Here are all users: </p>
-            <p v-show="users.length <= 0">No users in the system</p>
+            <p class="mt-3" v-if="users.length <= 0">No users in the system</p>
             <div v-for="user in users" :key="user.username">
               {{ user.username }}
             </div>
           </b-row>
-          <b-row class="specificUser mb-5" style="max-width: 600px; margin: 0 auto;">
-            <b-button variant="dark" @click="deleteUsers()">Delete users</b-button>
+          <b-row class="user m-auto">
+            <b-button size="lg" class="mb-3" variant="dark" @click="deleteUsers">Delete users</b-button>
             <p class="mt-3">{{message}}</p>
           </b-row>
         </b-col>
-        <b-col class="specificUser">
+        <b-col class="user">
           <username-input class="mb-4" @submitUsername="getUser" button-message="Retrieve User"></username-input>
           <p v-if="user.username">The user's username: {{ user.username }}</p>
           <p v-else>No user found</p>
         </b-col>
-        <b-col class="specificUser">
+        <b-col id="userInput" class="user">
           <username-input class="mb-4" @submitUsername="deleteUser" button-message="Delete User"></username-input>
           <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
           <p v-else>Error deleting user</p>

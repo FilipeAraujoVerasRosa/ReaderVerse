@@ -1,5 +1,5 @@
 <template>
-  <b-container fluid><br>
+  <b-container fluid id="authorPage"><br>
     <b-row>
       <b-col>
         <create-author></create-author>

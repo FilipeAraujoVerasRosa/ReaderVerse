@@ -22,10 +22,10 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+          <b-button size="lg" type="submit" variant="dark">Log in</b-button>
         </b-col>
         <b-col>
-          <p>{{ postMessage }}</p>
+          <p class="text-justify" v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
 
@@ -61,7 +61,7 @@ export default {
         console.error(error)// Shows the error details in the console
 
         this.message = 'Username or password incorrect'
-        console.log(error)
+        console.log(error.message)
       }
     }
   }

@@ -1,5 +1,5 @@
 <template>
-  <b-container fluid class="mt-3">
+  <b-container fluid id="bookPage"><br>
     <b-row>
       <b-col>
         <create-book></create-book>
@@ -14,27 +14,26 @@
           <b-col class="mb-3">
             <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
           </b-col>
-          <p v-if="books.length> 0">Here are all books:</p>
-          <p v-show="books.length <= 0">No books in the system</p>
+          <p v-if="getBooksError">No books in the system</p>
+          <p v-if="book">Here are all books:</p>
           <div v-for="book in books" :key="book._id">
             {{ book.name }}
           </div>
         </b-row>
         <b-row class="specificBook m-auto">
-          <b-button size="lg" class="mb-5" variant="dark" @click="deleteBooks">Delete books</b-button>
-          <p>{{message}}</p>
+          <b-button size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete books</b-button>
+          <p>{{deleteBooksMessage}}</p>
         </b-row>
       </b-col>
       <b-col>
         <b-row class="specificBook mb-4 m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
-          <p v-if="book.name">Book name: {{ book.name }}</p>
-          <p v-show="!book.name">No book found</p>
+          <p v-if="book">Book name: {{ book.name }}</p>
+          <p v-if="getBookError">Book not found</p>
         </b-row>
         <b-row class="specificBook m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
-          <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-          <p v-else>Error deleting book</p>
+          <p>{{ deleteBookMessage }}</p>
         </b-row>
       </b-col>
     </b-row>
@@ -54,11 +53,13 @@ export default {
     return {
       books: [],
       book: '',
-      message: '',
-      deletedMessage: '',
+      deleteBooksMessage: '',
+      deleteBookMessage: '',
       title: '',
       page: '',
-      error: ''
+      getBooksError: false,
+      getBookError: false,
+      deleteError: false
     }
   },
   methods: {
@@ -68,6 +69,7 @@ export default {
         this.books = response.data.Books
       } catch (error) {
         this.books = []
+        this.getBooksError = true
         console.log(error.message)
       }
     },
@@ -91,9 +93,9 @@ export default {
     async deleteBooks() {
       try {
         await Api.delete('/books/v1')
-        this.message = 'All books deleted sucessfully'
+        this.deleteBooksMessage = 'All books deleted sucessfully'
       } catch (error) {
-        this.message = 'Error deleting books'
+        this.deleteBooksMessage = 'Error deleting books'
         console.log(error.message)
       }
     },
@@ -104,15 +106,16 @@ export default {
         this.book = response.data
       } catch (error) {
         this.book = ''
+        this.getBookError = true
         console.log(error.message)
       }
     },
     async deleteBook(isbn) {
       try {
         await Api.delete(`/books/v1/${isbn}`)
-        this.deletedMessage = 'Book deleted successfully'
+        this.deleteBookMessage = 'Book deleted successfully'
       } catch (error) {
-        this.error = true
+        this.deleteBookMessage = 'Book not found'
         console.log(error.message)
       }
     }
