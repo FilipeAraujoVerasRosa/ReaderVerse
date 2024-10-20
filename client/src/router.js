@@ -16,7 +16,19 @@ const routes = [
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/bookLists', name: 'bookLists', component: BookLists },
   { path: '/users', name: 'users', component: Users },
-  { path: '/profile', name: 'profile', component: Profile },
+  {
+    path: '/profile',
+    name: 'profile',
+    component: Profile,
+    beforeEnter: (to, from, next) => {
+      const token = localStorage.getItem('authToken')
+      if (token) {
+        next()
+      } else {
+        next('/login')
+      }
+    }
+  },
   { path: '/login', name: 'login', component: Login }
 ]
 

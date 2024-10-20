@@ -1,5 +1,6 @@
 .app {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-top: 75px;
     color: #2c3e50;
     background-color: #CBD2A4;
     text-align: center;
@@ -8,6 +9,8 @@
     flex-direction: column;
     justify-content: center;
     text-align: center;
+    height: 100%;
+
 }
 
 b-container {
@@ -16,20 +19,29 @@ b-container {
 
 #pages,
 #rowBook {
-    height: 80%;
+    height: 100%;
 }
 
 .router {
-    color: black
+    color: rgb(59, 61, 60)
+}
+
+.nav-background {
+    position: fixed;
+    background-color: #CBD2A4;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Make sure it appears above other content */
 }
 
 nav {
     font-size: 20px;
     border-style: outset;
-    border-top: 0em;
+    border-color: rgb(43, 48, 45);
 }
 
-.tittle {
+.title {
     text-align: left;
     padding-left: 30px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -61,6 +73,7 @@ p {
 .image-container {
     height: 100%;
     padding: 10px;
+    overflow: hidden;
 }
 
 #img {
@@ -68,7 +81,6 @@ p {
     max-height: 90%;
     max-width: 90%;
     margin: auto;
-    padding-top: 80px;
 }
 
 #signup-container {
@@ -90,7 +102,7 @@ p {
     width: 400px;
     border-radius: 12px;
     border-style: groove;
-    background-color: rgba(245, 245, 245, 0.731);
+    background-color: rgba(12, 11, 11, 0.731);
     box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
     padding: 20px;
     font-size: 18px;

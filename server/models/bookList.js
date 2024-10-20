@@ -7,7 +7,6 @@ var bookListSchema = new Schema({
     name: {
         type: String,
         required: true,
-        //how to make it unique for one user only
     },
     books: [{
         type: Schema.Types.ObjectId,

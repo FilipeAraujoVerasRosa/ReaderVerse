@@ -64,11 +64,19 @@ const deleteUserList = async function (req, res) {
 const getAllUserLists = async function (req, res) {
     try {
         const username = req.params.username;
-        const user = await User.find({ "username": username }, 'bookLists').populate('bookLists');
+        const user = await User.find({ "username": username }, 'bookLists')
+            .populate({
+                path: 'bookLists',     // First populate the bookLists
+                populate: {
+                    path: 'books'      // Then populate the books inside each bookList
+                }
+            });
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+
+        
 
         return res.status(200).json(user);
 
@@ -88,15 +96,18 @@ const getList = async function (req, res) {
             return res.status(404).json({ error: 'User not found' });
         }
 
-        const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
+        let bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
         if (!bookList) {
             res.status(404).json({ message: 'Book list not found' });
         }
 
+        bookList = await BookList.findById(listId).populate('books');
+
         return res.status(200).json(bookList);
 
     } catch (err) {
+        console.log(err)
         return res.status(500).json({ message: 'Error fetching the list', error: err });
     }
 };

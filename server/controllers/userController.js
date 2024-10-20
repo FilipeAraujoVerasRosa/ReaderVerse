@@ -85,7 +85,7 @@ const getUserById = async function (req, res) {
             "user": user,
             "links": {
                 "ref": "User lists",
-                "href": "http://localhost:3000/api/users/v1/:username/bookLists"
+                "href": `http://localhost:3000/api/users/v1/${username}/bookLists`
             }
         });
         //TODO: improve how the hateoas is used

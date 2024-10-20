@@ -1,6 +1,6 @@
 <template>
     <div>
-        <b-container fluid><br>
+        <b-container fluid id="pages"><br>
             <h1>Our Authors page</h1><br>
             <b-row>
               <b-col>
