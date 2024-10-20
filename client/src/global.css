@@ -8,6 +8,58 @@
     flex-direction: column;
     justify-content: center;
     text-align: center;
+
+    @media screen and (max-width: 800px) {
+        nav {
+            font-size: 11px;
+        }
+
+        b-navbar-brand {
+            font-size: 12px;
+        }
+
+        .title {
+            font-size: 15px;
+        }
+
+        h1 {
+            font-size: 20px;
+        }
+
+        p {
+            line-height: 1.1;
+            margin: 10px auto;
+            margin-left: 15px;
+            font-size: 0.7rem;
+        }
+
+        .content-container {
+            margin-top: 100px;
+        }
+
+        .image-container {
+            padding-left: 5px;
+        }
+
+        #img {
+            object-fit: fill;
+            height: 70vh;
+            width: 100vh;
+            padding-top: 40px;
+        }
+
+        #signup-container {
+            height: auto;
+            width: auto;
+            border-radius: 6px;
+            border-style: groove;
+            padding: 20px;
+            font-size: 18px;
+            border: none;
+            text-align: center;
+        }
+
+    }
 }
 
 b-container {
@@ -36,14 +88,6 @@ nav {
     border-top: 0em;
 }
 
-.tittle {
-    text-align: left;
-    padding-left: 30px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-}
-
 h1 {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 30px;
@@ -63,6 +107,7 @@ p {
     display: flex;
     height: 90%;
     overflow: hidden;
+    margin-top: 60px;
 }
 
 .image-container {
@@ -72,13 +117,10 @@ p {
 
 #img {
     object-fit: contain;
-    max-height: 90%;
-    max-width: 100%;
-    margin: auto;
-    padding-top: 50px;
-    padding-bottom: 20px;
-    padding-right: 20px;
-    padding-left: 20px;
+    height: 90vh;
+    width: 100vh;
+    margin-top: 10px;
+    padding: 10px;
 }
 
 #signup-container {
