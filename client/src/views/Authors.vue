@@ -5,7 +5,7 @@
         <create-author></create-author>
       </b-col>
       <b-col>
-        <b-row class="specificAuthor mb-5" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificAuthor mb-5 m-auto">
           <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
           <p v-if="authors.length > 0">Here are all authors: </p>
           <p v-show="authors.length <= 0">No authors in the system</p>
@@ -13,18 +13,18 @@
             {{ author.fullname }}
           </div>
         </b-row>
-        <b-row class="specificAuthor" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificAuthor m-auto">
           <b-button size="lg" class="mb-5" variant="dark" @click="deleteAuthors()">Delete authors</b-button>
           <p>{{message}}</p>
         </b-row>
       </b-col>
       <b-col>
-        <b-row class="specificAuthor mb-4" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificAuthor mb-4 m-auto">
           <author-input class="mt-3 mb-3" @submitId="getAuthor" button-message="Retrieve Author"></author-input>
           <p v-if="author.fullname">Author name: {{ author.fullname }}</p>
           <p v-else>No author found</p>
         </b-row>
-        <b-row class="specificAuthor mb-4" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificAuthor mb-4 m-auto">
           <author-input class="mt-3 mb-3" @submitId="deleteAuthor" button-message="Delete Author"></author-input><br>
           <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
           <p v-else>Error deleting book</p>

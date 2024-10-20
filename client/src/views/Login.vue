@@ -1,6 +1,6 @@
 <template>
-  <b-container class="mt-5" id="login-container">
-    <h1 style="text-align: center;">Login here</h1>
+  <b-container class="default-container" id="login-container">
+    <h1>Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
       <b-form-group label="Username" label-for="username" label-align>
         <b-form-input
@@ -20,13 +20,16 @@
         ></b-form-input><br>
       </b-form-group>
 
-      <div class="d-flex justify-content-center">
-        <b-button size="lg" type="submit" variant="dark">Log in</b-button><br><br>
-      </div>
-      <p>{{ message }}</p>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
+          <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+        </b-col>
+        <b-col>
+          <p>{{ postMessage }}</p>
+        </b-col>
+      </b-row>
 
     </b-form>
-    <p>{{ postMessage }}</p>
   </b-container>
 </template>
 

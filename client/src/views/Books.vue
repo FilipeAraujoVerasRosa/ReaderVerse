@@ -1,11 +1,11 @@
 <template>
-  <b-container fluid class="mt-4">
+  <b-container fluid class="mt-3">
     <b-row>
       <b-col>
         <create-book></create-book>
       </b-col>
       <b-col>
-        <b-row class="specificBook mb-5" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook mb-5 m-auto">
           <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
           <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
           <b-col>
@@ -20,18 +20,18 @@
             {{ book.name }}
           </div>
         </b-row>
-        <b-row class="specificBook" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook m-auto">
           <b-button size="lg" class="mb-5" variant="dark" @click="deleteBooks">Delete books</b-button>
           <p>{{message}}</p>
         </b-row>
       </b-col>
       <b-col>
-        <b-row class="specificBook mb-4" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook mb-4 m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
           <p v-if="book.name">Book name: {{ book.name }}</p>
           <p v-show="!book.name">No book found</p>
         </b-row>
-        <b-row class="specificBook"  style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
           <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
           <p v-else>Error deleting book</p>

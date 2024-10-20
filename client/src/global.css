@@ -1,10 +1,8 @@
 .app {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    color: #2c3e50;
     background-color: #CBD2A4;
     height: 100vh;
-    justify-content: center;
-    text-align: center;
+    width: 100%;
 
     @media screen and (max-width: 800px) {
         nav {
@@ -60,13 +58,21 @@
 }
 
 .firstRow {
-    height: 10%;
+    display: grid;
+    min-height: 12%;
+    width: 95%;
     overflow: none;
+    padding: 10px;
 }
 
 .secondRow {
-    height: 90%;
+    display: grid;
+    height: 88%;
+    width: 100%;
+    max-height: 85%;
+    padding: 10px;
     overflow: auto;
+    padding-left: 60px;
 }
 
 .router {
@@ -83,6 +89,7 @@ h1 {
     font-size: 30px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-weight: bold;
+    text-align: center;
 }
 
 .appDescription {
@@ -91,7 +98,7 @@ h1 {
     max-width: 700px;
     margin: 20px auto;
     margin-left: 30px;
-    font-size: 25px;
+    font-size: 20px;
 }
 
 .content-container {
@@ -104,52 +111,48 @@ h1 {
 }
 
 #img {
-    object-fit: contain;
-    height: 90vh;
+    object-fit: fit;
+    height: 90%;
     width: 100vh;
     margin-top: 10px;
-    padding: 10px;
+    border-radius: 50px;
 }
 
-
-#signup-container {
-    height: 550px;
-    width: 400px;
+.default-container {
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
     box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
-    padding: 20px;
     font-size: 20px;
     color: black;
     border: none;
     text-align: left;
 }
 
-#login-container {
-    height: 400px;
-    width: 400px;
-    border-radius: 12px;
-    border-style: groove;
-    background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+#signup-container {
+    height: 100%;
+    width: 35%;
     padding: 20px;
-    font-size: 20px;
-    color: black;
-    border: none;
-    text-align: left;
+    margin-top: 5px;
+}
+
+#login-container {
+    height: 80%;
+    width: 35%;
+    padding: 20px;
+    margin-top: 50px;
 }
 
 .createBooks,
 .createAuthors {
+    border: none;
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
+    box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
     color: black;
     padding: 15px;
     margin-left: 30px;
-    border: none;
     font-size: 20px;
     text-align: left;
 }
@@ -158,9 +161,8 @@ h1 {
 .specificAuthor,
 .specificUser {
     height: auto;
-    width: 50%;
-    max-width: 600px;
-    margin: 0 auto;
+    width: 60%;
+    border: none;
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
@@ -168,7 +170,7 @@ h1 {
     padding: 10px;
     font-size: 18px;
     color: black;
-    border: none;
+    text-align: center;
 }
 
 .buttons {

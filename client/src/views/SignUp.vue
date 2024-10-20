@@ -1,8 +1,8 @@
 <template>
-  <b-container fluid class="mt-5" id="signup-container">
-    <h1 style="text-align: center;">Sign up here</h1>
+  <b-container fluid class="default-container" id="signup-container">
+    <h1>Sign up here</h1>
     <b-form @submit.prevent="submitForm">
-      <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">
+      <b-form-group class="mb-1" label="Username" label-for="username" label-align-sm="left">
         <b-form-input
           id="username"
           v-model="username"
@@ -11,7 +11,7 @@
         ></b-form-input>
       </b-form-group>
 
-      <b-form-group class="m-2" label="Password" label-for="password">
+      <b-form-group class="mb-1" label="Password" label-for="password">
         <b-form-input
           id="password"
           type="password"
@@ -21,7 +21,7 @@
         ></b-form-input>
       </b-form-group>
 
-      <b-form-group class="m-2" label="Email" label-for="email">
+      <b-form-group class="mb-1" label="Email" label-for="email">
         <b-form-input
           id="email"
           type="email"
@@ -31,7 +31,7 @@
         ></b-form-input>
       </b-form-group>
 
-      <b-form-group class="m-2" label="Name" label-for="name">
+      <b-form-group class="mb-1" label="Name" label-for="name">
         <b-form-input
           id="name"
           v-model="name"
@@ -40,11 +40,15 @@
         ></b-form-input>
       </b-form-group><br>
 
-      <div class="d-flex justify-content-center">
-        <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
-      </div>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
+          <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+        </b-col>
+        <b-col>
+          <p>{{ postMessage }}</p>
+        </b-col>
+      </b-row>
     </b-form>
-    <p>{{ postMessage }}</p>
   </b-container>
 </template>
 

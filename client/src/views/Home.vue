@@ -1,5 +1,5 @@
 <template>
-  <div class="content-container mt-3">
+  <div class="content-container">
     <b-row>
       <b-col class="d-flex flex-column justify-content-center align-items-center">
         <h1>ReaderVerse - Bringing worlds together</h1>
@@ -12,8 +12,8 @@
           Here, every reader finds their next favorite story, and there's always something new to uncover.
         </p>
       </b-col>
-      <b-col class="justify-content-center align-items-center image-container">
-        <b-img fluid id="img" src="/images/olena-bohovyk-Ft_Wn-K5YH8-unsplash.jpg"></b-img>
+      <b-col class="d-flex justify-content-center align-items-center image-container">
+        <b-img fluid id="img" src="/images/eugenio-mazzone-6ywyo2qtaZ8-unsplash.jpg"></b-img>
       </b-col>
     </b-row>
   </div>

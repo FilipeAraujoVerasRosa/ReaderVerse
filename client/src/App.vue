@@ -1,7 +1,7 @@
 <template>
   <div class="app">
     <b-row class="firstRow">
-      <b-navbar class="nav-background fixed-top">
+      <b-navbar class="fixed-top">
         <b-navbar-brand><router-link class="router" to="/">ReaderVerse</router-link></b-navbar-brand>
           <b-nav pills><br>
             <b-nav-item class="m-1"><router-link class="router" to="/users">User</router-link></b-nav-item>
