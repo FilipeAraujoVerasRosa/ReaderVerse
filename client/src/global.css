@@ -5,15 +5,68 @@
     height: 100vh;
     justify-content: center;
     text-align: center;
-    overflow: hidden;
+
+    @media screen and (max-width: 800px) {
+        nav {
+            font-size: 11px;
+        }
+
+        b-navbar-brand {
+            font-size: 12px;
+        }
+
+        .title {
+            font-size: 15px;
+        }
+
+        h1 {
+            font-size: 20px;
+        }
+
+        p {
+            line-height: 1.1;
+            margin: 10px auto;
+            margin-left: 15px;
+            font-size: 0.7rem;
+        }
+
+        .content-container {
+            margin-top: 100px;
+        }
+
+        .image-container {
+            padding-left: 5px;
+        }
+
+        #img {
+            object-fit: fill;
+            height: 70vh;
+            width: 100vh;
+            padding-top: 40px;
+        }
+
+        #signup-container {
+            height: auto;
+            width: auto;
+            border-radius: 6px;
+            border-style: groove;
+            padding: 20px;
+            font-size: 18px;
+            border: none;
+            text-align: center;
+        }
+
+    }
 }
 
 .firstRow {
     height: 10%;
+    overflow: none;
 }
 
 .secondRow {
     height: 90%;
+    overflow: auto;
 }
 
 .router {
@@ -43,23 +96,19 @@ h1 {
 
 .content-container {
     display: flex;
-    height: 90%;
+    height: 100%;
 }
 
 .image-container {
     height: 100%;
-    padding: 10px;
 }
 
 #img {
     object-fit: contain;
-    max-height: 90%;
-    max-width: 100%;
-    margin: auto;
-    padding-top: 50px;
-    padding-bottom: 20px;
-    padding-right: 20px;
-    padding-left: 20px;
+    height: 90vh;
+    width: 100vh;
+    margin-top: 10px;
+    padding: 10px;
 }
 
 
@@ -98,8 +147,8 @@ h1 {
     background-color: rgba(245, 245, 245, 0.731);
     box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
     color: black;
-    padding: 20px;
-    margin-left: 10px;
+    padding: 15px;
+    margin-left: 30px;
     border: none;
     font-size: 20px;
     text-align: left;

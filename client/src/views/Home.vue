@@ -1,7 +1,7 @@
 <template>
-  <div class="content-container">
-    <b-row class="w-100 h-100 no-gutters">
-      <b-col class="col-6 d-flex flex-column justify-content-center align-items-center">
+  <div class="content-container mt-3">
+    <b-row>
+      <b-col class="d-flex flex-column justify-content-center align-items-center">
         <h1>ReaderVerse - Bringing worlds together</h1>
         <p class="appDescription">
           Welcome to ReaderVerse - your gateway to the world of books, where stories connect us all.
@@ -12,7 +12,7 @@
           Here, every reader finds their next favorite story, and there's always something new to uncover.
         </p>
       </b-col>
-      <b-col class="col-6 p-0 d-flex justify-content-center align-items-center image-container">
+      <b-col class="justify-content-center align-items-center image-container">
         <b-img fluid id="img" src="/images/olena-bohovyk-Ft_Wn-K5YH8-unsplash.jpg"></b-img>
       </b-col>
     </b-row>
