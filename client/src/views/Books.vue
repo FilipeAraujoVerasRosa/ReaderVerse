@@ -1,41 +1,40 @@
 <template>
-  <b-container fluid id="pages" class="mt-5 mb-0"><br>
-    <b-row id="rowsBook">
+  <b-container fluid><br>
+    <b-row>
       <b-col>
         <create-book></create-book>
       </b-col>
       <b-col>
-        <b-row class="specificBook mb-5 justify-content-center" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook mb-5" style="max-width: 600px; margin: 0 auto;">
           <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
           <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
           <b-col>
             <b-form-input size="sm" placeholder="Search" v-model="title"></b-form-input>
           </b-col>
-          <b-col>
+          <b-col class="mb-3">
             <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
           </b-col>
-          <br><br>
-          <p id="pBook" v-if="books.length> 0">Here are all books:</p>
-          <p id="pBook" v-show="books.length <= 0">No books in the system</p>
+          <p v-if="books.length> 0">Here are all books:</p>
+          <p v-show="books.length <= 0">No books in the system</p>
           <div v-for="book in books" :key="book._id">
             {{ book.name }}
           </div>
         </b-row>
-        <b-row class="specificBook justify-content-center" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook" style="max-width: 600px; margin: 0 auto;">
           <b-button size="lg" class="mb-5" variant="dark" @click="deleteBooks">Delete books</b-button><br><br>
-          <p id="pBook">{{message}}</p>
+          <p>{{message}}</p>
         </b-row>
       </b-col>
       <b-col>
-        <b-row class="specificBook mb-4 justify-content-center" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook mb-4" style="max-width: 600px; margin: 0 auto;">
           <isbn-input class="mt-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
-          <p id="pBook" v-if="book.name">Book Name: {{ book.name }}</p>
-          <p id="pBook" v-else>No book found</p>
+          <p v-if="book.name">Book name: {{ book.name }}</p>
+          <p v-show="!book.name">No book found</p>
         </b-row>
-        <b-row class="specificBook justify-content-center" style="max-width: 600px; margin: 0 auto;">
+        <b-row class="specificBook"  style="max-width: 600px; margin: 0 auto;">
           <isbn-input class="mt-3" @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
-          <p id="pBook" v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-          <p id="pBook" v-else>Error deleting book</p>
+          <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
+          <p v-else>Error deleting book</p>
         </b-row>
       </b-col>
     </b-row>

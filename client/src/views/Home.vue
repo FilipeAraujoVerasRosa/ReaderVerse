@@ -1,9 +1,9 @@
 <template>
-  <div id="home" class="content-container">
+  <div class="content-container">
     <b-row class="w-100 h-100 no-gutters">
       <b-col class="col-6 d-flex flex-column justify-content-center align-items-center">
-        <h1 class="title">ReaderVerse - Bringing worlds together</h1>
-        <p>
+        <h1>ReaderVerse - Bringing worlds together</h1>
+        <p class="appDescription">
           Welcome to ReaderVerse - your gateway to the world of books, where stories connect us all.
           In ReaderVerse, you'll find a universe of books waiting to be discovered, reviewed, and shared.
           Whether you're diving into a new genre or curating your personal reading list, ReaderVerse lets

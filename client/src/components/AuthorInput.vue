@@ -1,13 +1,21 @@
 <template>
-    <div class="authorId">
-        <label for="">Write the author id: </label><br>
-        <input id="id" type="text" v-model="id" @input="emitId"><br>
-    </div>
+  <b-form>
+    <b-button size="lg" variant="dark" @click="emitId">
+      {{ buttonMessage }}</b-button><br><br>
+    <b-form-group label="Author id:" label-for="id"></b-form-group>
+    <b-form-input
+      id="id"
+      v-model="id"
+      type="text"
+      required>
+    </b-form-input><br>
+  </b-form>
 </template>
 
 <script>
 export default {
   name: 'AuthorId',
+  props: ['buttonMessage'],
   data() {
     return {
       id: ''
@@ -15,7 +23,8 @@ export default {
   },
   methods: {
     emitId() {
-      this.$emit('update:id', this.id)
+      console.log(this.id)
+      this.$emit('submitId', this.id)
     }
   }
 }

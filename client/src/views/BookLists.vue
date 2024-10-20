@@ -1,5 +1,5 @@
 <template>
-  <b-container fluid id="pages" class="mt-5 mb-0">
+  <b-container fluid>
     <h1 class="fw bold">Our BookLists page</h1>
     <b-row>
       <b-col>

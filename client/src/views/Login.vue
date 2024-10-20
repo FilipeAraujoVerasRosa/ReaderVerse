@@ -1,5 +1,5 @@
 <template>
-  <b-container class="mt-3" id="login-container">
+  <b-container class="mt-5" id="login-container">
     <h1 style="text-align: center;">Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
       <b-form-group label="Username" label-for="username" label-align>

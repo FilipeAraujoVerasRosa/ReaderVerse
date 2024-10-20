@@ -1,5 +1,5 @@
 <template>
-  <b-container fluid class="mt-3" id="signup-container">
+  <b-container fluid class="mt-5" id="signup-container">
     <h1 style="text-align: center;">Sign up here</h1>
     <b-form @submit.prevent="submitForm">
       <b-form-group class="m-1" label="Username" label-for="username" label-align-sm="left">

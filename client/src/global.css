@@ -2,28 +2,18 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: #2c3e50;
     background-color: #CBD2A4;
-    text-align: center;
     height: 100vh;
-    display: flex;
-    flex-direction: column;
     justify-content: center;
     text-align: center;
-}
-
-b-container {
-    height: 100%
-}
-
-#rowBook,
-#rowAuthor {
-    height: 80%;
-    
-
-}
-
-#pages {
-    height: 80%;
     overflow: hidden;
+}
+
+.firstRow {
+    height: 10%;
+}
+
+.secondRow {
+    height: 90%;
 }
 
 .router {
@@ -36,33 +26,24 @@ nav {
     border-top: 0em;
 }
 
-.tittle {
-    text-align: left;
-    padding-left: 30px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-}
-
 h1 {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 30px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: bold;
 }
 
-p {
+.appDescription {
     text-align: justify;
     line-height: 1.6;
     max-width: 700px;
     margin: 20px auto;
     margin-left: 30px;
-    font-size: 1.1rem;
-    font-weight: bold;
+    font-size: 25px;
 }
 
 .content-container {
     display: flex;
     height: 90%;
-    overflow: hidden;
 }
 
 .image-container {
@@ -81,15 +62,16 @@ p {
     padding-left: 20px;
 }
 
+
 #signup-container {
-    height: auto;
+    height: 550px;
     width: 400px;
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
     padding: 20px;
-    font-size: 18px;
+    font-size: 20px;
     color: black;
     border: none;
     text-align: left;
@@ -103,43 +85,44 @@ p {
     background-color: rgba(245, 245, 245, 0.731);
     box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
     padding: 20px;
-    font-size: 18px;
+    font-size: 20px;
     color: black;
     border: none;
     text-align: left;
 }
 
 .createBooks,
-.createAuthors,
-.putAuthors {
+.createAuthors {
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
     color: black;
     padding: 20px;
     margin-left: 10px;
     border: none;
-    font-size: 18px;
+    font-size: 20px;
     text-align: left;
 }
 
 .specificBook,
-.specificAuthor {
+.specificAuthor,
+.specificUser {
     height: auto;
     width: 50%;
+    max-width: 600px;
+    margin: 0 auto;
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
     padding: 10px;
     font-size: 18px;
     color: black;
     border: none;
-
 }
 
-#pBook,
-#pAuthor {
-    text-align: center;
+.buttons {
+    display: flex;
+    justify-content: center;
 }
