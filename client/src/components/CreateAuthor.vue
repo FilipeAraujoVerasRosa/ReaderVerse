@@ -1,9 +1,8 @@
 <template>
     <div>
-        <form>
-            <b-button variant="dark" @click="createAuthor">Create Author</b-button><br><br>
+        <form class="mt-0 createAuthors">
 
-            <label>Author name:</label><br>
+            <label>Author's fullname:</label><br>
             <input type="text" required v-model="authorData.fullname"><br>
 
             <label>Birthdate: </label><br>
@@ -17,10 +16,15 @@
 
             <label>Books: </label><br>
             <input type="text" required v-model="authorData.books"
-            placeholder="Book isbn"><br>
+            placeholder="Book isbn"><br><br>
 
+            <b-row class="mt-4">
+              <b-col>
+                <b-button size="lg" variant="dark" @click="createAuthor">Create Author</b-button>
+              </b-col>
+            </b-row>
         </form><br>
-        <p>{{ message }}</p>
+        <p id="pAuthor">{{ message }}</p>
     </div>
 </template>
 
@@ -32,6 +36,7 @@ export default {
   data() {
     return {
       authors: [],
+      author: '',
       authorData: {
         fullname: '',
         birthdate: '',
@@ -47,6 +52,7 @@ export default {
       try {
         console.log(this.authorData)
         const response = await Api.post('/authors/v1', {
+          author: this.authorData,
           fullname: this.authorData.fullname,
           birthdate: this.authorData.birthdate,
           deathdate: this.authorData.deathdate,
