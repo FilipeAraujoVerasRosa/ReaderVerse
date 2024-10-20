@@ -14,18 +14,18 @@
           </div>
         </b-row>
         <b-row class="specificAuthor" style="max-width: 600px; margin: 0 auto;">
-          <b-button size="lg" class="mb-5" variant="dark" @click="deleteAuthors()">Delete authors</b-button><br><br>
+          <b-button size="lg" class="mb-5" variant="dark" @click="deleteAuthors()">Delete authors</b-button>
           <p>{{message}}</p>
         </b-row>
       </b-col>
       <b-col>
         <b-row class="specificAuthor mb-4" style="max-width: 600px; margin: 0 auto;">
-          <author-input class="mt-3" @submitId="getAuthor" button-message="Retrieve Author"></author-input>
+          <author-input class="mt-3 mb-3" @submitId="getAuthor" button-message="Retrieve Author"></author-input>
           <p v-if="author.fullname">Author name: {{ author.fullname }}</p>
           <p v-else>No author found</p>
         </b-row>
         <b-row class="specificAuthor mb-4" style="max-width: 600px; margin: 0 auto;">
-          <author-input class="mt-3" @submitId="deleteAuthor" button-message="Delete Author"></author-input><br>
+          <author-input class="mt-3 mb-3" @submitId="deleteAuthor" button-message="Delete Author"></author-input><br>
           <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
           <p v-else>Error deleting book</p>
         </b-row>

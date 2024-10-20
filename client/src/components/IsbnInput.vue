@@ -1,14 +1,14 @@
 <template>
   <b-form>
     <b-button size="lg" variant="dark" @click="emitIsbn">
-      {{ buttonMessage }}</b-button><br><br>
-    <b-form-group label="Book isbn:" label-for="isbn"></b-form-group>
+      {{ buttonMessage }}</b-button>
+    <b-form-group class="mt-2" label="Book isbn:" label-for="isbn"></b-form-group>
     <b-form-input
       id="isbn"
       v-model="isbn"
       type="text"
       required>
-    </b-form-input><br>
+    </b-form-input>
   </b-form>
 </template>
 
