@@ -35,6 +35,23 @@ const getAuthorById = async (req, res) => {
     }
 };
 
+const getAuthorByName = async (req, res) => {
+    try {
+        const fullname = req.params._fullname;
+        console.log(fullname);
+        const author = await Author.findOne({ 'fullname': fullname });
+
+        if (!author) {
+            return res.status(404).json({ message: 'Author not found' })
+        }
+
+        return res.status(200).json(author);
+
+    } catch (err) {
+        return res.status(500).json({ message: 'Error fetching author', error: err });
+    }
+}
+
 const createAuthor = async (req, res) => {
     try {
         var newAuthor = new Author(req.body);
@@ -203,6 +220,7 @@ module.exports = {
     deleteAllAuthors,
     getAllAuthors,
     getAuthorById,
+    getAuthorByName,
     createAuthor,
     updateAuthor,
     deleteAuthor,

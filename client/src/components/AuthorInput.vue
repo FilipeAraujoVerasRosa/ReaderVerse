@@ -1,11 +1,11 @@
 <template>
   <b-form>
-    <b-button size="lg" variant="dark" @click="emitId">
+    <b-button size="lg" variant="dark" @click="emitName">
       {{ buttonMessage }}</b-button>
-    <b-form-group class="mt-2" label="Author id:" label-for="id"></b-form-group>
+    <b-form-group class="mt-2" label="Author name:" label-for="name"></b-form-group>
     <b-form-input
-      id="id"
-      v-model="id"
+      id="name"
+      v-model="name"
       type="text"
       required>
     </b-form-input>
@@ -14,17 +14,17 @@
 
 <script>
 export default {
-  name: 'AuthorId',
+  name: 'AuthorName',
   props: ['buttonMessage'],
   data() {
     return {
-      id: ''
+      name: ''
     }
   },
   methods: {
-    emitId() {
-      console.log(this.id)
-      this.$emit('submitId', this.id)
+    emitName() {
+      console.log(this.name)
+      this.$emit('submitName', this.name)
     }
   }
 }

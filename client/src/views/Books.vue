@@ -8,14 +8,14 @@
         <b-row class="specificBook mb-5 m-auto">
           <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
           <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
-          <b-col>
+          <b-row class="m-auto">
             <b-form-input size="sm" placeholder="Search" v-model="title"></b-form-input>
-          </b-col>
-          <b-col class="mb-3">
+          </b-row>
+          <b-row class="mb-3 mt-2 m-auto">
             <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
-          </b-col>
-          <p v-if="getBooksError">No books in the system</p>
-          <p v-if="book">Here are all books:</p>
+          </b-row>
+          <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
+          <p v-else-if="clickedBooks && books">{{getBooksMessage}}</p>
           <div v-for="book in books" :key="book._id">
             {{ book.name }}
           </div>
@@ -28,8 +28,11 @@
       <b-col>
         <b-row class="specificBook mb-4 m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
-          <p v-if="book">Book name: {{ book.name }}</p>
-          <p v-if="getBookError">Book not found</p>
+          <span v-if="book.name">
+            <p>Name: {{ book.name }}</p>
+            <p>Synopsis: {{ book.synopsis }}</p>
+          </span>
+          <p v-else-if="clickedBook && book <= 0">Book not found</p>
         </b-row>
         <b-row class="specificBook m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
@@ -53,13 +56,13 @@ export default {
     return {
       books: [],
       book: '',
-      deleteBooksMessage: '',
-      deleteBookMessage: '',
       title: '',
       page: '',
-      getBooksError: false,
-      getBookError: false,
-      deleteError: false
+      getBooksMessage: '',
+      deleteBooksMessage: '',
+      deleteBookMessage: '',
+      clickedBooks: false,
+      clickedBook: false
     }
   },
   methods: {
@@ -67,9 +70,10 @@ export default {
       try {
         const response = await Api.get('/books/v1')
         this.books = response.data.Books
+        this.clickedBooks = true
+        this.getBooksMessage = 'Here are all of the books:'
       } catch (error) {
         this.books = []
-        this.getBooksError = true
         console.log(error.message)
       }
     },
@@ -84,6 +88,7 @@ export default {
           response = await Api.get(`/books/v1?name=${title}&page=${page}`)
         }
         this.books = response.data.Books
+        this.clickedBook = true
         console.log()
       } catch (error) {
         this.books = []
@@ -104,9 +109,9 @@ export default {
         console.log(`${isbn}`)
         const response = await Api.get(`/books/v1/${isbn}`)
         this.book = response.data
+        this.clickedBook = true
       } catch (error) {
         this.book = ''
-        this.getBookError = true
         console.log(error.message)
       }
     },
