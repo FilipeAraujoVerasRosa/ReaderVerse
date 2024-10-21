@@ -48,9 +48,9 @@
       type="text">
     </b-form-input>
 
-    <b-row class="mt-3">
+    <b-row class="mt-4">
         <b-col>
-          <b-button id="button" size="lg" variant="dark" @click="createBook">Create Book</b-button>
+          <b-button id="button" class="mb-3" size="lg" variant="dark" @click="createBook">Create Book</b-button>
         </b-col>
         <b-col>
           <b-button id="button" size="lg" variant="dark" @click="updateBook">Update Book</b-button>
@@ -93,10 +93,11 @@ export default {
           synopsis: this.bookData.synopsis
         })
         this.books.push(response.data)
+        console.log(response.data)
         this.message = 'Book created successfully!'
       } catch (error) {
         console.log(error.message)
-        this.message = 'Error creating book'
+        this.message = error.message
       }
     },
     async updateBook() {

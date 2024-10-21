@@ -1,4 +1,3 @@
-
 const User = require("../models/user");
 const Book = require('../models/book');
 const bcrypt = require('bcrypt');
@@ -85,7 +84,7 @@ const getUserById = async function (req, res) {
             "user": user,
             "links": {
                 "ref": "User lists",
-                "href": "http://localhost:3000/api/users/v1/:username/bookLists"
+                "href": `http://localhost:3000/api/users/v1/${username}/bookLists`
             }
         });
         //TODO: improve how the hateoas is used
@@ -156,6 +155,38 @@ const addToCurrentReads = async function (req, res) {
     }
 };
 
+const addToRead = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const isbn = req.body.isbn;
+
+        let user = await User.findOne({ "username": username }).populate('readList');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const book = await Book.findOne({ "isbn": isbn });
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        if (!user.readList.some(b => b.isbn === book.isbn)) {
+            user.readList.push(book._id);
+            await user.save();
+            user = await user.populate('readList');
+
+            return res.status(200).json(user.readList);
+        } else {
+            return res.status(400).json({ message: 'Book already in read list' });
+        }
+    } catch (err) {
+        console.error('Error during addToRead:', err);
+
+        return res.status(500).json({ message: 'Error adding book to read list', error: err });
+    }
+
+};
+
 const getTBRList = async function (req, res) {
     try {
         const username = req.params.username;
@@ -180,6 +211,97 @@ const getCurrentReadList = async function (req, res) {
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching current read list', error: err });
     }
+};
+
+const getReadList = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const user = await User.findOne({ username })
+        .select('readList') // Selects only the readList field
+        .populate({
+            path: 'readList.book', // Path to the book in readList
+            model: 'Book', // Model reference for Book
+        })
+        .exec();
+        
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        return res.status(200).json(user.readList);
+    } catch (err) {
+        return res.status(500).json({ message: 'Error fetching read list', error: err });
+    }
+};
+
+const deleteFromTBR = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const isbn = req.params.isbn;
+
+        const user = await User.findOne({ "username": username }).populate('tbrList');
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const book = await Book.findOne({ "isbn": isbn });
+
+        console.log(isbn)
+
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        const bookInList = user.tbrList.some(b => b._id.equals(book._id));
+        if (bookInList) {
+            await user.tbrList.pull(book._id);
+            await user.save();
+            return res.status(200).json({ message: 'Book removed successfully', user });
+        } else {
+            return res.status(404).json({ message: 'Book not found in the list' });
+        }
+
+    } catch (err) {
+        console.log(err)
+        return res.status(500).json({ message: 'Error deleting book from list' });
+    }
+
+};
+
+const deleteFromCurrentReads = async function (req, res) {
+    try {
+        const username = req.params.username;
+        const isbn = req.params.isbn;
+
+        const user = await User.findOne({ "username": username }).populate('currentReadList');
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const book = await Book.findOne({ "isbn": isbn });
+
+        console.log(isbn)
+
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        const bookInList = user.currentReadList.some(b => b._id.equals(book._id));
+        if (bookInList) {
+            await user.currentReadList.pull(book._id);
+            await user.save();
+            return res.status(200).json({ message: 'Book removed successfully', user });
+        } else {
+            return res.status(404).json({ message: 'Book not found in the list' });
+        }
+
+    } catch (err) {
+        console.log(err)
+        return res.status(500).json({ message: 'Error deleting book from list' });
+    }
+
 };
 
 const deleteUser = async function (req, res) {
@@ -257,8 +379,12 @@ module.exports = {
     getUserById,
     addToTBR,
     addToCurrentReads,
+    addToRead,
     getCurrentReadList,
     getTBRList,
+    getReadList,
+    deleteFromTBR,
+    deleteFromCurrentReads,
     deleteUser,
     updateUser,
     patchUser

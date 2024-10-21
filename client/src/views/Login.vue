@@ -54,9 +54,12 @@ export default {
         })
 
         const { token } = response.data
+        console.log(response.data)
         localStorage.setItem('authToken', token)
+        localStorage.setItem('currentUser', this.username)
 
         this.message = 'Logged in successfully'
+        this.$router.push('/profile')
       } catch (error) {
         console.error(error)// Shows the error details in the console
 

@@ -29,7 +29,6 @@ const createBookList = async function (req, res) {
 //Might not be useful later, would keep just getUserBookList
 const getAllBookLists = async function (req, res) {
     try {
-
         const bookLists = await BookList.find();
         return res.status(200).json({ "BookLists": bookLists });
 
@@ -50,8 +49,9 @@ const deleteUserList = async function (req, res) {
         }
 
         const bookList = await BookList.findOneAndDelete({"_id": listId});
-        console.log(bookList);
-
+        if (!bookList) {
+            return res.status(404).json({ message: 'Book list not found' });
+        }
         await user.bookLists.pull(bookList._id);
         await user.save();
         return res.status(200).json(user);
@@ -64,11 +64,19 @@ const deleteUserList = async function (req, res) {
 const getAllUserLists = async function (req, res) {
     try {
         const username = req.params.username;
-        const user = await User.find({ "username": username }, 'bookLists').populate('bookLists');
+        const user = await User.find({ "username": username }, 'bookLists')
+            .populate({
+                path: 'bookLists',     // First populate the bookLists
+                populate: {
+                    path: 'books'      // Then populate the books inside each bookList
+                }
+            });
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+
+        
 
         return res.status(200).json(user);
 
@@ -88,15 +96,24 @@ const getList = async function (req, res) {
             return res.status(404).json({ error: 'User not found' });
         }
 
-        const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
+        let bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
         if (!bookList) {
-            res.status(404).json({ message: 'Book list not found' });
+            return res.status(404).json({ message: 'Book list not found' });
         }
 
+        bookList = await BookList.findById(listId)
+        .populate({
+            path: 'books',         
+            populate: {
+                path: 'authors',    
+                model: 'author'     
+            }
+        });
         return res.status(200).json(bookList);
 
     } catch (err) {
+        console.log(err)
         return res.status(500).json({ message: 'Error fetching the list', error: err });
     }
 };
@@ -139,7 +156,7 @@ const addBookToList = async function (req, res) {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
+        let bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
         if (!bookList) {
             return res.status(404).json({ message: 'Book list not found' });
@@ -154,6 +171,15 @@ const addBookToList = async function (req, res) {
             bookList.books.push(book._id);
             await bookList.save();
             await user.save();
+
+            bookList = await BookList.findById(listId)
+            .populate({
+                path: 'books',         
+                populate: {
+                    path: 'authors',    
+                    model: 'author'     
+            }
+            });
 
             return res.status(201).json(bookList);
 
@@ -171,13 +197,14 @@ const deleteBookFromList = async function (req, res) {
 
         const username = req.params.username;
         const listId = req.params._bookListsId;
-        const isbn = req.body.isbn;
+        const isbn = req.params.isbn;
 
         const user = await User.findOne({ "username": username }).populate('bookLists');
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+
 
         const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
@@ -186,12 +213,23 @@ const deleteBookFromList = async function (req, res) {
         }
 
         const book = await Book.findOne({ "isbn": isbn });
-        await bookList.books.pull(book._id);
-        await bookList.save();
 
-        return res.status(200).json(bookList);
+        console.log(isbn)
 
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        if (bookList.books.includes(book._id)) {
+            await bookList.books.pull(book._id);
+            await bookList.save();
+            return res.status(200).json({ message: 'Book removed successfully', bookList });
+        } else {
+            return res.status(404).json({ message: 'Book not found in the list' });
+        }
+       
     } catch (err) {
+        console.log(err)
         return res.status(500).json({ message: 'Error deleting book from list' });
     }
 }

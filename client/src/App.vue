@@ -8,6 +8,7 @@
             <b-nav-item class="m-1"><router-link class="routers" to="/login">Login</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/books">Books</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/authors">Authors</router-link></b-nav-item>
+            <b-nav-item class="m-1"><router-link class="routers" to="/profile">Profile</router-link></b-nav-item>
           </b-nav>
         </b-navbar>
     </b-row>
