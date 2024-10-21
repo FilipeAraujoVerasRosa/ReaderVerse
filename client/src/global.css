@@ -279,15 +279,43 @@ h1 {
     margin-bottom: 10px;
 }
 
+.book-details {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.book-author {
+    font-size: 16px;
+    color: #333;
+    margin-top: 5px;
+}
+
+.book-publication-date {
+    font-size: 14px;
+    color: #555;
+    margin-top: 5px;
+}
+
+.book-genre {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 5px;
+}
+
+.book-synopsis {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 10px;
+    text-align: justify;
+}
+
 /* Media queries */
 
 @media only screen and (min-width: 320px) {
-    .app {
-        height: 100vh;
-    }
 
     .navBar {
-        height: 20%;
+        height: 30%;
         width: 100%;
         margin-bottom: 20px;
     }
@@ -357,6 +385,7 @@ h1 {
         margin-bottom: 40px;
     }
 
+<<<<<<< HEAD
     #edit-Profile {
         height: 100%;
         width: 60%;
@@ -377,6 +406,11 @@ h1 {
         text-align: left;
         font-size: 1em;
         padding-left: 20px;
+=======
+    .profile-info {
+        height: 0%;
+        width: 85%;
+>>>>>>> 396e7eff15f823615f25df395f49cb2ca8397459
     }
 }
 
@@ -479,6 +513,37 @@ h1 {
     .createBookButtons {
         margin-bottom: 15px;
     }
+
+    .profile-info {
+        height: 30%;
+        width: 100%;
+        margin-left: 10px;
+    }
+
+    .booklists-section {
+        height: 90%;
+        width: 100%;
+        margin-left: 10px;
+        margin-bottom: 0;
+    }
+
+    .profileBar {
+        height: 80%;
+    }
+
+    .userBio {
+        font-size: 30px;
+    }
+
+    .booklist {
+        margin-top: 10px;
+        height: 25%;
+    }
+
+    .booklists-section {
+        height: auto;
+    }
+
 }
 
 @media only screen and (min-width: 1024px) {
@@ -579,16 +644,24 @@ h1 {
 
     .profile-info {
         height: auto;
+        margin-left: 20px;
+        width: 99%;
+        margin-bottom: 5px;
     }
 
     .booklists-section {
         height: auto;
+        margin-left: 20px;
+    }
+
+    #usernameProfile {
+        font-size: 40px;
     }
 }
 
 @media only screen and (min-width: 2560px) {
     .navBar {
-        height: auto;
+        height: 5%;
         width: 100%;
     }
 
@@ -674,35 +747,34 @@ h1 {
     #button {
         margin-top: 40px;
     }
-}
 
-.book-details {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-}
+    .profile-info {
+        height: 25%;
+        width: 100%;
+        margin-left: 10px;
+    }
 
-.book-author {
-    font-size: 16px;
-    color: #333;
-    margin-top: 5px;
-}
+    .profileBar {
+        height: 80%;
+    }
 
-.book-publication-date {
-    font-size: 14px;
-    color: #555;
-    margin-top: 5px;
-}
+    .profile-info {
+        height: 35%;
+    }
 
-.book-genre {
-    font-size: 14px;
-    color: #000000;
-    margin-top: 5px;
-}
+    .userBio {
+        font-size: 50px;
+    }
 
-.book-synopsis {
-    font-size: 14px;
-    color: #000000;
-    margin-top: 10px;
-    text-align: justify;
+    #usernameProfile {
+        font-size: 50px;
+    }
+
+    .booklist-title {
+        font-size: 30px;
+    }
+
+    .scrollable-booklist {
+        font-size: 30px;
+    }
 }
