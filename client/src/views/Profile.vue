@@ -56,8 +56,9 @@
 
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
         <div class="d-flex justify-content-between align-items-center">
-          <div class="booklist-title">{{ bookList.name }}</div>
-
+          <router-link  class="booklist-title" :to="{ name: 'Booklist', params: { username: user.username, bookListid: bookList._id } }">
+          {{ bookList.name }}
+          </router-link>
           <b-dropdown  id="dropdown-dots" right text="⋮" variant="link">
             <b-dropdown-item @click="deleteBookList(bookList._id)">Delete</b-dropdown-item>
           </b-dropdown>

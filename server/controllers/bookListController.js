@@ -29,7 +29,6 @@ const createBookList = async function (req, res) {
 //Might not be useful later, would keep just getUserBookList
 const getAllBookLists = async function (req, res) {
     try {
-
         const bookLists = await BookList.find();
         return res.status(200).json({ "BookLists": bookLists });
 

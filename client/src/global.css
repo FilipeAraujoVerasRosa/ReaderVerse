@@ -199,7 +199,7 @@ h1 {
     background-color: #5B7553;
     position: relative;
     border-bottom: 5px solid #070703;
-    height: 25%;
+    height: auto;
     width: 100%;
 }
 
