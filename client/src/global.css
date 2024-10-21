@@ -604,6 +604,10 @@ h1 {
         height: auto;
         margin-left: 20px;
     }
+
+    #usernameProfile {
+        font-size: 40px;
+    }
 }
 
 @media only screen and (min-width: 2560px) {
@@ -696,7 +700,7 @@ h1 {
     }
 
     .profile-info {
-        height: 20%;
+        height: 25%;
         width: 100%;
         margin-left: 10px;
     }
@@ -705,8 +709,23 @@ h1 {
         height: 80%;
     }
 
+    .profile-info {
+        height: 35%;
+    }
+
     .userBio {
+        font-size: 50px;
+    }
+
+    #usernameProfile {
+        font-size: 50px;
+    }
+
+    .booklist-title {
         font-size: 30px;
     }
 
+    .scrollable-booklist {
+        font-size: 30px;
+    }
 }

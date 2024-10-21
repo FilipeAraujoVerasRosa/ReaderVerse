@@ -9,7 +9,7 @@
         </b-col>
         <b-col cols="sm-9">
           <div class="bio-container">
-            <h2>{{ user.name }}</h2>
+            <h2 id="usernameProfile" >{{ user.name }}</h2>
             <p class="userBio">Bio: <br>{{ user.bio }}</p>
           </div>
         </b-col>
