@@ -7,7 +7,7 @@
       </div>
 
       <div>
-        <div class="booklist" v-for="book in bookList.books" :key="book._id">
+        <div  class="booklist" style="height: 200px;" v-for="book in bookList.books" :key="book._id">
           <div class="d-flex justify-content-between align-items-center">
             <div class="book-details">
               <div class="booklist-title">{{ book.name }}</div>
