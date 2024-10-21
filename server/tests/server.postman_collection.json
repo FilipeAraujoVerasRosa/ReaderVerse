@@ -722,18 +722,15 @@
 						}
 					],
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "PATCH",
-						"header": [],
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"password\": \"rohma1\"\r\n}",
@@ -744,7 +741,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}",
+							"raw": "{{host}}/api/users/v1/{{newUsername}}",
 							"host": [
 								"{{host}}"
 							],
@@ -752,7 +749,7 @@
 								"api",
 								"users",
 								"v1",
-								"{{username}}"
+								"{{newUsername}}"
 							]
 						}
 					},
@@ -2157,7 +2154,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/",
 							"host": [
 								"{{host}}"
 							],
@@ -2166,7 +2163,8 @@
 								"users",
 								"v1",
 								"{{username}}",
-								"bookLists"
+								"bookLists",
+								""
 							]
 						}
 					},
@@ -2228,7 +2226,7 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Updated list name\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -2237,16 +2235,6 @@
 						}
 					],
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "PATCH",
 						"header": [],
 						"body": {
@@ -2348,16 +2336,6 @@
 						}
 					],
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "DELETE",
 						"header": [],
 						"url": {
@@ -2770,7 +2748,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books",
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books/v1",
 							"host": [
 								"{{host}}"
 							],
@@ -2779,7 +2757,8 @@
 								"authors",
 								"v1",
 								"{{author_1_Id}}",
-								"books"
+								"books",
+								"v1"
 							]
 						}
 					},
@@ -2877,7 +2856,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/authors/v1/{{author_1}}",
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2885,7 +2864,7 @@
 								"api",
 								"authors",
 								"v1",
-								"{{author_1}}"
+								"{{author_1_Id}}"
 							]
 						}
 					},
@@ -3038,8 +3017,9 @@
 		},
 		{
 			"key": "bookList",
-			"value": "66faa7074985f51a2072f123",
-			"type": "string"
+			"value": "",
+			"type": "string",
+			"disabled": true
 		}
 	]
 }
