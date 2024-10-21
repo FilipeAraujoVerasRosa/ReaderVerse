@@ -93,10 +93,11 @@ export default {
           synopsis: this.bookData.synopsis
         })
         this.books.push(response.data)
+        console.log(response.data)
         this.message = 'Book created successfully!'
       } catch (error) {
         console.log(error.message)
-        this.message = 'Error creating book'
+        this.message = error.message
       }
     },
     async updateBook() {

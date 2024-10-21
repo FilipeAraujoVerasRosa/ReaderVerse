@@ -4,7 +4,7 @@ import Home from './views/Home.vue'
 import Books from './views/Books.vue'
 import Authors from './views/Authors.vue'
 import SignUp from './views/SignUp.vue'
-import BookLists from './views/BookLists.vue'
+import BookList from './views/BookList.vue'
 import Users from './views/Users.vue'
 import Profile from './views/Profile.vue'
 import Login from './views/Login.vue'
@@ -14,7 +14,6 @@ const routes = [
   { path: '/books', name: 'books', component: Books },
   { path: '/authors', name: 'authors', component: Authors },
   { path: '/signup', name: 'signup', component: SignUp },
-  { path: '/bookLists', name: 'bookLists', component: BookLists },
   { path: '/users', name: 'users', component: Users },
   {
     path: '/profile',
@@ -26,6 +25,12 @@ const routes = [
     path: '/edit-profile/:username',
     name: 'EditProfile',
     component: () => import('@/views/EditProfile.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/:username/booklist/:bookListid',
+    name: 'Booklist',
+    component: BookList,
     meta: { requiresAuth: true }
   },
   { path: '/login', name: 'login', component: Login }
