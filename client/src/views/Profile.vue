@@ -14,7 +14,16 @@
     </div>
 
     <div class="booklists-section">
-      <h3>BookLists:</h3>
+      <div class="d-flex justify-content-between align-items-center">
+        <h3>BookLists:</h3>
+        <b-button variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
+      </div>
+
+      <b-modal v-model="isModalVisible" title="Create a new Booklist" @ok="createBookList">
+        <b-form-group label="Booklist Name" label-for="booklist-name">
+          <b-form-input id="booklist-name" v-model="newBooklistName" placeholder="Enter booklist name"></b-form-input>
+        </b-form-group>
+      </b-modal>
 
       <div class="booklist">
         <div class="booklist-title">Currently Reading: </div>
@@ -35,7 +44,14 @@
       </div>
 
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
-        <div class="booklist-title">{{ bookList.name }}</div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="booklist-title">{{ bookList.name }}</div>
+
+          <b-dropdown  class="dropdown-dots" right text="⋮" variant="link">
+            <b-dropdown-item @click="deleteBookList(bookList._id)">Delete</b-dropdown-item>
+          </b-dropdown>
+        </div>
+
         <div class="scrollable-booklist">
           <div class="book" v-for="book in bookList.books" :key="book._id">
             {{ book.name }}
@@ -56,6 +72,8 @@ export default {
       username: localStorage.getItem('currentUser'),
       user: {},
       bookLists: [],
+      newBooklistName: '',
+      isModalVisible: false,
       message: ''
     }
   },
@@ -83,6 +101,31 @@ export default {
         this.message = 'Error fetching user details or booklists'
       }
       console.log(this.message)
+    },
+    async createBookList() {
+      try {
+        const response = await Api.post(`/users/v1/${this.username}/bookLists`, {
+          name: this.newBooklistName
+        })
+        this.bookLists.push(response.data)
+        this.newBooklistName = ''
+        this.isModalVisible = false
+      } catch (error) {
+        console.error('Error creating the booklist', error)
+      }
+    },
+    showCreateBooklistModal() {
+      this.isModalVisible = true
+    },
+    async deleteBookList(bookListsId) {
+      try {
+        await Api.delete(`/users/v1/${this.username}/bookLists/${bookListsId}`)
+        this.bookLists = this.bookLists.filter(bookList => bookList._id !== bookListsId)
+        this.message = 'Booklist deleted successfully'
+      } catch (error) {
+        console.error('Error deleting the booklist', error)
+        this.message = 'Error deleting the booklist'
+      }
     },
     goToEditProfile() {
       this.$router.push(`/edit-profile/${this.username}`)
@@ -145,12 +188,20 @@ export default {
     text-align: left;
 }
 
+.dropdown-dots {
+  font-size: 30px; /* Keep the size you want */
+  cursor: pointer; /* Change cursor on hover */
+  color: #000 !important; /* Set the dots color to black */
+  margin-top: -15x; /* Move the dots upwards (adjust as needed) */
+  text-decoration: none; /* Remove underline if any */
+}
+
 .booklist {
-  background-color: #CBD2A4; /* Placeholder color */
+  background-color: #CBD2A4;
   padding: 10px;
   margin-bottom: 10px;
-  border-radius: 8px; /* Rounded corners for individual booklists */
-  overflow: hidden; /* Ensure children don't overflow the rounded corners */
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .scrollable-booklist {
@@ -201,6 +252,10 @@ export default {
   border-radius: 5px;
   color: black;
   cursor: pointer;
+}
+.btn_message {
+  margin-right: 10px;
+  margin-bottom: 10px;
 }
 
 </style>

@@ -24,6 +24,7 @@
           <b-form-input
             id="password"
             v-model="user.password"
+            @input="passwordChanged = true"
             placeholder="Enter your new password"
           ></b-form-input>
         </b-form-group>
@@ -56,6 +57,7 @@ export default {
         username: '',
         bio: ''
       },
+      passwordChanged: false,
       postMessage: ''
     }
   },
@@ -75,7 +77,7 @@ export default {
       try {
         const response = await Api.patch(`/users/v1/${this.$route.params.username}`, this.user)
         console.log('Profile updated', response.data)
-        if (this.$route.params.username !== this.user.username || this.user.password !== '') {
+        if (this.$route.params.username !== this.user.username || this.passwordChanged) {
           localStorage.removeItem('authToken')
           localStorage.removeItem('currentUser')
           this.$router.push('/login')

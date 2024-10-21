@@ -9,7 +9,6 @@
             <b-nav-item class="m-1"><router-link class="router" to="/login">Login</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/books">Books</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/authors">Authors</router-link></b-nav-item>
-            <b-nav-item class="m-1"><router-link class="router" to="/bookLists">BookLists</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="router" to="/profile">Profile</router-link></b-nav-item>
 
           </b-nav>
