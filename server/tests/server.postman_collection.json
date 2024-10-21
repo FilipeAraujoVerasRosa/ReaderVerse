@@ -3,8 +3,8 @@
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38095729",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095729"
+		"_exporter_id": "38096908",
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -66,7 +66,10 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_2\", jsonData.fullname);\r",
+									"let authorId = jsonData._id;\r",
+									"let authorName = jsonData.fullname;\r",
+									"pm.environment.set(\"author_2_Id\", authorId);\r",
+									"pm.environment.set(\"author_2_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -2581,7 +2584,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/authors/v1/name/{{author_1}}",
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2590,14 +2593,14 @@
 								"authors",
 								"v1",
 								"name",
-								"{{author_1}}"
+								"{{author_1_name}}"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Update an author by name",
+					"name": "Update an author by id",
 					"event": [
 						{
 							"listen": "test",
@@ -2668,7 +2671,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/authors/v1/name/{{author_1}}",
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2677,7 +2680,7 @@
 								"authors",
 								"v1",
 								"name",
-								"{{author_1}}"
+								"{{author_1_name}}"
 							]
 						}
 					},
