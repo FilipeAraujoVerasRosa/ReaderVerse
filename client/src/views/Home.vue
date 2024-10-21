@@ -1,8 +1,8 @@
 <template>
   <div class="home-container">
     <b-row>
-      <b-col class="d-flex flex-column justify-content-center align-items-center">
-        <h1>ReaderVerse - Bringing worlds together</h1>
+      <b-col md class="home-description">
+        <h1 class="homeTitle">ReaderVerse - Bringing worlds together</h1>
         <p class="appDescription">
           Welcome to ReaderVerse - your gateway to the world of books, where stories connect us all.
           In ReaderVerse, you'll find a universe of books waiting to be discovered, reviewed, and shared.
@@ -12,8 +12,8 @@
           Here, every reader finds their next favorite story, and there's always something new to uncover.
         </p>
       </b-col>
-      <b-col class="d-flex justify-content-center align-items-center image-container">
-        <b-img fluid id="img" src="/images/eugenio-mazzone-6ywyo2qtaZ8-unsplash.jpg"></b-img>
+      <b-col md class="image-container">
+        <b-img fluid id="img" src="/images/eugenio-mazzone-6ywyo2qtaZ8-unsplash.jpg" alt="A centered door surrounded by books"></b-img>
       </b-col>
     </b-row>
   </div>

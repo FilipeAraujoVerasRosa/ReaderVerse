@@ -1,7 +1,9 @@
 <template>
   <b-form>
-    <b-button size="lg" variant="dark" @click="emitIsbn">
-      {{ buttonMessage }}</b-button>
+    <div class="d-flex justify-content-center">
+      <b-button id="specificButton" size="lg" variant="dark" @click="emitIsbn">
+        {{ buttonMessage }}</b-button>
+    </div>
     <b-form-group class="mt-2" label="Book isbn:" label-for="isbn"></b-form-group>
     <b-form-input
       id="isbn"

@@ -1,5 +1,5 @@
 <template>
-  <form class="mt-0 createBooks">
+  <form id="form" class="mt-0 createBooks">
     <b-form-group label="Book Name:" label-for="name"></b-form-group>
     <b-form-input class="mb-1"
       id="name"
@@ -48,13 +48,13 @@
       type="text">
     </b-form-input>
 
-    <b-row class="mt-3">
-      <b-col>
-        <b-button size="lg" variant="dark" @click="createBook">Create Book</b-button>
-      </b-col>
-      <b-col>
-        <b-button size="lg" variant="dark" @click="updateBook">Update Book</b-button>
-      </b-col>
+    <b-row class="mt-4">
+        <b-col>
+          <b-button id="button" class="mb-3" size="lg" variant="dark" @click="createBook">Create Book</b-button>
+        </b-col>
+        <b-col>
+          <b-button id="button" size="lg" variant="dark" @click="updateBook">Update Book</b-button>
+        </b-col>
     </b-row>
     <p class="fw-bold mt-3 mb-0 d-flex justify-content-center">{{ message }}</p>
   </form>
