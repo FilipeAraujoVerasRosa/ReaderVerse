@@ -29,7 +29,6 @@ const createBookList = async function (req, res) {
 //Might not be useful later, would keep just getUserBookList
 const getAllBookLists = async function (req, res) {
     try {
-
         const bookLists = await BookList.find();
         return res.status(200).json({ "BookLists": bookLists });
 
@@ -102,8 +101,14 @@ const getList = async function (req, res) {
             res.status(404).json({ message: 'Book list not found' });
         }
 
-        bookList = await BookList.findById(listId).populate('books');
-
+        bookList = await BookList.findById(listId)
+        .populate({
+            path: 'books',         
+            populate: {
+                path: 'authors',    
+                model: 'author'     
+            }
+        });
         return res.status(200).json(bookList);
 
     } catch (err) {
@@ -150,7 +155,7 @@ const addBookToList = async function (req, res) {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
+        let bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
         if (!bookList) {
             return res.status(404).json({ message: 'Book list not found' });
@@ -165,6 +170,15 @@ const addBookToList = async function (req, res) {
             bookList.books.push(book._id);
             await bookList.save();
             await user.save();
+
+            bookList = await BookList.findById(listId)
+            .populate({
+                path: 'books',         
+                populate: {
+                    path: 'authors',    
+                    model: 'author'     
+            }
+            });
 
             return res.status(201).json(bookList);
 

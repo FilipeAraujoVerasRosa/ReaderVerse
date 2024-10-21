@@ -46,7 +46,7 @@ var userSchema = new Schema({
             }
         }
     ],
-    
+
     currentReadList: [{
         type: Schema.Types.ObjectId,
         ref: 'Book'
