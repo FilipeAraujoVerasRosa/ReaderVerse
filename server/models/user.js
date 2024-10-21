@@ -34,9 +34,12 @@ var userSchema = new Schema({
         type: String
     },
 
-    read: [
+    readList: [
         {
-            date: Date.now,
+            date: {
+                type: Date,
+                default: Date.now
+            },
             book: {
                 type: Schema.Types.ObjectId,
                 ref: 'Book'
