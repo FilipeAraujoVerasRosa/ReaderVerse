@@ -725,18 +725,21 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "PATCH",
-						"header": [
-							{
-								"key": "",
-								"value": "",
-								"type": "text",
-								"disabled": true
-							}
-						],
+						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"password\": \"rohma1\"\r\n}",
+							"raw": "{\r\n    \"bio\": \"rohma1\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -744,7 +747,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}",
+							"raw": "{{host}}/api/users/v1/{{username}}",
 							"host": [
 								"{{host}}"
 							],
@@ -752,7 +755,7 @@
 								"api",
 								"users",
 								"v1",
-								"{{newUsername}}"
+								"{{username}}"
 							]
 						}
 					},
@@ -2238,6 +2241,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "PATCH",
 						"header": [],
 						"body": {
@@ -2339,6 +2352,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "DELETE",
 						"header": [],
 						"url": {
@@ -2751,7 +2774,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books/v1",
+							"raw": "{{host}}/api/authors/v1/{{author_1_Id}}/books",
 							"host": [
 								"{{host}}"
 							],
@@ -2760,8 +2783,7 @@
 								"authors",
 								"v1",
 								"{{author_1_Id}}",
-								"books",
-								"v1"
+								"books"
 							]
 						}
 					},
