@@ -17,6 +17,7 @@ const getReviewsByUser = async (req, res) => {
 
         res.status(200).json(reviews);
     } catch (error) {
+        console.error('Error during fetch:', error);
         res.status(500).json({ message: 'Error fetching reviews', error: error });
     }
 };

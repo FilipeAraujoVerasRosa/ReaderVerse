@@ -1,42 +1,31 @@
 <template>
-  <div>
-    <b-container fluid><br>
-      <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
-      <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
-    </b-container>
+  <div class="home-container">
+    <b-row>
+      <b-col class="d-flex flex-column justify-content-center align-items-center">
+        <h1>ReaderVerse - Bringing worlds together</h1>
+        <p class="appDescription">
+          Welcome to ReaderVerse - your gateway to the world of books, where stories connect us all.
+          In ReaderVerse, you'll find a universe of books waiting to be discovered, reviewed, and shared.
+          Whether you're diving into a new genre or curating your personal reading list, ReaderVerse lets
+          you explore endless literary worlds alongside like-minded readers. Share your thoughts, discover
+          hidden gems across all genres, and be part of a community that thrives on the joy of reading.
+          Here, every reader finds their next favorite story, and there's always something new to uncover.
+        </p>
+      </b-col>
+      <b-col class="d-flex justify-content-center align-items-center image-container">
+        <b-img fluid id="img" src="/images/eugenio-mazzone-6ywyo2qtaZ8-unsplash.jpg"></b-img>
+      </b-col>
+    </b-row>
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
-import { Api } from '@/Api'
 
 export default {
-  name: 'home',
-  data() {
-    return {
-      message: 'none'
-    }
-  },
-  methods: {
-    getMessage() {
-      Api.get('/')
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    }
-  }
+  name: 'home'
 }
 </script>
 
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
+<style scoped>
+@import '../global.css';
 </style>

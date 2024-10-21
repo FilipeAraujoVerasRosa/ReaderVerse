@@ -4,7 +4,8 @@ var Schema = mongoose.Schema;
 var authorSchema = new Schema({
     fullname: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
 
     birthdate: {
@@ -24,7 +25,7 @@ var authorSchema = new Schema({
 
     books: [{
         type: Schema.Types.ObjectId,
-        ref: 'book'
+        ref: 'Book'
     }]
     // What about image?
 

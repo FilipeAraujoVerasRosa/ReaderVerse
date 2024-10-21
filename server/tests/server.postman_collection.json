@@ -3,12 +3,12 @@
 		"_postman_id": "3ec9ad93-58c4-4058-8bbd-614c6fdeb791",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38095729",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38095729"
+		"_exporter_id": "38096908",
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
-			"name": "Create Authors",
+			"name": "Create Authors and Books",
 			"item": [
 				{
 					"name": "Create author 1",
@@ -19,7 +19,9 @@
 								"exec": [
 									"let jsonData = pm.response.json();\r",
 									"let authorId = jsonData._id;\r",
+									"let authorName = jsonData.fullname;\r",
 									"pm.environment.set(\"author_1_Id\", authorId);\r",
+									"pm.environment.set(\"author_1_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -64,7 +66,10 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_2_Id\", jsonData._id);\r",
+									"let authorId = jsonData._id;\r",
+									"let authorName = jsonData.fullname;\r",
+									"pm.environment.set(\"author_2_Id\", authorId);\r",
+									"pm.environment.set(\"author_2_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -109,7 +114,7 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_3_Id\", jsonData._id);\r",
+									"pm.environment.set(\"author_3\", jsonData.fullname);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -140,6 +145,108 @@
 							"path": [
 								"api",
 								"authors",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book 4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn4\", isbn);\r",
+									"\r",
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Mystery of the Lost City\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 4,\r\n    \"genre\": [\"Mystery\", \"Thriller\"],\r\n    \"publication_date\": \"2020-03-18\",\r\n    \"synopsis\": \"An archaeologist discovers an ancient city that hides a deadly secret.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var isbn = jsonData.isbn;\r",
+									"pm.environment.set(\"isbn2\", isbn);\r",
+									"\r",
+									"pm.test(\"Book is created\", function(){\r",
+									"    pm.response.to.have.status(201);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Sample Book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 2,\r\n    \"genre\": [\"Fiction\", \"Adventure\"],\r\n    \"publication_date\": \"2023-09-15\",\r\n    \"synopsis\": \"This is a sample book synopsis.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/books/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"books",
 								"v1"
 							]
 						}
@@ -184,14 +291,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1",
+							"raw": "{{host}}/api/users/v1/register",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1"
+								"v1",
+								"register"
 							]
 						}
 					},
@@ -230,14 +338,62 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1",
+							"raw": "{{host}}/api/users/v1/register",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1"
+								"v1",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var token = jsonData.token;\r",
+									"pm.environment.set(\"token2\", token);\r",
+									"\r",
+									"pm.test(\"Token is created\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{username2}}\",\r\n    \"password\": \"dummy2\"    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"login"
 							]
 						}
 					},
@@ -276,14 +432,62 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1",
+							"raw": "{{host}}/api/users/v1/register",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1"
+								"v1",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var token = jsonData.token;\r",
+									"pm.environment.set(\"token\", token);\r",
+									"\r",
+									"pm.test(\"Token is created\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"filipe\"    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"login"
 							]
 						}
 					},
@@ -421,6 +625,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "PUT",
 						"header": [],
 						"body": {
@@ -448,6 +662,53 @@
 					"response": []
 				},
 				{
+					"name": "Login user Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var token = jsonData.token;\r",
+									"pm.environment.set(\"token\", token);\r",
+									"\r",
+									"pm.test(\"Token is created\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"rohma2\"    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "UserById",
 					"event": [
 						{
@@ -464,11 +725,21 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "PATCH",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"password\": \"rohma1\"\r\n}",
+							"raw": "{\r\n    \"bio\": \"rohma1\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -485,6 +756,222 @@
 								"users",
 								"v1",
 								"{{username}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book to TBR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add book to list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/tbrList/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"tbrList",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book to CurrentReads",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add book to list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isbn\": \"{{isbn4}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"currentReadList",
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Current Read list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve specific list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"currentReadList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TBR list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve specific list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/tbrList",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"tbrList"
 							]
 						}
 					},
@@ -552,52 +1039,6 @@
 					"response": []
 				},
 				{
-					"name": "Book 2",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn2\", isbn);\r",
-									"\r",
-									"pm.test(\"Book is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Sample Book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 2,\r\n    \"genre\": [\"Fiction\", \"Adventure\"],\r\n    \"publication_date\": \"2023-09-15\",\r\n    \"synopsis\": \"This is a sample book synopsis.\"\r\n}\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/v1",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"v1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Book 3",
 					"event": [
 						{
@@ -623,62 +1064,6 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"name\": \"The Adventure Begins\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 3,\r\n    \"genre\": [\"Adventure\", \"Fiction\"],\r\n    \"publication_date\": \"2021-06-12\",\r\n    \"synopsis\": \"A tale of a young hero embarking on an unexpected journey.\"\r\n}\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/books/v1",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"books",
-								"v1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Book 4",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var isbn = jsonData.isbn;\r",
-									"pm.environment.set(\"isbn4\", isbn);\r",
-									"\r",
-									"pm.test(\"Book is created\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Mystery of the Lost City\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 4,\r\n    \"genre\": [\"Mystery\", \"Thriller\"],\r\n    \"publication_date\": \"2020-03-18\",\r\n    \"synopsis\": \"An archaeologist discovers an ancient city that hides a deadly secret.\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1192,7 +1577,7 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Book is created\", function(){\r",
+									"pm.test(\"Review is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
@@ -1570,6 +1955,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -1618,6 +2013,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -1662,6 +2067,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -1745,7 +2160,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{newUsername}}/bookLists",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/",
 							"host": [
 								"{{host}}"
 							],
@@ -1753,8 +2168,9 @@
 								"api",
 								"users",
 								"v1",
-								"{{newUsername}}",
-								"bookLists"
+								"{{username}}",
+								"bookLists",
+								""
 							]
 						}
 					},
@@ -1816,7 +2232,7 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Updated list name\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1825,6 +2241,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "PATCH",
 						"header": [],
 						"body": {
@@ -1870,6 +2296,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "DELETE",
 						"header": [],
 						"body": {
@@ -1916,6 +2352,16 @@
 						}
 					],
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
 						"method": "DELETE",
 						"header": [],
 						"url": {
@@ -2142,6 +2588,41 @@
 					"response": []
 				},
 				{
+					"name": "Get a specific author by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve an author by name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"name",
+								"{{author_1_name}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Update an author by id",
 					"event": [
 						{
@@ -2179,6 +2660,50 @@
 								"authors",
 								"v1",
 								"{{author_1_Id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update author by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Updated author by name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bio\": \"A different bio\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"name",
+								"{{author_1_name}}"
 							]
 						}
 					},
@@ -2517,8 +3042,9 @@
 		},
 		{
 			"key": "bookList",
-			"value": "66faa7074985f51a2072f123",
-			"type": "string"
+			"value": "",
+			"type": "string",
+			"disabled": true
 		}
 	]
 }

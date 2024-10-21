@@ -25,6 +25,7 @@ const createBookList = async function (req, res) {
     }
 };
 
+
 //Might not be useful later, would keep just getUserBookList
 const getAllBookLists = async function (req, res) {
     try {
@@ -118,7 +119,7 @@ const updateListName = async function (req, res) {
         updatedList.name = req.body.name;
         await updatedList.save();
 
-        return res.status(201).json(updatedList);
+        return res.status(200).json(updatedList);
 
     } catch (err) {
         return res.status(500).json({ message: 'Error fetching the list', error: err });
