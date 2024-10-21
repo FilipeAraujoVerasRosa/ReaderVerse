@@ -1,6 +1,6 @@
 .app {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background-color: #CBD2A4;
+    background-color: #B3C99E;
     height: 100vh;
     width: 100%;
 
@@ -196,7 +196,7 @@ h1 {
     padding: 10px;
     padding-top: 20px;
     padding-left: 20px;
-    background-color: rgba(12, 11, 11, 0.731);
+    background-color: #5B7553;
     position: relative;
     border-bottom: 5px solid #070703;
     height: 25%;
@@ -221,7 +221,7 @@ h1 {
     flex-grow: 1;
     margin-left: 10px;
     text-align: left;
-    font-size: 24px;
+    font-size: 1em;
     padding-left: 20px;
 }
 
@@ -234,7 +234,7 @@ h1 {
 .booklists-section {
     border-radius: 8px;
     margin: 10px, 20px, 10px, 20px;
-    background-color: rgba(12, 11, 11, 0.731);
+    background-color: #6D8965;
     color: black;
     padding: 20px;
     text-align: left;
@@ -277,19 +277,17 @@ h1 {
 }
 
 .logout-button {
-    background-color: #CBD2A4;
     border: none;
     border-radius: 5px;
-    color: black;
+    color: white;
     cursor: pointer;
     margin-left: 2%;
 }
 
 .edit-button {
-    background-color: #CBD2A4;
     border: none;
     border-radius: 5px;
-    color: black;
+    color: white;
     cursor: pointer;
     margin-right: 2%;
 }
@@ -303,4 +301,12 @@ h1 {
 
 #usernameProfile {
     font-size: 2em;
+    color: black;
+}
+
+#edit-Profile {
+    height: 85%;
+    width: 35%;
+    padding: 20px;
+    margin-top: 5px;
 }
