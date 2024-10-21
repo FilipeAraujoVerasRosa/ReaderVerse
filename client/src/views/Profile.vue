@@ -1,18 +1,29 @@
 <template>
   <div>
     <div class="profile-info">
-      <div class="profile-picture">
-        {{ user.username }} <!-- Placeholder for profile picture -->
-      </div>
-      <div class="bio-container">
-        <h2>{{ user.name }}</h2>
-        <p>Bio: <br>{{ user.bio }}</p>
-        <p class="followers-count">Followers: {{ user.followers }}</p>
-      </div>
-      <b-button variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
-      <b-button variant="dark" class="logout-button" @click="logout">Logout</b-button>
+      <b-row class="w-100">
+        <b-col cols="1">
+          <div class="profile-picture">
+            <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
+          </div>
+        </b-col>
+        <b-col cols="11">
+          <div class="bio-container">
+            <h2>{{ user.name }}</h2>
+            <p>Bio: <br>{{ user.bio }}</p>
+          </div>
+        </b-col>
+      </b-row>
+      <b-row class="mt-3 align-items-center w-100">
+        <b-col cols="1">
+          <p id="usernameProfile">{{ user.username }}</p>
+        </b-col>
+        <b-col cols="11" class="d-flex justify-content-end">
+          <b-button variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
+          <b-button variant="dark" class="logout-button ml-2" @click="logout">Log out</b-button>
+        </b-col>
+      </b-row>
     </div>
-
     <div class="booklists-section">
       <div class="d-flex justify-content-between align-items-center">
         <h3>BookLists:</h3>
@@ -47,7 +58,7 @@
         <div class="d-flex justify-content-between align-items-center">
           <div class="booklist-title">{{ bookList.name }}</div>
 
-          <b-dropdown  class="dropdown-dots" right text="⋮" variant="link">
+          <b-dropdown  id="dropdown-dots" right text="⋮" variant="link">
             <b-dropdown-item @click="deleteBookList(bookList._id)">Delete</b-dropdown-item>
           </b-dropdown>
         </div>
@@ -141,6 +152,7 @@ export default {
 
 <style>
 @import '../global.css';
+<<<<<<< HEAD
 
 .profile-info {
     border-radius: 8px;
@@ -257,5 +269,4 @@ export default {
   margin-right: 10px;
   margin-bottom: 10px;
 }
-
 </style>
