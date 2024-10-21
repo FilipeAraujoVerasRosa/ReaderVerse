@@ -80,8 +80,10 @@ export default {
 </script>
 
 <style>
+@import '../global.css';
 
 .profile-info {
+    border-radius: 8px;
     display: flex;
     align-items: center;
     padding: 20px;
@@ -118,6 +120,7 @@ export default {
 }
 
 .booklists-section {
+    border-radius: 8px;
     margin: 10px, 20px, 10px, 20px;
     background-color: rgba(12, 11, 11, 0.731);
     color: black;
@@ -128,9 +131,9 @@ export default {
 .booklist {
   background-color: #CBD2A4; /* Placeholder color */
   padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 8px; /* Rounded corners for individual booklists */
-    overflow: hidden; /* Ensure children don't overflow the rounded corners */
+  margin-bottom: 10px;
+  border-radius: 8px; /* Rounded corners for individual booklists */
+  overflow: hidden; /* Ensure children don't overflow the rounded corners */
 }
 
 .scrollable-booklist {

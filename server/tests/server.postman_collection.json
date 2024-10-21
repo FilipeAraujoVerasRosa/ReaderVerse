@@ -19,7 +19,9 @@
 								"exec": [
 									"let jsonData = pm.response.json();\r",
 									"let authorId = jsonData._id;\r",
+									"let authorName = jsonData.fullname;\r",
 									"pm.environment.set(\"author_1_Id\", authorId);\r",
+									"pm.environment.set(\"author_1_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -64,7 +66,10 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_2_Id\", jsonData._id);\r",
+									"let authorId = jsonData._id;\r",
+									"let authorName = jsonData.fullname;\r",
+									"pm.environment.set(\"author_2_Id\", authorId);\r",
+									"pm.environment.set(\"author_2_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -109,7 +114,7 @@
 							"script": {
 								"exec": [
 									"let jsonData = pm.response.json();\r",
-									"pm.environment.set(\"author_3_Id\", jsonData._id);\r",
+									"pm.environment.set(\"author_3\", jsonData.fullname);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
@@ -734,7 +739,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"password\": \"rohma1\"\r\n}",
+							"raw": "{\r\n    \"bio\": \"rohma1\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2155,7 +2160,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/",
 							"host": [
 								"{{host}}"
 							],
@@ -2164,7 +2169,8 @@
 								"users",
 								"v1",
 								"{{username}}",
-								"bookLists"
+								"bookLists",
+								""
 							]
 						}
 					},
@@ -2226,7 +2232,7 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Updated list name\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -2582,6 +2588,41 @@
 					"response": []
 				},
 				{
+					"name": "Get a specific author by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve an author by name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"name",
+								"{{author_1_name}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Update an author by id",
 					"event": [
 						{
@@ -2619,6 +2660,50 @@
 								"authors",
 								"v1",
 								"{{author_1_Id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update author by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Updated author by name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bio\": \"A different bio\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/authors/v1/name/{{author_1_name}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"name",
+								"{{author_1_name}}"
 							]
 						}
 					},
@@ -2957,8 +3042,9 @@
 		},
 		{
 			"key": "bookList",
-			"value": "66faa7074985f51a2072f123",
-			"type": "string"
+			"value": "",
+			"type": "string",
+			"disabled": true
 		}
 	]
 }

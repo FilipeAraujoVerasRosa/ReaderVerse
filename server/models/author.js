@@ -4,7 +4,8 @@ var Schema = mongoose.Schema;
 var authorSchema = new Schema({
     fullname: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
 
     birthdate: {

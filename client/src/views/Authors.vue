@@ -1,95 +1,102 @@
 <template>
-    <div>
-        <b-container fluid id="pages"><br>
-            <h1>Our Authors page</h1><br>
-            <b-row>
-              <b-col>
-                <create-author></create-author>
-              </b-col>
-              <b-col>
-                <b-button variant="dark" class="btn_message" @click="getAuthors()">Retrieve authors</b-button>
-                <p v-if="authors.length > 0">Here are all authors: </p>
-                <p v-show="authors.length <= 0">No authors in the system</p>
-                <div v-for="author in authors" :key="author._id">
-                  {{ author.fullname }}
-                </div>
-              </b-col>
-              <b-col>
-                <b-button variant="dark" class="btn_message" @click="deleteAuthors()">Delete authors</b-button>
-                <p>{{message}}</p>
-              </b-col>
-              <b-col>
-                <b-button variant="dark" @click="getAuthor(id)">Retrieve Author</b-button><br><br>
-                <author-input @update:id="id = $event"></author-input><br>
-                <p v-if="author.fullname">Author name: {{ author.fullname }}</p>
-                <p v-else>No author found</p>
-              </b-col>
-              <b-col>
-              <b-button variant="dark" @click="deleteAuthor(id)">Delete author</b-button><br><br>
-              <author-input @update:id="id = $event"></author-input><br>
-              <p v-if="deletedMessage.length > 1">{{ deletedMessage }}</p>
-              <p v-else>Error deleting book</p>
-            </b-col>
-            </b-row>
-        </b-container>
-    </div>
+  <b-container fluid id="authorPage"><br>
+    <b-row>
+      <b-col>
+        <create-author></create-author>
+      </b-col>
+      <b-col>
+        <b-row class="specificAuthor mb-5 m-auto">
+          <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
+          <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
+          <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
+          <div v-for="author in authors" :key="author._id">
+            {{ author.fullname }}
+          </div>
+        </b-row>
+        <b-row class="specificAuthor m-auto">
+          <b-button size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
+          <p>{{deleteAuthorsMessage}}</p>
+        </b-row>
+      </b-col>
+      <b-col>
+        <b-row class="specificAuthor mb-4 m-auto">
+          <author-input class="mt-3 mb-3" @submitName="getAuthor" button-message="Retrieve Author"></author-input>
+          <span v-if="author.fullname">
+            <p>Bio: {{ author.bio }}</p>
+          </span>
+          <p v-else-if="clickedAuthor && author <= 0">Author not found</p>
+        </b-row>
+        <b-row class="specificAuthor m-auto">
+          <author-input class="mt-3 mb-3" @submitName="deleteAuthor" button-message="Delete Author"></author-input><br>
+          <p>{{deleteAuthorMessage}}</p>
+        </b-row>
+      </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
 
 import { Api } from '@/Api'
-import AuthorInput from '@/components/AuthorInput.vue'
+import AuthorName from '@/components/AuthorInput.vue'
 import CreateAuthor from '@/components/CreateAuthor.vue'
 
 export default {
   name: 'authors',
-  components: [CreateAuthor, AuthorInput],
+  components: [CreateAuthor, AuthorName],
   data() {
     return {
       authors: [],
       author: '',
-      message: '',
-      deletedMessage: ''
+      getAuthorsMessage: '',
+      deleteAuthorsMessage: '',
+      deleteAuthorMessage: '',
+      clickedAuthors: false,
+      clickedAuthor: false
     }
   },
   // TODO: fix create author function
   methods: {
     async getAuthors() {
       try {
-        console.log('Post authors first')
         const response = await Api.get('/authors/v1')
         console.log(response)
         this.authors = response.data.Authors
+        this.getAuthorsMessage = 'Here are all authors:'
+        this.clickedAuthors = true
       } catch (error) {
+        console.log(error)
         this.authors = []
-        console.log('Failed to get authors', error)
       }
     },
     async deleteAuthors() {
       try {
         await Api.delete('/authors/v1')
-        this.message = 'All authors deleted sucessfully'
+        this.deleteAuthorsMessage = 'All authors deleted sucessfully'
       } catch (error) {
-        this.message = 'Error deleting authors'
         console.log(error)
+        this.deleteAuthorsMessage = 'Error deleting authors'
       }
     },
-    async getAuthor(id) {
+    async getAuthor(name) {
       try {
-        console.log(`${id}`)
-        const response = await Api.get(`/authors/v1/${id}`)
+        console.log(`${name}`)
+        const response = await Api.get(`/authors/v1/name/${name}`)
         this.author = response.data
+        this.clickedAuthor = true
       } catch (error) {
+        console.log(error)
         this.author = ''
-        console.log(error.message)
       }
     },
-    async deleteAuthor(id) {
+    async deleteAuthor(name) {
       try {
-        await Api.delete(`/authors/v1/${id}`)
-        this.deletedMessage = 'Author deleted successfully'
+        console.log(`${name}`)
+        await Api.delete(`/authors/v1/name/${name}`)
+        this.deleteAuthorMessage = 'Author deleted successfully'
       } catch (error) {
-        console.log(error.message)
+        console.log(error)
+        this.deleteAuthorMessage = 'Error deleting author'
       }
     }
   }

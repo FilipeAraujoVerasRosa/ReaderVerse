@@ -1,6 +1,6 @@
 <template>
-  <b-container class="mt-3" id="login-container">
-    <h1 style="text-align: center;">Login here</h1>
+  <b-container class="default-container" id="login-container">
+    <h1>Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
       <b-form-group label="Username" label-for="username" label-align>
         <b-form-input
@@ -20,9 +20,14 @@
         ></b-form-input><br>
       </b-form-group>
 
-      <div class="d-flex justify-content-center">
-        <b-button size="lg" type="submit" variant="dark">Log in</b-button><br><br>
-      </div>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
+          <b-button size="lg" type="submit" variant="dark">Log in</b-button>
+        </b-col>
+        <b-col>
+          <p class="text-justify" v-if="message">{{ message }}</p>
+        </b-col>
+      </b-row>
 
     </b-form>
   </b-container>
@@ -59,7 +64,7 @@ export default {
         console.error(error)// Shows the error details in the console
 
         this.message = 'Username or password incorrect'
-        console.log(error)
+        console.log(error.message)
       }
     }
   }

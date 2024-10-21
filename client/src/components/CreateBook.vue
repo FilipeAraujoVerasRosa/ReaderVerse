@@ -1,6 +1,5 @@
 <template>
-  <div>
-    <form class="mt-0 createBooks">
+  <form class="mt-0 createBooks">
     <b-form-group label="Book Name:" label-for="name"></b-form-group>
     <b-form-input class="mb-1"
       id="name"
@@ -48,7 +47,8 @@
       v-model="bookData.synopsis"
       type="text">
     </b-form-input>
-    <b-row class="mt-4">
+
+    <b-row class="mt-3">
       <b-col>
         <b-button size="lg" variant="dark" @click="createBook">Create Book</b-button>
       </b-col>
@@ -56,8 +56,8 @@
         <b-button size="lg" variant="dark" @click="updateBook">Update Book</b-button>
       </b-col>
     </b-row>
-    </form>
-  </div>
+    <p class="fw-bold mt-3 mb-0 d-flex justify-content-center">{{ message }}</p>
+  </form>
 </template>
 
 <script>

@@ -35,6 +35,23 @@ const getAuthorById = async (req, res) => {
     }
 };
 
+const getAuthorByName = async (req, res) => {
+    try {
+        const fullname = req.params._fullname;
+        console.log(fullname);
+        const author = await Author.findOne({ 'fullname': fullname });
+
+        if (!author) {
+            return res.status(404).json({ message: 'Author not found' })
+        }
+
+        return res.status(200).json(author);
+
+    } catch (err) {
+        return res.status(500).json({ message: 'Error fetching author', error: err });
+    }
+}
+
 const createAuthor = async (req, res) => {
     try {
         var newAuthor = new Author(req.body);
@@ -63,6 +80,31 @@ const updateAuthor = async (req, res) => {
         return res.status(500).json({ message: 'Error updating author', error: err });
     }
 };
+
+const updateAuthorByName = async (req, res) => {
+    try {
+        const fullname = req.params._fullname;
+        console.log(fullname);
+        const updatedAuthor = await Author.findOne({ 'fullname': fullname });
+        console.log(updatedAuthor);
+
+        if (!updatedAuthor) {
+            return res.status(404).json({ messages: 'Author not found' });
+        }
+
+        updatedAuthor.fullname = (req.body._fullname || updatedAuthor.fullname);
+        updatedAuthor.birthdate = (req.body.birthdate || updatedAuthor.birthdate);
+        updatedAuthor.deathdate = (req.body.deathdate || updatedAuthor.deathdate);
+        updatedAuthor.bio = (req.body.bio || updatedAuthor.bio);
+        updatedAuthor.books = (req.body.books || updatedAuthor.books);
+
+        await updatedAuthor.save();
+        return res.status(200).json(updatedAuthor);
+
+    } catch (err) {
+        return res.status(500).json({ message: 'Error updating author', error: err });
+    }
+}
 
 const deleteAuthor = async (req, res) => {
     try {
@@ -203,8 +245,10 @@ module.exports = {
     deleteAllAuthors,
     getAllAuthors,
     getAuthorById,
+    getAuthorByName,
     createAuthor,
     updateAuthor,
+    updateAuthorByName,
     deleteAuthor,
     getBooksByAuthor,
     addNewBookToAuthor,
