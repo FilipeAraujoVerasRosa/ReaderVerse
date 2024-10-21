@@ -87,7 +87,8 @@ export default {
     },
     async deleteBook(bookIsbn) {
       try {
-        await Api.delete(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}`, { isbn: bookIsbn })
+        console.log(bookIsbn)
+        await Api.delete(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}/books/${bookIsbn}`)
         this.bookList.books = this.bookList.books.filter(book => book.isbn !== bookIsbn)
         this.message = 'Book deleted successfully'
       } catch (error) {

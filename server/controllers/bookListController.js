@@ -49,8 +49,9 @@ const deleteUserList = async function (req, res) {
         }
 
         const bookList = await BookList.findOneAndDelete({"_id": listId});
-        console.log(bookList);
-
+        if (!bookList) {
+            return res.status(404).json({ message: 'Book list not found' });
+        }
         await user.bookLists.pull(bookList._id);
         await user.save();
         return res.status(200).json(user);
@@ -98,7 +99,7 @@ const getList = async function (req, res) {
         let bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
         if (!bookList) {
-            res.status(404).json({ message: 'Book list not found' });
+            return res.status(404).json({ message: 'Book list not found' });
         }
 
         bookList = await BookList.findById(listId)
@@ -196,13 +197,14 @@ const deleteBookFromList = async function (req, res) {
 
         const username = req.params.username;
         const listId = req.params._bookListsId;
-        const isbn = req.body.isbn;
+        const isbn = req.params.isbn;
 
         const user = await User.findOne({ "username": username }).populate('bookLists');
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+
 
         const bookList = user.bookLists.find(bookList => bookList._id.toString() === listId);
 
@@ -211,12 +213,23 @@ const deleteBookFromList = async function (req, res) {
         }
 
         const book = await Book.findOne({ "isbn": isbn });
-        await bookList.books.pull(book._id);
-        await bookList.save();
 
-        return res.status(200).json(bookList);
+        console.log(isbn)
 
+        if (!book) {
+            return res.status(404).json({ message: 'Book not found' });
+        }
+
+        if (bookList.books.includes(book._id)) {
+            await bookList.books.pull(book._id);
+            await bookList.save();
+            return res.status(200).json({ message: 'Book removed successfully', bookList });
+        } else {
+            return res.status(404).json({ message: 'Book not found in the list' });
+        }
+       
     } catch (err) {
+        console.log(err)
         return res.status(500).json({ message: 'Error deleting book from list' });
     }
 }

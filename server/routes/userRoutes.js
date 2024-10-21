@@ -45,7 +45,7 @@ router.get("/:username/bookLists", getAllUserLists);
 router.get("/:username/bookLists/:_bookListsId", getList);
 router.patch("/:username/bookLists/:_bookListsId", authenticateToken, updateListName);
 router.post("/:username/bookLists/:_bookListsId/books", authenticateToken, addBookToList);
-router.delete("/:username/bookLists/:_bookListsId/books", authenticateToken, deleteBookFromList);
+router.delete("/:username/bookLists/:_bookListsId/books/:isbn", authenticateToken, deleteBookFromList);
 
 // User routes
 router.post("/register", registerUser);

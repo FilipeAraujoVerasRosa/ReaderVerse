@@ -353,53 +353,6 @@
 					"response": []
 				},
 				{
-					"name": "Login User 2",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"var token = jsonData.token;\r",
-									"pm.environment.set(\"token2\", token);\r",
-									"\r",
-									"pm.test(\"Token is created\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"username\": \"{{username2}}\",\r\n    \"password\": \"dummy2\"    \r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/login",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"login"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "User 3",
 					"event": [
 						{
@@ -472,6 +425,53 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"filipe\"    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"var token = jsonData.token;\r",
+									"pm.environment.set(\"token2\", token);\r",
+									"\r",
+									"pm.test(\"Token is created\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{username2}}\",\r\n    \"password\": \"dummy2\"    \r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -972,6 +972,118 @@
 								"v1",
 								"{{username}}",
 								"tbrList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Retrieve specific list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/readList",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"readList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book to Read",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Add book to list\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/readList/books",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"readList",
+								"books"
 							]
 						}
 					},
@@ -2310,7 +2422,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn3}}\"\r\n}",
+							"raw": "",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2318,7 +2430,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/{{bookList}}/books/{{isbn3}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2329,7 +2441,8 @@
 								"{{username}}",
 								"bookLists",
 								"{{bookList}}",
-								"books"
+								"books",
+								"{{isbn3}}"
 							]
 						}
 					},
