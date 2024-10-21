@@ -1,12 +1,12 @@
 <template>
   <b-container fluid id="authorPage"><br>
     <b-row>
-      <b-col>
+      <b-col md>
         <create-author></create-author>
       </b-col>
-      <b-col>
+      <b-col sm>
         <b-row class="specificAuthor mb-5 m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
+          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
           <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
           <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
           <div v-for="author in authors" :key="author._id">
@@ -14,11 +14,11 @@
           </div>
         </b-row>
         <b-row class="specificAuthor m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
+          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
           <p>{{deleteAuthorsMessage}}</p>
         </b-row>
       </b-col>
-      <b-col>
+      <b-col sm id="newLayout">
         <b-row class="specificAuthor mb-4 m-auto">
           <author-input class="mt-3 mb-3" @submitName="getAuthor" button-message="Retrieve Author"></author-input>
           <span v-if="author.fullname">
