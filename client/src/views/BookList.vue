@@ -1,26 +1,37 @@
 <template>
-    <div>
-      <div class="booklists-section">
-        <div class="d-flex justify-content-between align-items-center">
-          <h3>{{ bookList.name }}</h3>
-          <!-- Optional buttons can go here, like "Add Book" -->
-        </div>
+  <div>
+    <div class="booklists-section">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3>{{ bookList.name }}</h3>
+        <b-button variant="dark" class="btn_message" @click="showModal = true">Add Book</b-button>
+      </div>
 
-        <div>
-          <div class="booklist" v-for="book in bookList.books" :key="book._id">
-            <div class="d-flex justify-content-between align-items-center">
-              <!-- Book name -->
+      <div>
+        <div class="booklist" v-for="book in bookList.books" :key="book._id">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="book-details">
               <div class="booklist-title">{{ book.name }}</div>
-              <!-- Add dropdown for options like delete/edit -->
-              <b-dropdown id="dropdown-dots" right text="⋮" variant="link" boundary="viewport">
-                <b-dropdown-item @click="deleteBook(book.isbn)">Delete</b-dropdown-item>
-                <!-- Add any additional book actions here -->
-              </b-dropdown>
+              <div class="book-author">{{ getAuthorNames(book.authors) }}</div>
+              <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
+              <div class="book-genre">{{ getGenres(book.genre) }}</div>
+              <div class="book-synopsis">{{ book.synopsis }}</div>
             </div>
+            <b-dropdown id="dropdown-dots" right text="⋮" variant="link" boundary="viewport">
+              <b-dropdown-item @click="deleteBook(book.isbn)">Delete</b-dropdown-item>
+            </b-dropdown>
           </div>
         </div>
       </div>
+
+      <b-modal v-model="showModal" title="Add Book by ISBN" @ok="addBook">
+        <div class="form-group">
+          <label for="isbn">Enter ISBN</label>
+          <input type="text" class="form-control" v-model="newBookIsbn" id="isbn" placeholder="Enter ISBN">
+        </div>
+      </b-modal>
+
     </div>
+  </div>
 </template>
 
 <script>
@@ -33,7 +44,9 @@ export default {
         name: '',
         books: []
       },
-      message: ''
+      message: '',
+      showModal: false,
+      newBookIsbn: ''
     }
   },
   async mounted() {
@@ -57,6 +70,21 @@ export default {
       }
       console.log(this.message)
     },
+    async addBook() {
+      try {
+        console.log('Adding book with ISBN:', this.newBookIsbn) // Check if this is triggered
+
+        const response = await Api.post(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}/books`, { isbn: this.newBookIsbn })
+        this.bookList = response.data
+        console.log(this.bookList)
+        this.message = 'Book added successfully'
+        this.showModal = false
+        this.newBookIsbn = ''
+      } catch (error) {
+        console.error('Error adding the book', error)
+        this.message = 'Error adding the book'
+      }
+    },
     async deleteBook(bookIsbn) {
       try {
         await Api.delete(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}`, { isbn: bookIsbn })
@@ -66,6 +94,28 @@ export default {
         console.error('Error deleting the book', error)
         this.message = 'Error deleting the book'
       }
+    },
+    formatDate(date) {
+      const formattedDate = new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
+      return formattedDate
+    },
+
+    getAuthorNames(authors) {
+      if (Array.isArray(authors)) {
+        return authors.map(author => author.fullname).join(', ')
+      }
+      return 'Unknown Author'
+    },
+
+    getGenres(genres) {
+      if (Array.isArray(genres)) {
+        return genres.join(', ')
+      }
+      return 'Unknown Genre'
     }
   }
 }

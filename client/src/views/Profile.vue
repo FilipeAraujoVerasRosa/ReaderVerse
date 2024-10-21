@@ -24,6 +24,7 @@
         </b-col>
       </b-row>
     </div>
+
     <div class="booklists-section">
       <div class="d-flex justify-content-between align-items-center">
         <h3>BookLists:</h3>
@@ -56,7 +57,7 @@
 
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
         <div class="d-flex justify-content-between align-items-center">
-          <router-link  class="booklist-title" :to="{ name: 'Booklist', params: { username: user.username, bookListid: bookList._id } }">
+          <router-link  class="booklist-title" style="color: black;" :to="{ name: 'Booklist', params: { username: user.username, bookListid: bookList._id } }">
           {{ bookList.name }}
           </router-link>
           <b-dropdown  id="dropdown-dots" right text="⋮" variant="link">
