@@ -788,7 +788,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
+							"raw": "{\r\n    \"isbn\": \"{{isbn4}}\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1084,6 +1084,98 @@
 								"{{username}}",
 								"readList",
 								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete book from tbrList",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete book from TBR\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/tbrList/{{isbn4}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"tbrList",
+								"{{isbn4}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete book from tbrList Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete book from Current Reads\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList/{{isbn4}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"v1",
+								"{{username}}",
+								"currentReadList",
+								"{{isbn4}}"
 							]
 						}
 					},

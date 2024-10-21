@@ -12,6 +12,8 @@ const {
     getCurrentReadList,
     getTBRList,
     getReadList,
+    deleteFromCurrentReads,
+    deleteFromTBR,
     deleteUser,
     updateUser,
     patchUser,
@@ -41,6 +43,8 @@ router.get("/:username/currentReadList", authenticateToken, getCurrentReadList);
 router.get("/:username/readList", authenticateToken, getReadList);
 router.post("/:username/bookLists", authenticateToken, createBookList);
 router.delete("/:username/bookLists/:_bookListsId", authenticateToken, deleteUserList);
+router.delete("/:username/tbrList/:isbn", authenticateToken, deleteFromTBR);
+router.delete("/:username/currentReadList/:isbn", authenticateToken, deleteFromCurrentReads);
 router.get("/:username/bookLists", getAllUserLists);
 router.get("/:username/bookLists/:_bookListsId", getList);
 router.patch("/:username/bookLists/:_bookListsId", authenticateToken, updateListName);

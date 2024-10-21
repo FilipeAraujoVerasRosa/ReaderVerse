@@ -5,6 +5,8 @@ import Books from './views/Books.vue'
 import Authors from './views/Authors.vue'
 import SignUp from './views/SignUp.vue'
 import BookList from './views/BookList.vue'
+import TBRList from './views/TBRList.vue'
+import CurrentReadList from './views/CurrentReadList.vue'
 import Users from './views/Users.vue'
 import Profile from './views/Profile.vue'
 import Login from './views/Login.vue'
@@ -31,6 +33,18 @@ const routes = [
     path: '/:username/booklist/:bookListid',
     name: 'Booklist',
     component: BookList,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/:username/tbrList',
+    name: 'TBRList',
+    component: TBRList,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/:username/currentReadList',
+    name: 'CurrentReadList',
+    component: CurrentReadList,
     meta: { requiresAuth: true }
   },
   { path: '/login', name: 'login', component: Login }

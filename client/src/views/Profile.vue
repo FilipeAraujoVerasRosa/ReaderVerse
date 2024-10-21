@@ -25,7 +25,7 @@
       </b-row>
     </div>
 
-    <div class="booklists-section">
+    <div v-if="user.username" class="booklists-section">
       <div class="d-flex justify-content-between align-items-center">
         <h3>BookLists:</h3>
         <b-button variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
@@ -38,8 +38,9 @@
       </b-modal>
 
       <div class="booklist">
-        <div class="booklist-title">Currently Reading: </div>
-        <div class="scrollable-booklist">
+        <router-link  class="booklist-title" style="color: black;" :to="{ name: 'CurrentReadList', params: { username: user.username } }">
+        Currently Reading
+        </router-link>        <div class="scrollable-booklist">
           <div class="book" v-for="book in user.currentReadList" :key="book._id">
             {{ book.name }}
           </div><br>
@@ -47,7 +48,9 @@
       </div>
 
       <div class="booklist">
-        <div class="booklist-title">To Be Read</div>
+        <router-link  class="booklist-title" style="color: black;" :to="{ name: 'TBRList', params: { username: user.username } }">
+        To Be Read
+        </router-link>
         <div class="scrollable-booklist">
           <div class="book" v-for="book in user.tbrList" :key="book._id">
             {{ book.name }}

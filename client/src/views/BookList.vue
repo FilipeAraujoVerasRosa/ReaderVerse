@@ -72,8 +72,6 @@ export default {
     },
     async addBook() {
       try {
-        console.log('Adding book with ISBN:', this.newBookIsbn) // Check if this is triggered
-
         const response = await Api.post(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}/books`, { isbn: this.newBookIsbn })
         this.bookList = response.data
         console.log(this.bookList)
