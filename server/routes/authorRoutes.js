@@ -7,6 +7,7 @@ const {
     getAuthorByName,
     createAuthor,
     updateAuthor,
+    updateAuthorByName,
     deleteAuthor,
     getBooksByAuthor,
     addNewBookToAuthor,
@@ -16,7 +17,7 @@ const {
     deleteBook
 } = require('../controllers/authorController');
 
-
+router.patch('/name/:_fullname', updateAuthorByName);
 router.get('/', getAllAuthors);
 router.get('/name/:_fullname', getAuthorByName);
 router.get('/:_id', getAuthorById);

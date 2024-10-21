@@ -2662,6 +2662,50 @@
 					"response": []
 				},
 				{
+					"name": "Update author by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Updated author by name\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bio\": \"A different bio\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/authors/v1/name/{{author_1}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"authors",
+								"v1",
+								"name",
+								"{{author_1}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Add an existing book to an author",
 					"event": [
 						{

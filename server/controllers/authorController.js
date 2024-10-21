@@ -81,6 +81,31 @@ const updateAuthor = async (req, res) => {
     }
 };
 
+const updateAuthorByName = async (req, res) => {
+    try {
+        const fullname = req.params._fullname;
+        console.log(fullname);
+        const updatedAuthor = await Author.findOne({ 'fullname': fullname });
+        console.log(updatedAuthor);
+
+        if (!updatedAuthor) {
+            return res.status(404).json({ messages: 'Author not found' });
+        }
+
+        updatedAuthor.fullname = (req.body._fullname || updatedAuthor.fullname);
+        updatedAuthor.birthdate = (req.body.birthdate || updatedAuthor.birthdate);
+        updatedAuthor.deathdate = (req.body.deathdate || updatedAuthor.deathdate);
+        updatedAuthor.bio = (req.body.bio || updatedAuthor.bio);
+        updatedAuthor.books = (req.body.books || updatedAuthor.books);
+
+        await updatedAuthor.save();
+        return res.status(200).json(updatedAuthor);
+
+    } catch (err) {
+        return res.status(500).json({ message: 'Error updating author', error: err });
+    }
+}
+
 const deleteAuthor = async (req, res) => {
     try {
         const deletedAuthor = await Author.findByIdAndDelete(req.params._id);
@@ -223,6 +248,7 @@ module.exports = {
     getAuthorByName,
     createAuthor,
     updateAuthor,
+    updateAuthorByName,
     deleteAuthor,
     getBooksByAuthor,
     addNewBookToAuthor,

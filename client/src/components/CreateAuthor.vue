@@ -93,7 +93,7 @@ export default {
     async updateAuthor() {
       try {
         console.log(this.authorData)
-        await Api.put(`/authors/v1/${this.authorData.id}`, {
+        await Api.patch(`/authors/v1/name/${this.authorData.fullname}`, {
           author: this.authorData,
           fullname: this.authorData.fullname,
           birthdate: this.authorData.birthdate,
