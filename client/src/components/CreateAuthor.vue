@@ -42,10 +42,10 @@
 
       <b-row class="mt-4">
         <b-col>
-          <b-button class="createAuthorButtons" size="lg" variant="dark" @click="createAuthor">Create author</b-button>
+          <b-button id="button" class="createAuthorButtons" size="lg" variant="dark" @click="createAuthor">Create author</b-button>
         </b-col>
         <b-col>
-          <b-button size="lg" variant="dark" @click="updateAuthor">Update author</b-button>
+          <b-button id="button" size="lg" variant="dark" @click="updateAuthor">Update author</b-button>
         </b-col>
       </b-row>
       <p class="fw-bold mt-3 mb-0 d-flex justify-content-center">{{ message }}</p>

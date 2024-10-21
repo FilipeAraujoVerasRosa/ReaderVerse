@@ -6,13 +6,13 @@
       </b-col>
       <b-col sm>
         <b-row class="specificBook mb-5 m-auto">
-          <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
-          <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
+          <b-button id="specificButton" v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
+          <b-button id="specificButton" v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
           <b-row class="m-auto">
-            <b-form-input size="sm" placeholder="Search" v-model="title"></b-form-input>
+            <b-form-input id="specificButton" size="sm" placeholder="Search" v-model="title"></b-form-input>
           </b-row>
           <b-row class="mb-3 mt-2 m-auto">
-            <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
+            <b-form-input id="specificButton" size="sm" placeholder="Page" v-model="page"></b-form-input>
           </b-row>
           <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
           <p v-else-if="clickedBooks && books">{{getBooksMessage}}</p>
@@ -21,7 +21,7 @@
           </div>
         </b-row>
         <b-row class="specificBook m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete books</b-button>
+          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete books</b-button>
           <p>{{deleteBooksMessage}}</p>
         </b-row>
       </b-col>

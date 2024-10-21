@@ -22,7 +22,7 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button size="lg" type="submit" variant="dark">Log in</b-button>
+          <b-button id="button" size="lg" type="submit" variant="dark">Log in</b-button>
         </b-col>
         <b-col>
           <p class="text-justify" v-if="message">{{ message }}</p>

@@ -6,7 +6,7 @@
       </b-col>
       <b-col sm>
         <b-row class="specificAuthor mb-5 m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
+          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
           <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
           <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
           <div v-for="author in authors" :key="author._id">
@@ -14,7 +14,7 @@
           </div>
         </b-row>
         <b-row class="specificAuthor m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
+          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
           <p>{{deleteAuthorsMessage}}</p>
         </b-row>
       </b-col>

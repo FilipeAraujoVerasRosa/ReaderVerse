@@ -1,7 +1,7 @@
 <template>
   <b-form>
     <div class="d-flex justify-content-center">
-      <b-button size="lg" variant="dark" @click="emitName">
+      <b-button id="specificButton" size="lg" variant="dark" @click="emitName">
         {{ buttonMessage }}</b-button>
     </div>
     <b-form-group class="mt-2" label="Author name:" label-for="name"></b-form-group>

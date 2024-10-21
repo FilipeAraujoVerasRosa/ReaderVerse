@@ -45,7 +45,7 @@ h1 {
     max-width: 90%;
     margin: 20px auto;
     margin-left: 30px;
-    font-size: 20px;
+    font-size: 50px;
 }
 
 .home-container {
@@ -297,11 +297,11 @@ h1 {
 
     .homeTitle {
         margin-top: 20px;
-        font-size: 20px;
+        font-size: 25px;
     }
 
     .appDescription {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .default-container {
@@ -393,27 +393,28 @@ h1 {
         font-size: 40px;
     }
 
-    .default-container {
-        font-size: 50px
-    }
-
     .title {
         font-size: 70px;
         font-weight: bold;
         margin-bottom: 20px;
     }
 
+    .default-container {
+        font-size: 40px;
+    }
+
     #signup-container {
         height: auto;
         width: 35%;
         margin-top: 20px;
+        padding: 30px;
 
     }
 
     #login-container {
-        height: 55%;
+        height: 65%;
         width: 30%;
-        padding: 30px;
+        padding: 40px;
     }
 
     .title {
@@ -425,6 +426,37 @@ h1 {
     #authorPage {
         margin-left: 30px;
     }
+
+    .createBooks,
+    .createAuthors,
+    .specificBook,
+    .specificAuthor {
+        font-size: 40px;
+        padding: 30px
+    }
+
+    #name,
+    #author,
+    #isbn,
+    #synopsis,
+    #genre,
+    #date,
+    #books,
+    #bio,
+    #deathdate,
+    #birthdate,
+    #username,
+    #password,
+    #email,
+    #button,
+    #specificButton {
+        font-size: 40px
+    }
+
+    #button {
+        margin-top: 40px;
+    }
+
 
 
 }

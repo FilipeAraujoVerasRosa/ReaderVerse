@@ -41,8 +41,8 @@
       </b-form-group><br>
 
       <b-row>
-        <b-col class="buttons d-flex justify-content-center">
-          <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
+        <b-col class="d-flex justify-content-center">
+          <b-button id="button" size="lg" type="submit" variant="dark">Sign up</b-button>
         </b-col>
         <b-col>
           <p v-if="message">{{ message }}</p>
