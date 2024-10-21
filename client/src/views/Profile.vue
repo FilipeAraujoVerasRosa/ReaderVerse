@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- User Info Section -->
     <div class="profile-info">
       <div class="profile-picture">
         {{ user.username }} <!-- Placeholder for profile picture -->
@@ -14,9 +13,27 @@
       <b-button variant="dark" class="logout-button" @click="logout">Logout</b-button>
     </div>
 
-    <!-- BookLists Section (Scrollable) -->
     <div class="booklists-section">
       <h3>BookLists:</h3>
+
+      <div class="booklist">
+        <div class="booklist-title">Currently Reading: </div>
+        <div class="scrollable-booklist">
+          <div class="book" v-for="book in user.currentReadList" :key="book._id">
+            {{ book.name }}
+          </div><br>
+        </div>
+      </div>
+
+      <div class="booklist">
+        <div class="booklist-title">To Be Read</div>
+        <div class="scrollable-booklist">
+          <div class="book" v-for="book in user.tbrList" :key="book._id">
+            {{ book.name }}
+          </div><br>
+        </div>
+      </div>
+
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
         <div class="booklist-title">{{ bookList.name }}</div>
         <div class="scrollable-booklist">
