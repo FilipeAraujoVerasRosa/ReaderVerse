@@ -1,6 +1,6 @@
 <template>
   <b-container class="default-container" id="login-container">
-    <h1>Login here</h1>
+    <h1 class="title">Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
       <b-form-group label="Username" label-for="username" label-align>
         <b-form-input

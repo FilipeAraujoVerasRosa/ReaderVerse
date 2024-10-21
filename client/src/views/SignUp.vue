@@ -1,6 +1,6 @@
 <template>
   <b-container fluid class="default-container" id="signup-container">
-    <h1>Sign up here</h1>
+    <h1 class="title">Sign up here</h1>
     <b-form @submit.prevent="submitForm">
       <b-form-group class="mb-1" label="Username" label-for="username" label-align-sm="left">
         <b-form-input
@@ -41,7 +41,7 @@
       </b-form-group><br>
 
       <b-row>
-        <b-col class="d-flex justify-content-center">
+        <b-col class="buttons d-flex justify-content-center">
           <b-button size="lg" type="submit" variant="dark">Sign up</b-button>
         </b-col>
         <b-col>

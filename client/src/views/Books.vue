@@ -1,10 +1,10 @@
 <template>
   <b-container fluid id="bookPage"><br>
     <b-row>
-      <b-col>
+      <b-col md>
         <create-book></create-book>
       </b-col>
-      <b-col>
+      <b-col sm>
         <b-row class="specificBook mb-5 m-auto">
           <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
           <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
@@ -25,7 +25,7 @@
           <p>{{deleteBooksMessage}}</p>
         </b-row>
       </b-col>
-      <b-col>
+      <b-col sm id="newLayout">
         <b-row class="specificBook mb-4 m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
           <span v-if="book.name">
