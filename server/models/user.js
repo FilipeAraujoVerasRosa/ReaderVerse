@@ -34,7 +34,7 @@ var userSchema = new Schema({
         type: String
     },
 
-    read: [
+    readList: [
         {
             date: {
                 type: Date,

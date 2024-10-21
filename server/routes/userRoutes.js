@@ -8,8 +8,10 @@ const {
     getUserById,
     addToCurrentReads,
     addToTBR,
+    addToRead,
     getCurrentReadList,
     getTBRList,
+    getReadList,
     deleteUser,
     updateUser,
     patchUser,
@@ -33,8 +35,10 @@ const {
 router.get("/bookLists", getAllBookLists); //might not be useful
 router.post("/:username/tbrList/books", authenticateToken, addToTBR);
 router.post("/:username/currentReadList/books", authenticateToken, addToCurrentReads);
+router.post("/:username/readList/books", authenticateToken, addToRead);
 router.get("/:username/tbrList", authenticateToken, getTBRList);
 router.get("/:username/currentReadList", authenticateToken, getCurrentReadList);
+router.get("/:username/readList", authenticateToken, getReadList);
 router.post("/:username/bookLists", authenticateToken, createBookList);
 router.delete("/:username/bookLists/:_bookListsId", authenticateToken, deleteUserList);
 router.get("/:username/bookLists", getAllUserLists);
