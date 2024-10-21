@@ -77,7 +77,8 @@ The system provides a platform for readers to stay up-to-date with the book(ish)
 
 ## Teaser (MS3)
 
-![Teaser](./images/teaser.png)
+![Teaser](./images/image.png)
+![Teaser](./images/image2.png)
 
 ### Credits
 
