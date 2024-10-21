@@ -21,7 +21,7 @@
 									"let authorId = jsonData._id;\r",
 									"let authorName = jsonData.fullname;\r",
 									"pm.environment.set(\"author_1_Id\", authorId);\r",
-									"pm.environment.set(\"author_1\", authorName);\r",
+									"pm.environment.set(\"author_1_name\", authorName);\r",
 									"\r",
 									"pm.test(\"Create an author\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
