@@ -23,10 +23,8 @@
       <div class="d-flex justify-content-center">
         <b-button size="lg" type="submit" variant="dark">Log in</b-button><br><br>
       </div>
-      <p>{{ message }}</p>
 
     </b-form>
-    <p>{{ postMessage }}</p>
   </b-container>
 </template>
 
@@ -51,6 +49,7 @@ export default {
         })
 
         const { token } = response.data
+        console.log(response.data)
         localStorage.setItem('authToken', token)
         localStorage.setItem('currentUser', this.username)
 

@@ -20,14 +20,13 @@ const routes = [
     path: '/profile',
     name: 'profile',
     component: Profile,
-    beforeEnter: (to, from, next) => {
-      const token = localStorage.getItem('authToken')
-      if (token) {
-        next()
-      } else {
-        next('/login')
-      }
-    }
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/edit-profile/:username',
+    name: 'EditProfile',
+    component: () => import('@/views/EditProfile.vue'),
+    meta: { requiresAuth: true }
   },
   { path: '/login', name: 'login', component: Login }
 ]
@@ -35,6 +34,19 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+router.beforeEach((to, from, next) => {
+  if (to.meta.requiresAuth) {
+    const token = localStorage.getItem('authToken')
+    if (token) {
+      next()
+    } else {
+      next('/login')
+    }
+  } else {
+    next()
+  }
 })
 
 export default router

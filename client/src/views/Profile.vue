@@ -10,6 +10,8 @@
         <p>Bio: <br>{{ user.bio }}</p>
         <p class="followers-count">Followers: {{ user.followers }}</p>
       </div>
+      <b-button variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
+      <b-button variant="dark" class="logout-button" @click="logout">Logout</b-button>
     </div>
 
     <!-- BookLists Section (Scrollable) -->
@@ -64,6 +66,14 @@ export default {
         this.message = 'Error fetching user details or booklists'
       }
       console.log(this.message)
+    },
+    goToEditProfile() {
+      this.$router.push(`/edit-profile/${this.username}`)
+    },
+    logout() {
+      localStorage.removeItem('authToken')
+      localStorage.removeItem('currentUser')
+      this.$router.push('/login')
     }
   }
 }
@@ -76,7 +86,7 @@ export default {
     align-items: center;
     padding: 20px;
     background-color: rgba(12, 11, 11, 0.731);
-
+    position: relative;
     border-bottom: 5px solid #070703;
 }
 
@@ -149,6 +159,28 @@ export default {
     font-weight: bold;
     font-size: 20px;
     margin-bottom: 10px;
+}
+.logout-button {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 10px 20px;
+  background-color: #CBD2A4;
+  border: none;
+  border-radius: 5px;
+  color: black;
+  cursor: pointer;
+}
+.edit-button {
+  position: absolute;
+  bottom: 10px;
+  right: 120px;
+  padding: 10px 20px;
+  background-color: #CBD2A4;
+  border: none;
+  border-radius: 5px;
+  color: black;
+  cursor: pointer;
 }
 
 </style>

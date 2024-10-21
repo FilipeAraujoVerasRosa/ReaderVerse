@@ -15,7 +15,6 @@
         Username: <br><input v-model="username"><br>
         Name: <br><input v-model="name"><br>
         Books: <br><input v-model="books"><br>
-        <p class="col-xl-12">{{ postMessage }}</p>
       </b-col>
     </b-row>
   </b-container>
@@ -40,9 +39,9 @@ export default {
       try {
         console.log(`Fetching book lists for ${username}`)
         const response = await Api.get(`/users/v1/${username}/bookLists`)
-        console.log(response)
-        if (response.data.bookLists) {
-          this.bookLists = response.data.bookLists
+        if (response.data[0].bookLists) {
+          this.bookLists = response.data[0].bookLists
+          console.log(this.bookLists)
         } else {
           this.bookLists = []
           console.log('No book lists found for this user')
