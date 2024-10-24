@@ -77,9 +77,6 @@ The system provides a platform for readers to stay up-to-date with the book(ish)
 
 ## Teaser (MS3)
 
-![Teaser](./images/image.png)
-![Teaser](./images/image2.png)
-
 ### Credits
 
 Profile icon: <a href="https://www.vecteezy.com/free-vector/people-icon">People Icon Vectors by Vecteezy</a>
