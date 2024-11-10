@@ -753,4 +753,9 @@ h1 {
     .scrollable-booklist {
         font-size: 30px;
     }
+
+    #no-underline {
+        text-decoration: none;
+        color: inherit; 
+    }
 }

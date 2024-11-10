@@ -10,6 +10,8 @@ import CurrentReadList from './views/CurrentReadList.vue'
 import Users from './views/Users.vue'
 import Profile from './views/Profile.vue'
 import Login from './views/Login.vue'
+import BookPage from './views/BookPage.vue'
+import AuthorPage from './views/AuthorPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -46,6 +48,16 @@ const routes = [
     name: 'CurrentReadList',
     component: CurrentReadList,
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/book/:bookIsbn',
+    name: 'BookPage',
+    component: BookPage
+  },
+  {
+    path: '/author/:authorId',
+    name: 'AuthorPage',
+    component: AuthorPage
   },
   { path: '/login', name: 'login', component: Login }
 ]

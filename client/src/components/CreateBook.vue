@@ -8,7 +8,7 @@
       required>
     </b-form-input>
 
-    <b-form-group label="Author:" label-for="author"></b-form-group>
+    <b-form-group label="Author ID:" label-for="author"></b-form-group>
     <b-form-input class="mb-1"
       id="author"
       v-model="bookData.author"

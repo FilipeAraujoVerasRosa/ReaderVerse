@@ -38,29 +38,34 @@
       </b-modal>
 
       <div class="booklist">
-        <router-link  class="booklist-title" style="color: black;" :to="{ name: 'CurrentReadList', params: { username: user.username } }">
+        <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/currentReadList`">
         Currently Reading
-        </router-link>        <div class="scrollable-booklist">
+        </router-link>
+        <div class="scrollable-booklist">
           <div class="book" v-for="book in user.currentReadList" :key="book._id">
-            {{ book.name }}
+            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+              {{ book.name }}
+            </router-link>
           </div><br>
         </div>
       </div>
 
       <div class="booklist">
-        <router-link  class="booklist-title" style="color: black;" :to="{ name: 'TBRList', params: { username: user.username } }">
+        <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/tbrList`">
         To Be Read
         </router-link>
         <div class="scrollable-booklist">
           <div class="book" v-for="book in user.tbrList" :key="book._id">
-            {{ book.name }}
+            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+              {{ book.name }}
+            </router-link>
           </div><br>
         </div>
       </div>
 
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
         <div class="d-flex justify-content-between align-items-center">
-          <router-link  class="booklist-title" style="color: black;" :to="{ name: 'Booklist', params: { username: user.username, bookListid: bookList._id } }">
+          <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/booklist/${bookList._id}`">
           {{ bookList.name }}
           </router-link>
           <b-dropdown  id="dropdown-dots" right text="⋮" variant="link">
@@ -70,7 +75,9 @@
 
         <div class="scrollable-booklist">
           <div class="book" v-for="book in bookList.books" :key="book._id">
-            {{ book.name }}
+            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+              {{ book.name }}
+            </router-link>
           </div><br>
         </div>
       </div>
@@ -146,6 +153,7 @@ export default {
     goToEditProfile() {
       this.$router.push(`/edit-profile/${this.username}`)
     },
+
     logout() {
       localStorage.removeItem('authToken')
       localStorage.removeItem('currentUser')
