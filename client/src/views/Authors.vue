@@ -10,7 +10,9 @@
           <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
           <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
           <div v-for="author in authors" :key="author._id">
-            {{ author.fullname }}
+            <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
+              {{ author.fullname }}
+            </router-link>
           </div>
         </b-row>
         <b-row class="author-input m-auto">
