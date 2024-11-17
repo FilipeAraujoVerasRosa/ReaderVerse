@@ -1,19 +1,25 @@
 <template>
-    <div>
-        <div>
-        <h1>{{ author.fullname }}</h1>
-        </div>
-        <div class="specificBook m-auto">
+    <b-container>
+      <b-row>
+        <b-col sm class="author-info">
+          <h1 class="authorName">{{ author.fullname }}</h1>
+          <p>{{ author.bio }}</p>
+          <p>Birthdate: {{ author.birthdate }}</p>
+          <p>Death date: {{ author.deathDate }}</p>
+
+        </b-col>
+        <b-col sm class="book-input">
             <isbn-input class="mt-3 mb-3" @submitIsbn="addBookToAuthor" button-message="Add Book"></isbn-input>
-        </div>
-        <div class="book-author">
-            <span v-for="(book, index) in author.books" :key="book.isbn">
-                <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
-                {{ book.name }} </router-link>
-                <span v-if="index < author.books.length - 1">, </span>
-            </span>
-        </div>
-    </div>
+        </b-col>
+      </b-row>
+      <b-row>
+        <span v-for="(book, index) in author.books" :key="book.isbn">
+            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+            {{ book.name }} </router-link>
+            <span v-if="index < author.books.length - 1">, </span>
+          </span>
+      </b-row>
+    </b-container>
 </template>
 
 <script>
