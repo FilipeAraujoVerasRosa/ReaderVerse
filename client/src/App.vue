@@ -1,9 +1,9 @@
 <template>
-  <div class="app">
+  <div class="app container-fluid">
     <b-row class="navBar">
       <b-navbar class="fixed-top">
         <b-navbar-brand><router-link class="routers" to="/">ReaderVerse</router-link></b-navbar-brand>
-          <b-nav pills><br>
+          <b-nav pills>
             <b-nav-item class="m-1"><router-link class="routers" to="/signup">Sign Up</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/login">Login</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/books">Books</router-link></b-nav-item>
@@ -12,7 +12,7 @@
           </b-nav>
         </b-navbar>
     </b-row>
-    <b-row class="pages-row">
+    <b-row class="page-content">
       <router-view/>
     </b-row>
   </div>

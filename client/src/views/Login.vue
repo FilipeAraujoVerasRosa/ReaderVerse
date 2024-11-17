@@ -1,6 +1,6 @@
 <template>
   <b-container class="default-container" id="login-container">
-    <h1 class="title">Login here</h1>
+    <h1>Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
       <b-form-group label="Username" label-for="username" label-align>
         <b-form-input
@@ -10,7 +10,7 @@
           placeholder="Enter your username"
         ></b-form-input><br>
       </b-form-group>
-      <b-form-group label="Password" label-for="password">
+      <b-form-group class="mb-2" label="Password" label-for="password">
         <b-form-input
           id="password"
           type="password"
@@ -22,7 +22,7 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button id="button" size="lg" type="submit" variant="dark">Log in</b-button>
+          <b-button p-2 type="submit" variant="dark">Log in</b-button>
         </b-col>
         <b-col>
           <p class="text-justify" v-if="message">{{ message }}</p>

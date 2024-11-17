@@ -1,18 +1,18 @@
 <template>
-  <b-container fluid id="bookPage"><br>
+  <b-container fluid id="books" class="mt-4">
     <b-row>
       <b-col md>
         <create-book></create-book>
       </b-col>
       <b-col sm>
-        <b-row class="specificBook mb-5 m-auto">
-          <b-button id="specificButton" v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
-          <b-button id="specificButton" v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
+        <b-row class="book-input mb-5 m-auto">
+          <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
+          <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve books</b-button>
           <b-row class="m-auto">
-            <b-form-input id="specificButton" size="sm" placeholder="Search" v-model="title"></b-form-input>
+            <b-form-input size="sm" placeholder="Search" v-model="title"></b-form-input>
           </b-row>
-          <b-row class="mb-3 mt-2 m-auto">
-            <b-form-input id="specificButton" size="sm" placeholder="Page" v-model="page"></b-form-input>
+          <b-row class="book-input mb-3 mt-2 m-auto">
+            <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
           </b-row>
           <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
           <p v-else-if="clickedBooks && books">{{getBooksMessage}}</p>
@@ -20,13 +20,13 @@
             {{ book.name }}
           </div>
         </b-row>
-        <b-row class="specificBook m-auto">
-          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete books</b-button>
+        <b-row class="book-input m-auto">
+          <b-button size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete books</b-button>
           <p>{{deleteBooksMessage}}</p>
         </b-row>
       </b-col>
-      <b-col sm id="newLayout">
-        <b-row class="specificBook mb-4 m-auto">
+      <b-col sm>
+        <b-row class="book-input mb-4 m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="getBook" button-message="Retrieve Book"></isbn-input>
           <span v-if="book.name">
             <p>Name: {{ book.name }}</p>
@@ -34,7 +34,7 @@
           </span>
           <p v-else-if="clickedBook && book <= 0">Book not found</p>
         </b-row>
-        <b-row class="specificBook m-auto">
+        <b-row class="book-input m-auto">
           <isbn-input class="mt-3 mb-3" @submitIsbn="deleteBook" button-message="Delete Book"></isbn-input>
           <p>{{ deleteBookMessage }}</p>
         </b-row>

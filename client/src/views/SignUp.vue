@@ -1,6 +1,6 @@
 <template>
-  <b-container fluid class="default-container" id="signup-container">
-    <h1 class="title">Sign up here</h1>
+  <b-container fluid class="default-container mt-3" id="signup-container">
+    <h1>Sign up here</h1>
     <b-form @submit.prevent="submitForm">
       <b-form-group class="mb-1" label="Username" label-for="username" label-align-sm="left">
         <b-form-input
@@ -31,18 +31,18 @@
         ></b-form-input>
       </b-form-group>
 
-      <b-form-group class="mb-1" label="Name" label-for="name">
+      <b-form-group class="mb-4" label="Name" label-for="name">
         <b-form-input
           id="name"
           v-model="name"
           required
           placeholder="Enter your name"
         ></b-form-input>
-      </b-form-group><br>
+      </b-form-group>
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button id="button" size="lg" type="submit" variant="dark">Sign up</b-button>
+          <b-button p-2 type="submit" variant="dark">Sign up</b-button>
         </b-col>
         <b-col>
           <p v-if="message">{{ message }}</p>

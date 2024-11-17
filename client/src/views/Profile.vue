@@ -1,34 +1,31 @@
 <template>
   <div>
-    <div class="profile-info">
+    <div class="profile-info mt-2">
       <b-row class="profileBar">
-        <b-col cols="sm-3 d-flex justify-content-center picture">
-          <div class="profile-picture" style="display: flex; justify-content: center;">
+        <b-col cols="sm-2 d-flex justify-content-center">
+          <div class="profile-picture">
             <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
           </div>
         </b-col>
-        <b-col cols="sm-9">
-          <div class="bio-container">
-            <h2 id="usernameProfile" >{{ user.name }}</h2>
-            <p class="userBio">Bio: <br>{{ user.bio }}</p>
+        <b-col cols="sm-10 mt-2">
+          <div class="bio">
+            <h2 class="username">{{ user.name }}</h2>
+            <p class="userBio">Bio: {{ user.bio }}</p>
           </div>
         </b-col>
       </b-row>
       <b-row class="mt-3">
-        <b-col cols="sm-3">
-          <p id="usernameProfile" class="mt-2 d-flex justify-content-center">{{ user.username }}</p>
-        </b-col>
-        <b-col cols="sm-9" class="d-flex justify-content-end">
-          <b-button id="button" variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
-          <b-button id="button" variant="dark" class="logout-button ml-2" @click="logout">Log out</b-button>
+        <b-col cols="sm-12" class="buttons d-flex justify-content-end">
+          <b-button p-2 variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
+          <b-button p-2 variant="dark" class="logout-button ml-2" @click="logout">Log out</b-button>
         </b-col>
       </b-row>
     </div>
 
     <div v-if="user.username" class="booklists-section">
-      <div class="d-flex justify-content-between align-items-center">
-        <h3 class="title">BookLists:</h3>
-        <b-button id="button" variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <h3 class="booklist-title">BookLists:</h3>
+        <b-button p-2 variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
       </div>
 
       <b-modal v-model="isModalVisible" title="Create a new Booklist" @ok="createBookList">

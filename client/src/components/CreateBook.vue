@@ -1,5 +1,5 @@
 <template>
-  <form id="form" class="mt-0 createBooks">
+  <form class="mt-0 default-container createBooks">
     <b-form-group label="Book Name:" label-for="name"></b-form-group>
     <b-form-input class="mb-1"
       id="name"

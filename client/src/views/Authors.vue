@@ -1,32 +1,32 @@
 <template>
-  <b-container fluid id="authorPage"><br>
+  <b-container fluid id="authors" class="mt-4">
     <b-row>
-      <b-col md>
+      <b-col>
         <create-author></create-author>
       </b-col>
-      <b-col sm>
-        <b-row class="specificAuthor mb-5 m-auto">
-          <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
+      <b-col>
+        <b-row class="author-input mb-5 m-auto">
+          <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
           <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
           <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
           <div v-for="author in authors" :key="author._id">
             {{ author.fullname }}
           </div>
         </b-row>
-        <b-row class="specificAuthor m-auto">
+        <b-row class="author-input m-auto">
           <b-button id="specificButton" size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
           <p>{{deleteAuthorsMessage}}</p>
         </b-row>
       </b-col>
-      <b-col sm id="newLayout">
-        <b-row class="specificAuthor mb-4 m-auto">
+      <b-col class="pr">
+        <b-row class="author-input mb-4 m-auto">
           <author-input class="mt-3 mb-3" @submitName="getAuthor" button-message="Retrieve Author"></author-input>
           <span v-if="author.fullname">
             <p>Bio: {{ author.bio }}</p>
           </span>
           <p v-else-if="clickedAuthor && author <= 0">Author not found</p>
         </b-row>
-        <b-row class="specificAuthor m-auto">
+        <b-row class="author-input m-auto">
           <author-input class="mt-3 mb-3" @submitName="deleteAuthor" button-message="Delete Author"></author-input><br>
           <p>{{deleteAuthorMessage}}</p>
         </b-row>

@@ -1,9 +1,9 @@
 <template>
     <div>
-      <div class="booklists-section">
-        <div class="d-flex justify-content-between align-items-center">
+      <div class="booklists-section mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
           <h3> Currently Reading </h3>
-          <b-button variant="dark" class="btn_message" @click="showModal = true">Add Book</b-button>
+          <b-button p-2 variant="dark" class="btn_message" @click="showModal = true">Add Book</b-button>
         </div>
 
         <div>

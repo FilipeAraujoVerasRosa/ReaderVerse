@@ -1,5 +1,5 @@
 <template>
-    <form class="mt-0 createAuthors">
+    <form class="mt-0 default-container createAuthors">
       <b-form-group label="Author's fullname:" label-for="name"></b-form-group>
       <b-form-input class="mb-1"
         id="name"
