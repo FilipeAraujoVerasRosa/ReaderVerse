@@ -17,7 +17,9 @@
           <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
           <p v-else-if="clickedBooks && books">{{getBooksMessage}}</p>
           <div v-for="book in books" :key="book._id">
-            {{ book.name }}
+            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+              {{ book.name }}
+            </router-link>
           </div>
         </b-row>
         <b-row class="book-input m-auto">
@@ -89,7 +91,7 @@ export default {
         }
         this.books = response.data.Books
         this.clickedBook = true
-        console.log()
+        console.log(response.data)
       } catch (error) {
         this.books = []
         console.log(error)

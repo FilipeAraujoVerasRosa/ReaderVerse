@@ -6,7 +6,14 @@
       </b-col>
       <b-col>
         <b-row class="author-input mb-5 m-auto">
-          <b-button size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve authors</b-button>
+          <b-button v-if="fullname.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve all authors</b-button>
+          <b-button v-else size="lg" class="mb-3" variant="dark" @click="getAuthorsWithQuery(fullname, page)">Retrieve Authors</b-button>
+          <b-row class="m-auto">
+            <b-form-input size="sm" placeholder="Search" v-model="fullname"></b-form-input>
+          </b-row>
+          <b-row class="book-input mb-3 mt-2 m-auto">
+            <b-form-input size="sm" placeholder="Page" v-model="page"></b-form-input>
+          </b-row>
           <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
           <p v-else-if="clickedAuthors && authors">{{getAuthorsMessage}}</p>
           <div v-for="author in authors" :key="author._id">
@@ -50,6 +57,9 @@ export default {
     return {
       authors: [],
       author: '',
+      fullname: '',
+      page: '',
+      name: '',
       getAuthorsMessage: '',
       deleteAuthorsMessage: '',
       deleteAuthorMessage: '',
@@ -89,6 +99,24 @@ export default {
       } catch (error) {
         console.log(error)
         this.author = ''
+      }
+    },
+    async getAuthorsWithQuery(fullname, page) {
+      try {
+        let response = ''
+        if (page.length === 0) {
+          response = await Api.get(`/authors/v1?name=${fullname}`)
+        } if (fullname.length === 0) {
+          response = await Api.get(`/authors/v1?page=${fullname}`)
+        } else {
+          response = await Api.get(`/authors/v1?fullname=${fullname}&page=${page}`)
+        }
+        this.authors = response.data.Authors
+        this.clickedAuthor = true
+        console.log(response.data.Authors)
+      } catch (error) {
+        this.authors = []
+        console.log(error)
       }
     },
     async deleteAuthor(name) {
