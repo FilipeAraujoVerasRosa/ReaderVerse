@@ -22,10 +22,10 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button p-2 type="submit" variant="dark">Log in</b-button>
-        </b-col>
-        <b-col>
-          <p class="text-justify" v-if="message">{{ message }}</p>
+          <b-button v-b-modal.login-modal size="lg" type="submit" variant="dark">Log in</b-button>
+          <b-modal id="login-modal">
+            <p v-if="message">{{ message }}</p>
+          </b-modal>
         </b-col>
       </b-row>
 
@@ -58,10 +58,9 @@ export default {
         localStorage.setItem('authToken', token)
         localStorage.setItem('currentUser', this.username)
 
-        this.message = 'Logged in successfully'
         this.$router.push('/profile')
       } catch (error) {
-        console.error(error)// Shows the error details in the console
+        console.error(error)
 
         this.message = 'Username or password incorrect'
         console.log(error.message)

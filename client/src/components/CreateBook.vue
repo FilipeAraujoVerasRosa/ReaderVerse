@@ -49,12 +49,12 @@
     </b-form-input>
 
     <b-row class="mt-4">
-        <b-col>
-          <b-button id="button" class="mb-3" size="lg" variant="dark" @click="createBook">Create Book</b-button>
-        </b-col>
-        <b-col>
-          <b-button id="button" size="lg" variant="dark" @click="updateBook">Update Book</b-button>
-        </b-col>
+      <b-col class="d-flex justify-content-center">
+        <b-button size="lg" variant="dark" @click="createBook">Create Book</b-button>
+      </b-col>
+      <b-col class="d-flex justify-content-center">
+        <b-button size="lg" variant="dark" @click="updateBook">Update Book</b-button>
+      </b-col>
     </b-row>
     <p class="fw-bold mt-3 mb-0 d-flex justify-content-center">{{ message }}</p>
   </form>

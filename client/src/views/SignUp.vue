@@ -42,10 +42,10 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button p-2 type="submit" variant="dark">Sign up</b-button>
-        </b-col>
-        <b-col>
-          <p v-if="message">{{ message }}</p>
+          <b-button v-b-modal.signup-modal p-2 type="submit" variant="dark">Sign up</b-button>
+          <b-modal id="signup-modal">
+            <p v-if="message">{{ message }}</p>
+          </b-modal>
         </b-col>
       </b-row>
     </b-form>
@@ -78,7 +78,6 @@ export default {
           bio: ''
         })
         this.users.push(response.data)
-        this.message = 'User created successfully!'
       } catch (error) {
         console.log(error)
         this.message = 'Error creating user'
