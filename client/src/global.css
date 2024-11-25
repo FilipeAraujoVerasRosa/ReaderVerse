@@ -111,8 +111,7 @@ h1 {
 .book-input,
 .author-input {
     height: auto;
-    width: 60%;
-    max-width: 60%;
+    width: 90%;
     border: none;
     border-radius: 12px;
     border-style: groove;
@@ -122,6 +121,12 @@ h1 {
     font-size: 18px;
     color: black;
     text-align: center;
+}
+
+.book-info {
+    display: flex;
+    justify-content: baseline;
+    text-align: left;
 }
 
 
