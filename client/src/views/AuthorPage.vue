@@ -3,21 +3,16 @@
       <b-row>
         <b-col sm class="author-info">
           <h1 class="authorName">{{ author.fullname }}</h1>
-          <p>{{ author.bio }}</p>
           <p>Birthdate: {{ author.birthdate }}</p>
           <p>Death date: {{ author.deathDate }}</p>
-
-        </b-col>
-        <b-col sm class="book-input">
-            <isbn-input class="mt-3 mb-3" @submitIsbn="addBookToAuthor" button-message="Add Book"></isbn-input>
+          <p>{{ author.bio }}</p>
         </b-col>
       </b-row>
       <b-row>
-        <span v-for="(book, index) in author.books" :key="book.isbn">
-            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
-            {{ book.name }} </router-link>
-            <span v-if="index < author.books.length - 1">, </span>
-          </span>
+        <div v-for="book in author.books" :key="book._id">
+            <router-link  style="text-decoration: none; color: inherit; font-size: 25px;" :to="`/book/${book.isbn}`">
+            {{ book.name }}</router-link>
+        </div>
       </b-row>
     </b-container>
 </template>
@@ -30,7 +25,13 @@ export default {
   components: { IsbnInput },
   data() {
     return {
-      author: {},
+      author: {
+        fullname: '',
+        birthdate: '',
+        deathdate: '',
+        bio: '',
+        books: []
+      },
       message: ''
     }
   },
@@ -40,7 +41,7 @@ export default {
   methods: {
     async fetchAuthorData() {
       try {
-        const response = await Api.get(`/authors/v1/${this.$route.params.authorId}`)
+        const response = await Api.get(`/authors/v1/${this.$route.params.authorId}/books`)
         this.author = response.data
 
         if (this.author > 0) {
@@ -49,26 +50,16 @@ export default {
         } else {
           this.message = 'No author found'
         }
-      } catch (error) {
-        console.error(error)
-        this.message = 'Error fetching author'
-      }
-      console.log(this.message)
-    },
-    async addBookToAuthor(isbn) {
-      try {
-        const response = await Api.post(`/authors/v1/${this.$route.params.authorId}/books/${isbn}`)
-        this.author = response.data
 
-        if (this.author > 0) {
-          console.log(this.author)
-          this.message = 'Author loaded successfully'
+        if (this.author.books > 0) {
+          console.log(this.author.books)
+          this.message = 'Books loaded successfully'
         } else {
-          this.message = 'No author found'
+          this.message = 'No books found'
         }
       } catch (error) {
         console.error(error)
-        this.message = 'Error fetching author'
+        this.message = 'Error fetching book'
       }
       console.log(this.message)
     }

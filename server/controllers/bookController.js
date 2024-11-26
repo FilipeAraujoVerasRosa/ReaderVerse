@@ -21,10 +21,18 @@ const getAllBooks = async function (req, res) {
     try {
 
         const { sort, fields, page = 1, limit = 6, ...filters } = req.query;
+
         //filter query
+        
+        if (filters.name) {
+            filters.name = { $regex: `^${filters.name}`, $options: "i" }; // Case-insensitive, starts with 'name'
+        }
+
+        
         let query = Book.find(filters);
 
         query.populate("authors", "fullname");
+
 
         //use filtered query and sort it
         if (sort) {

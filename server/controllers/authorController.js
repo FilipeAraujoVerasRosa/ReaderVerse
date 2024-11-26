@@ -16,10 +16,45 @@ const deleteAllAuthors = async function (req, res) {
 
 const getAllAuthors = async (req, res) => {
     try {
-        const authors = await Author.find();
+
+        const { sort, fields, page = 1, limit = 6, ...filters } = req.query;
+
+        //filter query
+        
+        if (filters.fullname) {
+            filters.fullname = { $regex: `^${filters.fullname}`, $options: "i" }; // Case-insensitive, starts with 'name'
+        }
+
+        
+        let query = Author.find(filters);
+
+        query.populate("books", "synopsis");
+
+
+        //use filtered query and sort it
+        if (sort) {
+            const sortBy = req.query.sort.split(',').join(' ');
+            query = query.sort(sortBy);
+        } else {
+            query = query.sort("createdAt");
+        }
+
+        //use sorted query and select its fields
+        if (fields) {
+            const chosenFields = req.query.fields.split(',').join(' ');
+            query = query.select(chosenFields);
+        } else {
+            query = query.select('-__v');
+        }
+
+        //paginate and retrive books
+        const skip = (parseInt(page) - 1) * parseInt(limit);
+        const authors = await query.skip(skip).limit(parseInt(limit));
+
         return res.status(200).json({ "Authors": authors });
+
     } catch (err) {
-        return res.status(500).json({ message: 'Error fetching authors', error: err });
+        return res.status(500).json({ message: 'Error fecthing authors', error: err });
     }
 };
 
