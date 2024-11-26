@@ -31,8 +31,8 @@ var bookSchema = new Schema({
     },
 
     synopsis: {
-        type: String,
-        default: "No synopsis available yet."
+        type: [String],
+        default: ["No synopsis available yet."]
     }
 
 });

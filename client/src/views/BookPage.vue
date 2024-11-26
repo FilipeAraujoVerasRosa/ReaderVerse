@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="book-container">
             <div class="book-details">
               <div class="booklist-title">{{ book.name }}</div>
               <div class="book-author">
@@ -13,9 +13,61 @@
               </div>
               <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
               <div class="book-genre">{{ getGenres(book.genre) }}</div>
-              <div class="book-synopsis">{{ book.synopsis }}</div>
+            </div>
+            <div class="book-synopsis-container">
+              <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
+                {{ paragraph }}
+              </div>
             </div>
           </div>
+
+          <div v-if="userReview" class="user-review">
+            <h3>Your Review</h3>
+            <p><strong>Rating:</strong> {{ userReview.rating }}/5</p>
+            <p>{{ userReview.reviewText }}</p>
+            <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
+            <button @click="editing = !editing">{{ editing ? 'Cancel' : 'Edit' }}</button>
+            <div v-if="editing">
+              <textarea v-model="newReviewText" placeholder="Write your review..." required></textarea>
+              <select v-model="newReviewRating">
+                <option disabled value="">Select Rating</option>
+                <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+              </select>
+              <button @click="editReview">Save Changes</button>
+            </div>
+          </div>
+
+          <div v-else>
+            <form @submit.prevent="addReview">
+              <textarea v-model="newReviewText" placeholder="Write your review..." required></textarea>
+              <select v-model="newReviewRating" required>
+                <option disabled value="">Select Rating</option>
+                <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+              </select>
+              <button type="submit">Add Review</button>
+            </form>
+          </div>
+
+          <div class="book-reviews">
+            <h3>Reviews</h3>
+            <div v-for="(review) in reviews" :key="review._id" class="review">
+              <p><strong>{{ review.user.username }}</strong> : {{ review.rating }}/5</p>
+              <p>{{ review.reviewText }}</p>
+              <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
+
+            </div>
+          </div>
+
+          <b-modal
+            id="login-modal"
+            ref="loginModal"
+            title="Login Required"
+            ok-title="Go to Login"
+            @ok="redirectToLogin"
+            hide-footer
+          >
+            <p class="my-2">You must be logged in to add a review. Please log in first.</p>
+          </b-modal>
     </div>
 </template>
 
@@ -26,12 +78,19 @@ export default {
   data() {
     return {
       book: {},
+      reviews: [],
+      userReview: null,
+      newReviewText: '',
+      newReviewRating: '',
+      editing: false,
       message: ''
     }
   },
   async mounted() {
     await this.fetchBookData()
+    await this.fetchReviews()
   },
+
   methods: {
     async fetchBookData() {
       try {
@@ -50,17 +109,59 @@ export default {
       }
       console.log(this.message)
     },
-    async addBook() {
+
+    async fetchReviews() {
       try {
-        const response = await Api.post(`/users/v1/${this.$route.params.username}/bookLists/${this.$route.params.bookListid}/books`, { isbn: this.newBookIsbn })
-        this.bookList = response.data
-        console.log(this.bookList)
-        this.message = 'Book added successfully'
-        this.showModal = false
-        this.newBookIsbn = ''
+        const response = await Api.get(`/reviews/v1/books/${this.$route.params.bookIsbn}`)
+        const currentUser = localStorage.getItem('currentUser')
+        this.reviews = response.data
+
+        this.userReview = this.reviews.find(review => review.user.username === currentUser)
+        this.reviews = this.reviews.filter(review => review.user.username !== currentUser)
       } catch (error) {
-        console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        console.error('Error fetching reviews:', error)
+      }
+    },
+
+    async addReview() {
+      const username = localStorage.getItem('currentUser')
+      if (!username) {
+        this.$refs.loginModal.show()
+        return
+      }
+
+      try {
+        const reviewData = {
+          reviewText: this.newReviewText,
+          rating: this.newReviewRating
+        }
+        await Api.post(`/reviews/v1/${username}/${this.$route.params.bookIsbn}`, reviewData)
+        this.newReviewText = ''
+        this.newReviewRating = ''
+        await this.fetchReviews()
+      } catch (error) {
+        console.error('Error adding review:', error)
+      }
+    },
+
+    async editReview() {
+      const username = localStorage.getItem('currentUser')
+      if (!username) {
+        this.$refs.loginModal.show()
+        return
+      }
+
+      try {
+        const reviewData = {
+          reviewText: this.newReviewText,
+          rating: this.newReviewRating
+        }
+        await Api.patch(`/reviews/v1/${username}/${this.$route.params.bookIsbn}`, reviewData)
+        console.log(reviewData)
+        this.message = 'Review updated successfully'
+        await this.fetchReviews()
+      } catch (error) {
+        console.error('Error updating review:', error)
       }
     },
 
@@ -78,6 +179,10 @@ export default {
         return genres.join(', ')
       }
       return 'Unknown Genre'
+    },
+
+    redirectToLogin() {
+      this.$router.push('/login')
     }
   }
 }
