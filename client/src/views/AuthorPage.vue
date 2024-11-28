@@ -19,10 +19,8 @@
 
 <script>
 import { Api } from '@/Api'
-import IsbnInput from '../components/IsbnInput.vue'
 
 export default {
-  components: { IsbnInput },
   data() {
     return {
       author: {

@@ -11,8 +11,7 @@
     <b-form-group label="Author ID:" label-for="author"></b-form-group>
     <b-form-input class="mb-1"
       id="author"
-      v-model="bookData.author"
-      type="text"
+      v-model="bookData.authors"
       required>
     </b-form-input>
 
@@ -71,7 +70,7 @@ export default {
       books: [],
       bookData: {
         name: '',
-        author: '',
+        authors: [],
         isbn: '',
         genre: '',
         publication_date: '',
@@ -86,7 +85,7 @@ export default {
         console.log(this.bookData)
         const response = await Api.post('/books/v1', {
           name: this.bookData.name,
-          author: this.bookData.author,
+          authors: this.bookData.authors,
           isbn: this.bookData.isbn,
           genre: this.bookData.genre,
           publication_date: this.bookData.publication_date,
