@@ -3,8 +3,8 @@
       <b-row>
         <b-col sm class="author-info">
           <h1 class="authorName">{{ author.fullname }}</h1>
-          <p>Birthdate: {{ author.birthdate }}</p>
-          <p>Death date: {{ author.deathDate }}</p>
+          <p>Birthdate: {{ formatDate(author.birthdate) }}</p>
+          <p v-if="author.deathdate">Death date: {{ formatDate(author.deathdate) }}</p>
           <p>{{ author.bio }}</p>
         </b-col>
       </b-row>
@@ -43,6 +43,7 @@ export default {
       try {
         const response = await Api.get(`/authors/v1/${this.$route.params.authorId}/books`)
         this.author = response.data
+        console.log(this.author)
 
         if (this.author > 0) {
           console.log(this.author)
@@ -62,6 +63,14 @@ export default {
         this.message = 'Error fetching book'
       }
       console.log(this.message)
+    },
+    formatDate(date) {
+      const formattedDate = new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
+      return formattedDate
     }
   }
 }

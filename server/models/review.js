@@ -25,12 +25,7 @@ var reviewSchema = new Schema({
         type: String,
         required: true
     },
-
-    date: {
-        type: Date,
-        default: Date.now
-    }
-});
+}, { timestamps: true });
 
 reviewSchema.index({ user: 1, book: 1 }, { unique: true });
 

@@ -260,16 +260,17 @@ h2 {
     margin-bottom: 10px;
 }
 
+.book-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
 .book-details {
     display: flex;
     flex-direction: column;
     padding: 10px;
-    border-radius: 8px;
-    margin: 10px, 20px, 10px, 20px;
-    background-color: #6D8965;
-    color: black;
-    padding: 20px;
-    text-align: left;
 }
 
 .book-author {
@@ -295,6 +296,7 @@ h2 {
     color: #000000;
     margin-top: 10px;
     text-align: justify;
+    line-height: 1.6;
 }
 
 /* Media queries */
