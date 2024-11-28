@@ -1,15 +1,15 @@
 <template>
   <b-container fluid id="authors" class="mt-4">
     <b-row>
-      <b-col cols="5">
+      <b-col sm="5">
         <create-author></create-author>
       </b-col>
-      <b-col cols="7">
+      <b-col sm="7">
         <b-row class="author-input m-auto">
           <b-row class="retrieve-author m-auto mb-3 mt-3">
-            <b-col cols="3" class="m-auto">
+            <b-col md="4">
               <b-button v-if="fullname.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve all authors</b-button>
-              <b-button v-else size="lg" class="mb-3" variant="dark" @click="getAuthorsWithQuery(fullname, page)">Retrieve Author</b-button>
+              <b-button v-else size="lg" class="mb-3" variant="dark" @click="getAuthorsWithQuery(fullname, page)">Retrieve author</b-button>
             </b-col>
             <b-col>
               <b-form-input size="sm" placeholder="Search" v-model="fullname"></b-form-input>
@@ -20,15 +20,15 @@
             <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
             <div v-for="author in authors" :key="author._id">
               <b-row>
-                <b-col cols="10 d-flex text-align-left">
+                <b-col md="10">
                   <p><span>
-                    <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
+                    <router-link style="text-decoration: none; color: green;" :to="`/author/${author._id}`">
                       {{ author.fullname }}
                     </router-link>
-                  </span>- {{ author.bio }}
+                  </span> - {{ author.bio }}
                   </p>
                 </b-col>
-                <b-col>
+                <b-col class="delete">
                   <b-button size="sm" variant="danger" @click="deleteAuthor(author._id)">x</b-button>
                 </b-col>
               </b-row>

@@ -1,13 +1,13 @@
 <template>
   <b-container fluid id="books" class="mt-4">
     <b-row>
-      <b-col cols="5">
+      <b-col sm="5">
         <create-book></create-book>
       </b-col>
-      <b-col cols="7">
+      <b-col sm="7">
         <b-row class="book-input m-auto">
           <b-row class="retrieve-book m-auto mb-3 mt-3">
-            <b-col cols="3" class="m-auto">
+            <b-col md="4">
               <b-button v-if="title.length == 0 && page.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
               <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, page)">Retrieve book</b-button>
             </b-col>
@@ -20,15 +20,15 @@
             <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
             <div v-for="book in books" :key="book._id">
               <b-row>
-                <b-col cols="10">
+                <b-col md="10">
                   <p><span>
-                    <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+                    <router-link style="text-decoration: none; color: green;" :to="`/book/${book.isbn}`">
                       {{ book.name }}
                     </router-link>
                   </span> - {{ book.synopsis }}
                   </p>
                 </b-col>
-                <b-col>
+                <b-col class="delete">
                   <b-button size="sm" variant="danger" @click="deleteBook(book.isbn)">x</b-button>
                 </b-col>
               </b-row>

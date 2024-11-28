@@ -105,25 +105,26 @@ h1 {
 
 #books,
 #authors {
-    padding-left: 30px;
+    padding: 0px;
 }
 
 .book-input,
 .author-input {
-    height: auto;
-    width: 90%;
-    border: none;
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
-    padding: 10px;
-    font-size: 18px;
+    box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
+    font-size: 20px;
     color: black;
-    text-align: center;
+    border: none;
+    text-align: left;
+    align-self: center;
+    font-size: 20px;
+    padding: 0px;
 }
 
-.book-info {
+.book-info,
+.author-info {
     display: flex;
     justify-content: baseline;
     text-align: left;
@@ -267,11 +268,9 @@ h2 {
 }
 
 .book-details {
-    flex:.5;
     display: flex;
     flex-direction: column;
     padding: 10px;
-    max-width: 40%;
 }
 
 .book-author {
@@ -292,15 +291,10 @@ h2 {
     margin-top: 5px;
 }
 
-.book-synopsis-container {
-    padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    max-width: 60%;
-}
-  
-.book-synopsis-paragraph {
-    margin-bottom: 10px;
+.book-synopsis {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 10px;
     text-align: justify;
     line-height: 1.6;
 }
@@ -358,6 +352,20 @@ h2 {
         margin-bottom: 20px;
     }
 
+    #books,
+    #authors {
+        padding: 10px
+    }
+
+    .author-info,
+    .book-info {
+        text-align: center;
+    }
+
+    .delete {
+        visibility: hidden;
+    }
+
     .booklists-section {
         padding: 10px;
     }
@@ -394,6 +402,17 @@ h2 {
     .navBar {
         height: 18%
     }
+
+    .delete {
+        visibility: visible;
+    }
+
+    .author-info,
+    .book-info {
+        text-align: start;
+    }
+
+
 }
 
 @media only screen and (min-width: 768px) {
@@ -466,9 +485,47 @@ h2 {
         width: 40%;
     }
 
+    #books,
+    #authors {
+        padding-left: 20px;
+    }
+
     .profile-picture {
         width: 100px;
         height: 100px;
+    }
+}
+
+@media only screen and (min-width: 1440px) {
+    .navBar {
+        height: 5%;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    [variant|="dark"] {
+        font-size: 20px;
+    }
+
+    .routers,
+    .home-text,
+    .bio,
+    .username,
+    #usernameProfile,
+    .booklist-title,
+    .scrollable-booklist {
+        font-size: 25px;
+    }
+
+    .default-container {
+        font-size: 20px;
+    }
+
+    #login-container,
+    #signup-container {
+        width: 35%;
     }
 
 }

@@ -2,13 +2,13 @@
   <b-container class="default-container" id="login-container">
     <h1>Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
-      <b-form-group label="Username" label-for="username" label-align>
+      <b-form-group class="mb-3" label="Username" label-for="username" label-align>
         <b-form-input
           id="username"
           v-model="username"
           required
           placeholder="Enter your username"
-        ></b-form-input><br>
+        ></b-form-input>
       </b-form-group>
       <b-form-group class="mb-2" label="Password" label-for="password">
         <b-form-input
