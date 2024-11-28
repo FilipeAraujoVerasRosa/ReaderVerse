@@ -42,7 +42,7 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button v-b-modal.signup-modal p-2 type="submit" variant="dark">Sign up</b-button>
+          <b-button v-b-modal.signup-modal size="lg" type="submit" variant="dark">Sign up</b-button>
           <b-modal id="signup-modal">
             <p v-if="message">{{ message }}</p>
           </b-modal>
