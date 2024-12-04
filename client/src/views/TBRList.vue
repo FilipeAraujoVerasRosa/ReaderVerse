@@ -11,7 +11,11 @@
             <div class="d-flex justify-content-between align-items-center">
               <div class="book-details">
                 <div class="booklist-title">{{ book.name }}</div>
-                <div class="book-author">{{ getAuthorNames(book.authors) }}</div>
+                <div class="book-author" v-for="author in book.authors" :key="author.fullname">
+                  <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
+                    {{ author.fullname }}
+                  </router-link>
+                </div>
                 <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
                 <div class="book-genre">{{ getGenres(book.genre) }}</div>
                 <div class="book-synopsis">

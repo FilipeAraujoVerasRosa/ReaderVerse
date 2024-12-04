@@ -22,10 +22,7 @@
 
       <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button v-b-modal.login-modal size="lg" type="submit" variant="dark">Log in</b-button>
-          <b-modal id="login-modal">
-            <p v-if="message">{{ message }}</p>
-          </b-modal>
+          <b-button size="lg" type="submit" variant="dark">Log in</b-button>
         </b-col>
       </b-row>
 
