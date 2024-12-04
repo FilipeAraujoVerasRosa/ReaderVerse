@@ -10,7 +10,10 @@
           <div class="booklist" v-for="book in bookList" :key="book._id">
             <div class="d-flex justify-content-between align-items-center">
               <div class="book-details">
-                <div class="booklist-title">{{ book.name }}</div>
+                <div class="booklist-title">
+                  <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+                    {{ book.name }}
+                  </router-link></div>
                 <div class="book-author" v-for="author in book.authors" :key="author.fullname">
                   <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
                     {{ author.fullname }}
