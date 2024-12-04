@@ -1,74 +1,77 @@
 <template>
-    <div>
-        <div class="book-container">
-            <div class="book-details">
-              <div class="booklist-title">{{ book.name }}</div>
-              <div class="book-author">
-                <span v-for="(author, index) in book.authors" :key="author._id">
-                    <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
-                    {{ author.fullname }}
-                    </router-link>
-                    <span v-if="index < book.authors.length - 1">, </span>
-                </span>
-              </div>
-              <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
-              <div class="book-genre">{{ getGenres(book.genre) }}</div>
-            </div>
-            <div class="book-synopsis-container">
-              <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
-                {{ paragraph }}
-              </div>
-            </div>
+  <div>
+    <b-row class="book-section mb-2">
+      <b-col sm="6" class="booklist">
+        <div class="book-details">
+          <div class="booklist-title">{{ book.name }}</div>
+          <div class="book-author">
+            <span v-for="(author, index) in book.authors" :key="author._id">
+              <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
+                {{ author.fullname }}
+              </router-link>
+              <span v-if="index < book.authors.length - 1">, </span>
+            </span>
           </div>
-
-          <div v-if="userReview" class="user-review">
+          <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
+          <div class="book-genre">{{ getGenres(book.genre) }}</div>
+        </div>
+        <div class="book-synopsis-container">
+          <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
+            {{ paragraph }}
+          </div>
+        </div>
+      </b-col>
+      <b-col>
+        <div v-if="userReview" class="user-review">
             <h3>Your Review</h3>
             <p><strong>Rating:</strong> {{ userReview.rating }}/5</p>
             <p>{{ userReview.reviewText }}</p>
             <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
-            <button @click="editing = !editing">{{ editing ? 'Cancel' : 'Edit' }}</button>
+            <b-button variant="dark" size="md" class="mb-3" @click="editing = !editing">{{ editing ? 'Cancel' : 'Edit' }}</b-button>
             <div v-if="editing">
-              <textarea v-model="newReviewText" placeholder="Write your review..." required></textarea>
-              <select v-model="newReviewRating">
+              <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
+              <b-form-select v-model="newReviewRating" class="mt-2 mb-2">
                 <option disabled value="">Select Rating</option>
                 <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
-              </select>
-              <button @click="editReview">Save Changes</button>
+              </b-form-select>
+              <b-button variant="dark" @click="editReview">Save Changes</b-button>
             </div>
           </div>
 
           <div v-else>
-            <form @submit.prevent="addReview">
-              <textarea v-model="newReviewText" placeholder="Write your review..." required></textarea>
-              <select v-model="newReviewRating" required>
+            <b-form @submit.prevent="addReview">
+              <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
+              <b-form-select v-model="newReviewRating" required class="mt-2 mb-2">
                 <option disabled value="">Select Rating</option>
                 <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
-              </select>
-              <button type="submit">Add Review</button>
-            </form>
+              </b-form-select>
+              <b-button variant="dark" type="submit">Add Review</b-button>
+            </b-form>
           </div>
 
-          <div class="book-reviews">
-            <h3>Reviews</h3>
-            <div v-for="(review) in reviews" :key="review._id" class="review">
-              <p><strong>{{ review.user.username }}</strong> : {{ review.rating }}/5</p>
-              <p>{{ review.reviewText }}</p>
-              <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
-
-            </div>
-          </div>
-
-          <b-modal
-            id="login-modal"
-            ref="loginModal"
-            title="Login Required"
-            ok-title="Go to Login"
-            @ok="redirectToLogin"
-            hide-footer
-          >
-            <p class="my-2">You must be logged in to add a review. Please log in first.</p>
-          </b-modal>
-    </div>
+      </b-col>
+    </b-row>
+    <b-row class="book-section p-2">
+      <div class="book-reviews">
+        <h3 style="padding-left: 5px;">Reviews</h3>
+        <div v-for="(review) in reviews" :key="review._id" class="review">
+          <p>{{ review.user.username }} : {{ review.rating }}/5</p>
+          <p>{{ review.reviewText }}</p>
+          <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
+        </div>
+      </div>
+      <b-modal
+        id="login-modal"
+        ref="loginModal"
+        title="Login Required"
+        ok-title="Go to Login"
+        @ok="redirectToLogin"
+        hide-footer
+      >
+        <p class="my-2">You must be logged in to add a review. Please log in first.</p>
+      </b-modal>
+    </b-row>
+  </div>
 </template>
 
 <script>

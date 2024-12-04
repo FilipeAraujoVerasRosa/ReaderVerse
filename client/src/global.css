@@ -182,7 +182,9 @@ h2 {
     text-decoration: none;
 }
 
-.booklists-section {
+.booklists-section,
+.book-section,
+.author-section {
     border-radius: 8px;
     margin: 10px, 20px, 10px, 20px;
     background-color: #6D8965;
@@ -191,12 +193,18 @@ h2 {
     text-align: left;
 }
 
-.booklist {
+.booklist,
+.book-container,
+.review {
     background-color: #CBD2A4;
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 8px;
     overflow: hidden;
+}
+
+.user-review {
+    font-weight: bold;
 }
 
 .scrollable-booklist {
@@ -270,7 +278,6 @@ h2 {
 .book-details {
     display: flex;
     flex-direction: column;
-    padding: 10px;
 }
 
 .book-author {
@@ -516,7 +523,7 @@ h2 {
     #usernameProfile,
     .booklist-title,
     .scrollable-booklist {
-        font-size: 25px;
+        font-size: 22px;
     }
 
     .default-container {
