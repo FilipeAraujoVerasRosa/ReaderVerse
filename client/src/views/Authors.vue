@@ -34,7 +34,7 @@
               </b-row>
             </div>
           </b-row>
-          <b-row class="delete-authors m-auto p-2">
+          <b-row class="delete-authors m-auto p-4">
             <b-button size="lg" class="mb-3" variant="dark" @click="deleteAuthors">Delete authors</b-button>
             <p>{{deleteAuthorsMessage}}</p>
           </b-row>
