@@ -21,11 +21,17 @@
             <div v-for="book in books" :key="book._id">
               <b-row>
                 <b-col md="10">
-                  <p><span>
-                    <router-link style="text-decoration: none; color: green;" :to="`/book/${book.isbn}`">
-                      {{ book.name }}
-                    </router-link>
-                  </span> - {{ book.synopsis }}
+                  <p>
+                    <span>
+                      <router-link style="text-decoration: none; color: green;" :to="`/book/${book.isbn}`">
+                        {{ book.name }}
+                      </router-link>
+                    </span>
+                    <span>
+                      <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
+                        {{ paragraph }}
+                      </div>
+                    </span>
                   </p>
                 </b-col>
                 <b-col class="delete">
@@ -34,7 +40,7 @@
               </b-row>
             </div>
           </b-row>
-          <b-row class="delete-books m-auto p-2">
+          <b-row class="delete-books m-auto p-4">
             <b-button size="lg" class="mb-3" variant="dark" @click="deleteBooks">Delete all books</b-button>
             <p>{{deleteBooksMessage}}</p>
           </b-row>

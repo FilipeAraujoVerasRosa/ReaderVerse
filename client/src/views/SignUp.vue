@@ -78,6 +78,7 @@ export default {
           bio: ''
         })
         this.users.push(response.data)
+        this.message = 'User registered successfully!'
       } catch (error) {
         console.log(error)
         this.message = 'Error creating user'
