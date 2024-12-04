@@ -1,7 +1,10 @@
 <template>
   <div>
     <b-row class="book-section mb-2">
-      <b-col sm="6" class="booklist">
+      <b-col>
+        <p>image here</p>
+      </b-col>
+      <b-col sm="9" class="booklist">
         <div class="book-details">
           <div class="booklist-title">{{ book.name }}</div>
           <div class="book-author">
@@ -21,39 +24,39 @@
           </div>
         </div>
       </b-col>
-      <b-col>
-        <div v-if="userReview" class="user-review">
-            <h3>Your Review</h3>
-            <p><strong>Rating:</strong> {{ userReview.rating }}/5</p>
-            <p>{{ userReview.reviewText }}</p>
-            <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
-            <b-button variant="dark" size="md" class="mb-3" @click="editing = !editing">{{ editing ? 'Cancel' : 'Edit' }}</b-button>
-            <div v-if="editing">
-              <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
-              <b-form-select v-model="newReviewRating" class="mt-2 mb-2">
-                <option disabled value="">Select Rating</option>
-                <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
-              </b-form-select>
-              <b-button variant="dark" @click="editReview">Save Changes</b-button>
-            </div>
-          </div>
-
-          <div v-else>
-            <b-form @submit.prevent="addReview">
-              <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
-              <b-form-select v-model="newReviewRating" required class="mt-2 mb-2">
-                <option disabled value="">Select Rating</option>
-                <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
-              </b-form-select>
-              <b-button variant="dark" type="submit">Add Review</b-button>
-            </b-form>
-          </div>
-
-      </b-col>
     </b-row>
-    <b-row class="book-section p-2">
+    <b-row class="book-section">
+      <h2 style="margin-left: 5px;">Reviews</h2>
+      <div v-if="userReview">
+        <div class="review">
+          <h4>Your Review</h4>
+          <p><strong>Rating:</strong> {{ userReview.rating }}/5</p>
+          <p>{{ userReview.reviewText }}</p>
+          <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
+          <b-button variant="dark" size="md" class="mb-3" @click="editing = !editing">{{ editing ? 'Cancel' : 'Edit' }}</b-button>
+          <div v-if="editing">
+            <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
+            <b-form-select v-model="newReviewRating" class="mt-2 mb-2">
+              <option disabled value="">Select Rating</option>
+              <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+            </b-form-select>
+            <b-button variant="dark" @click="editReview">Save Changes</b-button>
+            </div>
+        </div>
+      </div>
+
+      <div v-else>
+        <b-form @submit.prevent="addReview">
+        <b-form-textarea v-model="newReviewText" placeholder="Write your review..." required></b-form-textarea>
+        <b-form-select v-model="newReviewRating" required class="mt-2 mb-2">
+        <option disabled value="">Select Rating</option>
+        <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+        </b-form-select>
+        <b-button variant="dark" type="submit">Add Review</b-button>
+        </b-form>
+      </div>
+
       <div class="book-reviews">
-        <h3 style="padding-left: 5px;">Reviews</h3>
         <div v-for="(review) in reviews" :key="review._id" class="review">
           <p>{{ review.user.username }} : {{ review.rating }}/5</p>
           <p>{{ review.reviewText }}</p>

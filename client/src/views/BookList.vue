@@ -21,7 +21,11 @@
               </div>
               <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
               <div class="book-genre">{{ getGenres(book.genre) }}</div>
-              <div class="book-synopsis">{{ book.synopsis }}</div>
+              <div class="book-synopsis">
+                <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
+                  {{ paragraph }}
+                </div>
+              </div>
             </div>
             <b-dropdown id="dropdown-dots" right text="⋮" variant="link" boundary="viewport">
               <b-dropdown-item @click="deleteBook(book.isbn)">Delete</b-dropdown-item>

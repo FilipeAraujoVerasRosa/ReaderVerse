@@ -197,10 +197,11 @@ h2 {
 .book-container,
 .review {
     background-color: #CBD2A4;
-    padding: 10px;
+    padding: 10px 20px;
     margin-bottom: 10px;
     border-radius: 8px;
     overflow: hidden;
+
 }
 
 .user-review {
