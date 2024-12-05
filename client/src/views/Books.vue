@@ -1,5 +1,5 @@
 <template>
-  <b-container fluid id="books" class="mt-4">
+  <b-container fluid id="books" class="mt-3">
     <b-row>
       <b-col sm="5">
         <create-book></create-book>

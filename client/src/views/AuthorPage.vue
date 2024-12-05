@@ -1,6 +1,6 @@
 <template>
   <b-container>
-    <div class="profile-info mt-2">
+    <div class="profile-info mt-4">
       <b-row class="profileBar">
         <b-col cols="sm-2 d-flex justify-content-center align-self-center">
           <div class="profile-picture">

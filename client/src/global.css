@@ -321,21 +321,20 @@ h2 {
 @media only screen and (min-width: 320px) {
 
     .navBar {
-        height: 20%;
-    }
-
-    .nav-pills {
-        margin-left: 10px;
+        height: 22%;
     }
 
     .page-content {
-        height: 75%;
+        height: 78%;
         width: 100%;
         padding: 0 0 0 20px;
         padding-bottom: 10px;
     }
 
-    .routers,
+    .routers {
+        font-size: 15px
+    }
+
     .home-text,
     .bio,
     .username,
@@ -408,23 +407,35 @@ h2 {
 
 @media only screen and (min-width: 375px) {
     .navBar {
-        height: 11%;
+        height: 23%;
     }
 
     .page-content {
-        height: 90%;
+        height: 77%;
+    }
+
+    .routers {
+        font-size: 17px;
     }
 }
 
-
 @media only screen and (min-width: 425px) {
     .navBar {
-        height: 10%;
+        height: 23%;
     }
 
     .page-content {
-        height: 90%;
-        padding-bottom: 10px;
+        height: 77%;
+    }
+}
+
+@media only screen and (min-width: 555px) {
+    .navBar {
+        height: 15%;
+    }
+
+    .page-content {
+        height: 85%;
     }
 
     .routers {
@@ -434,7 +445,12 @@ h2 {
 
 @media only screen and (min-width: 604px) {
     .navBar {
-        height: 10%
+        height: 15%
+    }
+
+    .page-content {
+        height: 85%;
+        padding-bottom: 10px;
     }
 
     .delete,
@@ -447,18 +463,21 @@ h2 {
         text-align: start;
     }
 
-
 }
 
 @media only screen and (min-width: 768px) {
 
     .navBar {
         height: auto;
-        margin-bottom: 30px;
+        margin-bottom: 15px;
     }
 
     .page-content {
         height: 84%;
+    }
+
+    .routers {
+        font-size: 18px;
     }
 
     .home-description {
@@ -479,7 +498,6 @@ h2 {
         width: 50%;
     }
 
-    .routers,
     .bio,
     .username,
     #usernameProfile,

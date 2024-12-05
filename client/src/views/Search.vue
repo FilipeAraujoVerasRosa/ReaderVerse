@@ -1,10 +1,10 @@
 <template>
-    <div>
-        <b-row class="mt-4">
+    <div class="search-page">
+        <b-row class="mt-3">
         <b-col sm="6 mb-3">
         <b-row class="author-input m-auto">
           <b-row class="retrieve-author m-auto mb-3 mt-3">
-            <b-col md="4">
+            <b-col md="5">
               <b-button v-if="fullname.length == 0 && AuthorPageCounter.length == 0" size="lg" class="mb-3" variant="dark" @click="getAuthors">Retrieve all authors</b-button>
               <b-button v-else size="lg" class="mb-3" variant="dark" @click="getAuthorsWithQuery(fullname, AuthorPageCounter)">Retrieve author</b-button>
             </b-col>
@@ -33,7 +33,7 @@
     <b-col sm="6">
         <b-row class="book-input m-auto">
           <b-row class="retrieve-book m-auto mb-3 mt-3">
-            <b-col md="4">
+            <b-col md="5">
               <b-button v-if="title.length == 0 && BookPageCounter.length == 0" size="lg" class="mb-3" variant="dark" @click="getBooks">Retrieve all books</b-button>
               <b-button v-else size="lg" class="mb-3" variant="dark" @click="getBooksWithQuery(title, BookPageCounter)">Retrieve book</b-button>
             </b-col>

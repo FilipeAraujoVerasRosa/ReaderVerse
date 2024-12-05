@@ -13,6 +13,7 @@
       id="birthdate"
       v-model="authorData.birthdate"
       type="text"
+      placeholder="yyyy-mm-dd"
       required>
     </b-form-input>
 
@@ -21,6 +22,7 @@
       id="deathdate"
       v-model="authorData.deathdate"
       type="text"
+      placeholder="yyyy-mm-dd"
       required>
     </b-form-input>
 

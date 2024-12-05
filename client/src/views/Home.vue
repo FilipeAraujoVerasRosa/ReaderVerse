@@ -1,5 +1,5 @@
 <template>
-  <div class="home-container">
+  <div class="home-container mt-2">
     <b-row>
       <b-col md class="home-description">
         <h1>ReaderVerse - Bringing worlds together</h1>
