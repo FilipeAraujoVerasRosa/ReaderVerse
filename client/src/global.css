@@ -244,7 +244,8 @@ h2 {
     margin-left: 2%;
 }
 
-#icon {
+#icon,
+#author-icon {
     object-fit: fit;
     height: 100%;
     width: 100vh;
@@ -389,6 +390,13 @@ h2 {
         margin: 0;
     }
 
+    #author-icon {
+        height: 30%;
+        width: 30vh;
+        border-radius: 50%;
+        align-self: center;
+    }
+
 }
 
 @media only screen and (min-width: 375px) {
@@ -415,6 +423,13 @@ h2 {
     .routers {
         font-size: 17px;
     }
+
+    #author-icon {
+        height: 30%;
+        width: 30vh;
+        border-radius: 50%;
+        align-self: center;
+    }
 }
 
 @media only screen and (min-width: 604px) {
@@ -431,7 +446,6 @@ h2 {
     .book-info {
         text-align: start;
     }
-
 
 }
 

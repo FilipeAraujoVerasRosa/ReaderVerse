@@ -46,7 +46,7 @@
             <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
             <div v-for="book in books" :key="book._id">
                 <b-row>
-                <b-col md="10">
+                <b-col md="9">
                   <p>
                     <span>
                       <router-link style="text-decoration: none; color: green;" :to="`/book/${book.isbn}`">
@@ -58,17 +58,28 @@
                         {{ paragraph }}
                       </div>
                     </span>
+                    <span v-if="this.addedBook === book ">{{ blmessage }}</span>
                   </p>
                 </b-col>
-                <b-col md="2">
-                    <b-dropdown id="dropdown-dots" right text="⋮" variant="link">
-                        <b-dropdown-item @click="addBookToTBR(book)">To Be Read</b-dropdown-item>
-                        <b-dropdown-item @click="addBookToCR(book)">Currently Reading</b-dropdown-item>
-                        <b-dropdown-item v-for="bookList in bookLists" :key="bookList._id" @click="addBookToBooklist(bookList, book)">{{ bookList.name }}</b-dropdown-item>
-                    </b-dropdown>
+                <b-col md="3">
+                  <b-button variant="dark" @click="addToBooklistModal(book)">Add to booklist</b-button>
                 </b-col>
               </b-row>
             </div>
+              <b-modal v-model="isModalVisible" :title='`Add ${this.chosenBook.name} to bookList`' @ok="addBookToChosenBookLists()" @cancel="cancelModal">
+                <div>
+                  <input type="checkbox" id="TBRList" v-model="chosenBookLists" value="tbrList">
+                  <label for="TBRList">To Be Read</label>
+                </div>
+                <div>
+                  <input type="checkbox" id="CRList" v-model="chosenBookLists" value="crList">
+                  <label for="CRList">Currently Reading</label>
+                </div>
+                <div v-for="booklist in bookLists" :key="booklist._id">
+                  <input type="checkbox" :id="`${booklist._id}`" v-model="chosenBookLists" :value="`${booklist._id}`">
+                  <label :for="`${booklist._id}`">{{ booklist.name }}</label>
+                </div>
+              </b-modal>
           </b-row>
         </b-row>
       </b-col>
@@ -95,7 +106,12 @@ export default {
       clickedBooks: false,
       username: localStorage.getItem('currentUser'),
       user: {},
-      bookLists: []
+      bookLists: [],
+      blmessage: '',
+      addedBook: '',
+      isModalVisible: false,
+      chosenBook: false,
+      chosenBookLists: []
     }
   },
   async mounted() {
@@ -179,17 +195,17 @@ export default {
         console.log(error)
       }
     },
-    async addBookToBooklist(booklist, book) {
+    async addBookToBooklist(booklistId, book) {
       try {
-        const response = await Api.post(`/users/v1/${this.username}/bookLists/${booklist._id}/books`, { isbn: book.isbn })
+        const response = await Api.post(`/users/v1/${this.username}/bookLists/${booklistId}/books`, { isbn: book.isbn })
         this.bookList = response.data
         console.log(this.bookList)
-        this.message = 'Book added successfully'
         this.showModal = false
         this.newBookIsbn = ''
+        this.addedBook = book
       } catch (error) {
-        console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        console.error('Error adding the book 1', error)
+        this.blmessage = 'Error adding the book'
       }
     },
     async addBookToTBR(book) {
@@ -197,12 +213,12 @@ export default {
         const response = await Api.post(`/users/v1/${this.username}/tbrList/books`, { isbn: book.isbn })
         this.bookList = response.data
         console.log(this.bookList)
-        this.message = 'Book added successfully'
         this.showModal = false
         this.newBookIsbn = ''
+        this.addedBook = book
       } catch (error) {
-        console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        console.error('Error adding the book 2', error)
+        this.blmessage = 'Error adding the book'
       }
     },
     async addBookToCR(book) {
@@ -210,13 +226,40 @@ export default {
         const response = await Api.post(`/users/v1/${this.username}/currentReadList/books`, { isbn: book.isbn })
         this.bookList = response.data
         console.log(this.bookList)
-        this.message = 'Book added successfully'
         this.showModal = false
         this.newBookIsbn = ''
+        this.addedBook = book
       } catch (error) {
-        console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        console.error('Error adding the book 3', error)
+        this.blmessage = 'Error adding the book'
       }
+    },
+    async addToBooklistModal(book) {
+      this.chosenBook = book
+      this.isModalVisible = true
+    },
+    addBookToChosenBookLists() {
+      try {
+        if (this.chosenBookLists.length > 0) {
+          for (const list of this.chosenBookLists) {
+            if (list === 'tbrList') {
+              this.addBookToTBR(this.chosenBook)
+            } else if (list === 'crList') {
+              this.addBookToCR(this.chosenBook)
+            } else {
+              this.addBookToBooklist(list, this.chosenBook)
+            }
+          }
+          this.blmessage = `${this.chosenBook.name} was added to all booklists chosen`
+        } else {
+          this.blmessage = 'Please choose at least one booklist'
+        }
+      } catch (error) {
+        console.log('Error adding book to booklists')
+      }
+    },
+    cancelModal() {
+      console.log('canceled')
     }
   }
 }
