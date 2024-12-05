@@ -21,8 +21,13 @@
       </b-form-group>
 
       <b-row>
+        <b-col class="d-flex justify-content-center mb-3">
+          <b-button v-b-modal.login-modal size="lg" type="submit" variant="dark">Log in</b-button>
+        </b-col>
+      </b-row>
+      <b-row>
         <b-col class="d-flex justify-content-center">
-          <b-button size="lg" type="submit" variant="dark">Log in</b-button>
+          <p v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
 
@@ -38,7 +43,8 @@ export default {
     return {
       message: '',
       username: '',
-      password: ''
+      password: '',
+      visibleModal: false
     }
   },
   methods: {
@@ -61,7 +67,7 @@ export default {
         this.$router.push('/profile')
       } catch (error) {
         console.error(error)
-
+        this.visibleModal = true
         this.message = 'Username or password incorrect'
         console.log(error.message)
       }

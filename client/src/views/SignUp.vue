@@ -57,11 +57,13 @@
       </b-form-group>
 
       <b-row>
-        <b-col class="d-flex justify-content-center">
+        <b-col class="d-flex justify-content-center mb-2">
           <b-button v-b-modal.signup-modal size="lg" type="submit" variant="dark">Sign up</b-button>
-          <b-modal id="signup-modal">
-            <p v-if="message">{{ message }}</p>
-          </b-modal>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
+          <p v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
     </b-form>
@@ -101,7 +103,7 @@ export default {
         this.message = 'User registered successfully!'
       } catch (error) {
         console.log(error)
-        this.message = 'Error creating user'
+        this.message = error.message
       }
     }
   }
