@@ -2,7 +2,7 @@
   <div>
     <div class="profile-info mt-2">
       <b-row class="profileBar">
-        <b-col cols="sm-2 d-flex justify-content-center">
+        <b-col cols="sm-2 d-flex justify-content-center align-self-center">
           <div class="profile-picture">
             <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
           </div>
