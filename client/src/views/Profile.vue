@@ -28,12 +28,6 @@
         <b-button p-2 variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
       </div>
 
-      <b-modal v-model="isModalVisible" title="Create a new Booklist" @ok="createBookList">
-        <b-form-group label="Booklist Name" label-for="booklist-name">
-          <b-form-input id="booklist-name" v-model="newBooklistName" placeholder="Enter booklist name"></b-form-input>
-        </b-form-group>
-      </b-modal>
-
       <div class="booklist">
         <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/currentReadList`">
         Currently Reading
@@ -78,6 +72,21 @@
           </div><br>
         </div>
       </div>
+
+      <b-modal v-model="isModalVisible" title="Create a new Booklist" @ok="createBookList">
+        <b-form-group label="Booklist Name" label-for="booklist-name">
+          <b-form-input id="booklist-name" v-model="newBooklistName" placeholder="Enter booklist name"></b-form-input>
+        </b-form-group>
+      </b-modal>
+
+      <b-modal v-model="isDeleteErrorVisible" title="Error Deleting Booklist" @hide="clearErrorMessage" ok-only>
+        <p class="my-2">{{ message }}</p>
+      </b-modal>
+
+      <b-modal v-model="isCreateErrorVisible" title="Error Creating Booklist" @hide="clearErrorMessage" ok-only>
+        <p class="my-2">{{ message }}</p>
+      </b-modal>
+
     </div>
 
   </div>
@@ -94,6 +103,8 @@ export default {
       bookLists: [],
       newBooklistName: '',
       isModalVisible: false,
+      isDeleteErrorVisible: false,
+      isCreateErrorVisible: false,
       message: ''
     }
   },
@@ -122,6 +133,7 @@ export default {
       }
       console.log(this.message)
     },
+
     async createBookList() {
       try {
         const response = await Api.post(`/users/v1/${this.username}/bookLists`, {
@@ -132,11 +144,15 @@ export default {
         this.isModalVisible = false
       } catch (error) {
         console.error('Error creating the booklist', error)
+        this.message = 'Failed to create the booklist. Please try again later.'
+        this.isCreateErrorVisible = true
       }
     },
+
     showCreateBooklistModal() {
       this.isModalVisible = true
     },
+
     async deleteBookList(bookListsId) {
       try {
         await Api.delete(`/users/v1/${this.username}/bookLists/${bookListsId}`)
@@ -144,11 +160,17 @@ export default {
         this.message = 'Booklist deleted successfully'
       } catch (error) {
         console.error('Error deleting the booklist', error)
-        this.message = 'Error deleting the booklist'
+        this.message = 'Failed to delete the booklist. Please try again later.'
+        this.isDeleteErrorVisible = true
       }
     },
+
     goToEditProfile() {
       this.$router.push(`/edit-profile/${this.username}`)
+    },
+
+    clearErrorMessage() {
+      this.message = ''
     },
 
     logout() {

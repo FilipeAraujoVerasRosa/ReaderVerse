@@ -27,7 +27,7 @@
                 </div>
               </div>
               <b-dropdown id="dropdown-dots" right text="⋮" variant="link" boundary="viewport">
-                <b-dropdown-item @click="deleteBook(book.isbn)">Delete</b-dropdown-item>
+                <b-dropdown-item @click="deleteBook(book.isbn)">Remove</b-dropdown-item>
               </b-dropdown>
             </div>
           </div>
@@ -38,6 +38,14 @@
             <label for="isbn">Enter ISBN</label>
             <input type="text" class="form-control" v-model="newBookIsbn" id="isbn" placeholder="Enter ISBN">
           </div>
+        </b-modal>
+
+        <b-modal v-model="isAddErrorVisible" title="Error Adding Book" @hide="clearErrorMessage" ok-only>
+          <p class="my-2">{{ message }}</p>
+        </b-modal>
+
+        <b-modal v-model="isDeleteErrorVisible" title="Error Deleting Book" @hide="clearErrorMessage" ok-only>
+          <p class="my-2">{{ message }}</p>
         </b-modal>
 
       </div>
@@ -54,9 +62,11 @@ export default {
         name: '',
         books: []
       },
-      message: '',
+      newBookIsbn: '',
       showModal: false,
-      newBookIsbn: ''
+      isDeleteErrorVisible: false,
+      isAddErrorVisible: false,
+      message: ''
     }
   },
   async mounted() {
@@ -80,6 +90,7 @@ export default {
       }
       console.log(this.message)
     },
+
     async addBook() {
       try {
         const response = await Api.post(`/users/v1/${this.$route.params.username}/currentReadList/books`, { isbn: this.newBookIsbn })
@@ -90,9 +101,11 @@ export default {
         this.newBookIsbn = ''
       } catch (error) {
         console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        this.message = 'Failed to add the book. Please try again later.'
+        this.isAddErrorVisible = true
       }
     },
+
     async deleteBook(bookIsbn) {
       try {
         console.log(bookIsbn)
@@ -101,9 +114,11 @@ export default {
         this.message = 'Book deleted successfully'
       } catch (error) {
         console.error('Error deleting the book', error)
-        this.message = 'Error deleting the book'
+        this.message = 'Failed to remove the book. Please try again later.'
+        this.isDeleteErrorVisible = true
       }
     },
+
     formatDate(date) {
       const formattedDate = new Date(date).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -125,6 +140,12 @@ export default {
         return genres.join(', ')
       }
       return 'Unknown Genre'
+    },
+
+    clearErrorMessage() {
+      this.message = ''
+      this.isAddErrorVisible = false
+      this.isDeleteErrorVisible = false
     }
   }
 }
