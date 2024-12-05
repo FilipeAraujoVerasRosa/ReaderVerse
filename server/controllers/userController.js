@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 const registerUser = async function (req, res) {
-    const { username, email, password, name } = req.body;
+    const { username, email, password, name, adminSecret } = req.body;
 
     try {
         const user = await User.findOne({ email })
@@ -12,12 +12,29 @@ const registerUser = async function (req, res) {
             return res.status(400).json({ message: 'Email already registered.'});
         }
 
+        if (adminSecret && adminSecret !== process.env.ADMIN_SECRET) {
+            return res.status(400).json({ message: 'Invalid secret for admin registration.' });
+        }
+
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const newUser = new User({ username, email, password: hashedPassword, name});
+        const isAdmin = adminSecret === process.env.ADMIN_SECRET;
+
+        const newUser = new User({
+            username,
+            email,
+            password: hashedPassword,
+            name,
+            isAdmin
+        });
         await newUser.save();
-        console.log("Saved");
-        return res.status(201).json(newUser);
+
+        console.log("User registered successfully!");
+        return res.status(201).json({ 
+            message: isAdmin ? 'Admin registered successfully!' : 'User registered successfully!',
+            user: newUser 
+        });
+
     } catch (err) {
         return res.status(500).json({ message: 'Error creating user', error: err });
     }
@@ -41,7 +58,7 @@ const loginUser = async function (req, res) {
         }
 
         const token = jwt.sign({ id: user._id, username: user.username}, process.env.JWT_SECRET,);
-        res.json({ token, user: {id: user._id, username: user.username}});
+        res.json({ token, user: {id: user._id, username: user.username, isAdmin: user.isAdmin}});
 
     } catch (error) {
         console.error(error);

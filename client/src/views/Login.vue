@@ -50,10 +50,13 @@ export default {
 
         })
 
-        const { token } = response.data
+        const { token, user } = response.data
         console.log(response.data)
         localStorage.setItem('authToken', token)
-        localStorage.setItem('currentUser', this.username)
+        localStorage.setItem('currentUser', user.username)
+        localStorage.setItem('isAdmin', user.isAdmin)
+
+        this.$emit('login')
 
         this.$router.push('/profile')
       } catch (error) {

@@ -4,7 +4,7 @@
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "38096908",
-		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
+		"_collection_link": "https://group-11-web.postman.co/workspace/01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -266,7 +266,7 @@
 							"script": {
 								"exec": [
 									"var jsonData = pm.response.json();\r",
-									"var username = jsonData.username;\r",
+									"var username = jsonData.user.username;\r",
 									"pm.environment.set(\"username\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
@@ -291,15 +291,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/register",
+							"raw": "{{host}}/api/users/v1",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1",
-								"register"
+								"v1"
 							]
 						}
 					},
@@ -313,7 +312,7 @@
 							"script": {
 								"exec": [
 									"var jsonData = pm.response.json();\r",
-									"var username = jsonData.username;\r",
+									"var username = jsonData.user.username;\r",
 									"pm.environment.set(\"username2\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
@@ -338,15 +337,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/register",
+							"raw": "{{host}}/api/users/v1",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1",
-								"register"
+								"v1"
 							]
 						}
 					},
@@ -360,7 +358,7 @@
 							"script": {
 								"exec": [
 									"var jsonData = pm.response.json();\r",
-									"var username = jsonData.username;\r",
+									"var username = jsonData.user.username;\r",
 									"pm.environment.set(\"username3\", username);\r",
 									"\r",
 									"pm.test(\"User is created\", function(){\r",
@@ -385,15 +383,14 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/users/v1/register",
+							"raw": "{{host}}/api/users/v1",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"v1",
-								"register"
+								"v1"
 							]
 						}
 					},
@@ -1221,7 +1218,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\"\r\n    \r\n}",
+							"raw": "{\r\n\r\n    \"name\": \"A book\",\r\n    \"authors\": \"{{author_2_Id}}\",\r\n    \"isbn\": 1,\r\n    \"genre\": [\"romance\", \"fantasy\"],\r\n    \"publication_date\": \"2024-09-22\",\r\n    \"synopsis\" : \"For as long as she can remember, Evangeline Fox has believed in true love and happy endings...until she learns that the love of her life will marry another. Desperate to stop the wedding and to heal her wounded heart, Evangeline strikes a deal with the charismatic but wicked Prince of Hearts. In exchange for his help, he asks for three kisses, to be given at the time and place of his choosing. But after Evangeline’s first promised kiss, she learns that bargaining with an immortal is a dangerous game—and that the Prince of Hearts wants far more from her than she’d pledged. He has plans for Evangeline, plans that will either end in the greatest happily ever after or the most exquisite tragedy...\"\r\n    \r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1825,7 +1822,7 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Book is created\", function(){\r",
+									"pm.test(\"Review is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
 								],
@@ -1869,7 +1866,7 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Book is created\", function(){\r",
+									"pm.test(\"Review is created\", function(){\r",
 									"    pm.response.to.have.status(201);\r",
 									"});"
 								],

@@ -40,6 +40,22 @@
         ></b-form-input>
       </b-form-group>
 
+      <b-form-group class="mb-3" label="Sign up as Admin" label-for="is-admin">
+        <b-form-checkbox id="is-admin" v-model="isAdmin">
+          Register as Admin
+        </b-form-checkbox>
+      </b-form-group>
+
+      <b-form-group v-if="isAdmin" class="mb-4" label="Admin Secret" label-for="admin-secret">
+        <b-form-input
+          id="admin-secret"
+          v-model="adminSecret"
+          type="password"
+          required
+          placeholder="Enter the admin secret"
+        ></b-form-input>
+      </b-form-group>
+
       <b-row>
         <b-col class="d-flex justify-content-center">
           <b-button v-b-modal.signup-modal size="lg" type="submit" variant="dark">Sign up</b-button>
@@ -63,20 +79,24 @@ export default {
       username: '',
       password: '',
       email: '',
-      name: ''
+      name: '',
+      isAdmin: false,
+      adminSecret: ''
     }
   },
   methods: {
     async submitForm() {
       try {
-        const response = await Api.post('/users/v1/register', {
+        const payload = {
           username: this.username,
           password: this.password,
           email: this.email,
           name: this.name,
-          followers: 0,
-          bio: ''
-        })
+          isAdmin: this.isAdmin,
+          adminSecret: this.isAdmin ? this.adminSecret : null
+        }
+
+        const response = await Api.post('/users/v1', payload)
         this.users.push(response.data)
         this.message = 'User registered successfully!'
       } catch (error) {
@@ -86,6 +106,7 @@ export default {
     }
   }
 }
+
 </script>
 
 <style>

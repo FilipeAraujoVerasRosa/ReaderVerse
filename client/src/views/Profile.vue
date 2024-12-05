@@ -154,6 +154,9 @@ export default {
     logout() {
       localStorage.removeItem('authToken')
       localStorage.removeItem('currentUser')
+      localStorage.removeItem('isAdmin')
+      this.$emit('login')
+
       this.$router.push('/login')
     }
   }

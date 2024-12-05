@@ -60,7 +60,12 @@ var userSchema = new Schema({
     bookLists: [{
         type: Schema.Types.ObjectId,
         ref: 'bookList'
-    }]
+    }],
+
+    isAdmin: { 
+        type: Boolean, 
+        default: false
+    }
 
 });
 
