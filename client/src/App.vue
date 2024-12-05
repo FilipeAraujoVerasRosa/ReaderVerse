@@ -4,6 +4,7 @@
       <b-navbar class="fixed-top">
         <b-navbar-brand><router-link class="routers" to="/">ReaderVerse</router-link></b-navbar-brand>
           <b-nav pills>
+            <b-nav-item class="m-1"><router-link class="routers" to="/search">Search</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/signup">Sign Up</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/login">Login</router-link></b-nav-item>
             <b-nav-item class="m-1"><router-link class="routers" to="/books">Books</router-link></b-nav-item>

@@ -1,20 +1,43 @@
 <template>
-    <b-container>
-      <b-row>
-        <b-col sm class="author-info">
-          <h1 class="authorName">{{ author.fullname }}</h1>
-          <p>Birthdate: {{ formatDate(author.birthdate) }}</p>
-          <p v-if="author.deathdate">Death date: {{ formatDate(author.deathdate) }}</p>
-          <p>{{ author.bio }}</p>
+  <b-container>
+    <div class="profile-info mt-2">
+      <b-row class="profileBar">
+        <b-col cols="sm-2">
+          <b-row class="mb-3">
+            <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
+          </b-row>
+          <b-row>
+            <p style="font-size: small;">Birthdate: {{ formatDate(author.birthdate) }}</p>
+            <p v-if="author.deathdate" style="font-size: small;">Death date: {{ formatDate(author.deathdate) }}</p>
+          </b-row>
+        </b-col>
+        <b-col cols="sm-10 mt-2">
+          <div class="bio">
+            <h2 class="username" style="place-self: center; font-size: larger;" >{{ author.fullname }}</h2>
+            <p class="userBio">Bio: {{ author.bio }}</p>
+          </div>
         </b-col>
       </b-row>
-      <b-row>
-        <div v-for="book in author.books" :key="book._id">
-            <router-link  style="text-decoration: none; color: inherit; font-size: 25px;" :to="`/book/${book.isbn}`">
-            {{ book.name }}</router-link>
+    </div>
+    <b-row>
+      <div class="booklists-section">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h3 class="booklist-title">Books:</h3>
         </div>
-      </b-row>
-    </b-container>
+        <div v-for="book in author.books" :key="book._id" class="booklist">
+          <div class="d-flex justify-content-between align-items-center">
+            <p>
+              <span>
+                <router-link style="text-decoration: none; color: black;" :to="`/book/${book.isbn}`">
+                  {{ book.name }}
+                </router-link>
+              </span> :   <span v-for="(paragraph, index) in book.synopsis" :key="index"> {{ paragraph }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </b-row>
+  </b-container>
 </template>
 
 <script>

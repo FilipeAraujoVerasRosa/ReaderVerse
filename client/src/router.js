@@ -12,6 +12,7 @@ import Profile from './views/Profile.vue'
 import Login from './views/Login.vue'
 import BookPage from './views/BookPage.vue'
 import AuthorPage from './views/AuthorPage.vue'
+import Search from './views/Search.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -19,6 +20,7 @@ const routes = [
   { path: '/authors', name: 'authors', component: Authors },
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/users', name: 'users', component: Users },
+  { path: '/search', name: 'search', component: Search },
   {
     path: '/profile',
     name: 'profile',
