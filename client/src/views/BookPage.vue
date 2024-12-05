@@ -79,7 +79,7 @@
             <span v-else>★★★★★</span>
           </p>
           <p>{{ review.reviewText }}</p>
-          <p><small>Last Edited: {{ formatDate(userReview.updatedAt) }}</small></p>
+          <p><small>Last Edited: {{ formatDate(review.updatedAt) }}</small></p>
         </div>
       </div>
 
@@ -89,7 +89,6 @@
         title="Login Required"
         ok-title="Go to Login"
         @ok="redirectToLogin"
-        hide-footer
       >
         <p class="my-2">You must be logged in to add a review. Please log in first.</p>
       </b-modal>
@@ -143,7 +142,10 @@ export default {
         this.reviews = response.data
 
         this.userReview = this.reviews.find(review => review.user.username === currentUser)
-        this.reviews = this.reviews.filter(review => review.user.username !== currentUser)
+
+        if (this.userReview) {
+          this.reviews = this.reviews.filter(review => review.user.username !== currentUser)
+        }
       } catch (error) {
         console.error('Error fetching reviews:', error)
       }
@@ -185,6 +187,7 @@ export default {
         await Api.patch(`/reviews/v1/${username}/${this.$route.params.bookIsbn}`, reviewData)
         console.log(reviewData)
         this.message = 'Review updated successfully'
+        this.editing = false
         await this.fetchReviews()
       } catch (error) {
         console.error('Error updating review:', error)
