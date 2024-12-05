@@ -1,7 +1,7 @@
 <template>
     <div>
         <b-row class="mt-4">
-        <b-col sm="6">
+        <b-col sm="6 mb-3">
         <b-row class="author-input m-auto">
           <b-row class="retrieve-author m-auto mb-3 mt-3">
             <b-col md="4">

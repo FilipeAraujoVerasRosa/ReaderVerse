@@ -2,24 +2,21 @@
   <b-container>
     <div class="profile-info mt-2">
       <b-row class="profileBar">
-        <b-col cols="sm-2">
-          <b-row class="mb-3">
+        <b-col cols="sm-2 d-flex justify-content-center align-self-center">
+          <div class="profile-picture">
             <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
-          </b-row>
-          <b-row>
-            <p style="font-size: small;">Birthdate: {{ formatDate(author.birthdate) }}</p>
-            <p v-if="author.deathdate" style="font-size: small;">Death date: {{ formatDate(author.deathdate) }}</p>
-          </b-row>
+          </div>
         </b-col>
         <b-col cols="sm-10 mt-2">
           <div class="bio">
             <h2 class="username" style="place-self: center; font-size: larger;" >{{ author.fullname }}</h2>
             <p class="userBio">Bio: {{ author.bio }}</p>
+            <p>Birthdate: {{ formatDate(author.birthdate) }}</p>
+            <p v-if="author.deathdate">Death date: {{ formatDate(author.deathdate) }}</p>
           </div>
         </b-col>
       </b-row>
     </div>
-    <b-row>
       <div class="booklists-section">
         <div class="d-flex justify-content-between align-items-center mt-2">
           <h3 class="booklist-title">Books:</h3>
@@ -36,7 +33,6 @@
           </div>
         </div>
       </div>
-    </b-row>
   </b-container>
 </template>
 

@@ -13,6 +13,7 @@ import Login from './views/Login.vue'
 import BookPage from './views/BookPage.vue'
 import AuthorPage from './views/AuthorPage.vue'
 import Search from './views/Search.vue'
+import ServerError from './views/ServerError.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -21,6 +22,7 @@ const routes = [
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/users', name: 'users', component: Users },
   { path: '/search', name: 'search', component: Search },
+  { path: '/server-error', name: 'ServerError', component: ServerError },
   {
     path: '/profile',
     name: 'profile',

@@ -30,8 +30,8 @@
 
     <b-row class="book-section">
       <div v-if="userReview">
+        <h2>Your Review</h2>
         <div class="review">
-          <h2>Your Review</h2>
           <p> Rating: {{ userReview.rating }}/5
             <span>{{ '★'.repeat(userReview.rating) + '☆'.repeat(5 - userReview.rating) }}</span>
           </p>

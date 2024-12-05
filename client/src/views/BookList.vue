@@ -81,7 +81,6 @@ export default {
 
         if (this.bookList.books.length > 0) {
           console.log(this.bookList.books)
-          this.message = 'Booklist loaded successfully'
         } else {
           this.message = 'No books found in this list'
         }
