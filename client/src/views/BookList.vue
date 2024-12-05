@@ -41,6 +41,13 @@
         </div>
       </b-modal>
 
+      <div v-if="message">
+        <b-modal v-model="message">
+          <p>{{ this.message }}</p>
+        </b-modal>
+
+      </div>
+
     </div>
   </div>
 </template>
@@ -71,7 +78,6 @@ export default {
 
         if (this.bookList.books.length > 0) {
           console.log(this.bookList.books)
-          this.message = 'Booklist loaded successfully'
         } else {
           this.message = 'No books found in this list'
         }
