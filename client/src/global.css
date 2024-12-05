@@ -101,6 +101,16 @@ h1 {
     padding: 20px;
 }
 
+/* Error page styling */
+
+#error-container {
+    height: 40%;
+    width: 35%;
+    padding: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
 /* Books and Authors styling */
 
 #books,
@@ -354,6 +364,11 @@ h2 {
         margin-top: 10px;
     }
 
+    #error-container {
+        height: auto;
+        width: 80%;
+    }
+
     .createBooks,
     .createAuthors {
         margin-bottom: 20px;
@@ -419,7 +434,7 @@ h2 {
 
 @media only screen and (min-width: 604px) {
     .navBar {
-        height: 18%
+        height: 10%
     }
 
     .delete,
@@ -548,9 +563,4 @@ h2 {
         width: 35%;
     }
 
-}
-
-.error-page {
-    text-align: center;
-    margin: 100px auto;
 }
