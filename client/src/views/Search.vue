@@ -14,7 +14,7 @@
             </b-col>
           </b-row>
           <b-row class="author-info m-auto mt-3 mb-2">
-            <p v-if="clickedAuthors && authors.length <= 0">No author in the system</p>
+            <p>{{authorMessage}}</p>
             <div v-for="author in authors" :key="author._id">
               <b-row>
                 <b-col md="10">
@@ -43,7 +43,7 @@
             </b-col>
           </b-row>
           <b-row class="book-info m-auto mt-3 mb-2">
-            <p v-if="clickedBooks && books.length <= 0">No book in the system</p>
+            <p>{{ bookMessage }}</p>
             <div v-for="book in books" :key="book._id">
                 <b-row>
                 <b-col md="9">
@@ -58,7 +58,6 @@
                         {{ paragraph }}
                       </div>
                     </span>
-                    <span v-if="this.addedBook === book ">{{ blmessage }}</span>
                   </p>
                 </b-col>
                 <b-col md="3">
@@ -67,18 +66,24 @@
               </b-row>
             </div>
               <b-modal v-model="isModalVisible" :title='`Add ${this.chosenBook.name} to bookList`' @ok="addBookToChosenBookLists()" @cancel="cancelModal">
-                <div>
-                  <input type="checkbox" id="TBRList" v-model="chosenBookLists" value="tbrList">
-                  <label for="TBRList">To Be Read</label>
-                </div>
-                <div>
-                  <input type="checkbox" id="CRList" v-model="chosenBookLists" value="crList">
-                  <label for="CRList">Currently Reading</label>
-                </div>
                 <div v-for="booklist in bookLists" :key="booklist._id">
                   <input type="checkbox" :id="`${booklist._id}`" v-model="chosenBookLists" :value="`${booklist._id}`">
                   <label :for="`${booklist._id}`">{{ booklist.name }}</label>
                 </div>
+              </b-modal>
+              <b-modal v-model="isResponseModalVisible" :title='`${this.blmessage}`'>
+                <p v-if="chosenBookLists.length === 0">Please choose at least one booklist</p>
+                <p v-else-if="added">You can check your booklists in the profile page</p>
+                <p v-else>The book is already in one of the booklists chosen</p>
+              </b-modal>
+              <b-modal
+                id="login-modal"
+                v-model="isLoginModalVisible"
+                title="Login Required"
+                ok-title="Go to Login"
+                @ok="redirectToLogin"
+                >
+                <p class="my-2">You must be logged in to add have access to your booklists. Please log in first.</p>
               </b-modal>
           </b-row>
         </b-row>
@@ -99,18 +104,23 @@ export default {
       AuthorPageCounter: '',
       getAuthorsMessage: '',
       clickedAuthors: false,
+      authorMessage: '',
       books: [],
       book: '',
       title: '',
       BookPageCounter: '',
       clickedBooks: false,
+      bookMessage: '',
       username: localStorage.getItem('currentUser'),
       user: {},
       bookLists: [],
       blmessage: '',
       addedBook: '',
       isModalVisible: false,
-      chosenBook: false,
+      isResponseModalVisible: false,
+      isLoginModalVisible: false,
+      added: false,
+      chosenBook: '',
       chosenBookLists: []
     }
   },
@@ -145,6 +155,9 @@ export default {
         console.log(response)
         this.authors = response.data.Authors
         this.clickedAuthors = true
+        if (this.authors.length === 0) {
+          this.authorMessage = 'No authors found'
+        }
       } catch (error) {
         console.log(error)
         this.authors = []
@@ -163,6 +176,9 @@ export default {
         this.authors = response.data.Authors
         this.clickedAuthor = true
         console.log(response.data.Authors)
+        if (this.authors.length === 0) {
+          this.authorMessage = 'No authors found'
+        }
       } catch (error) {
         this.authors = []
         console.log(error)
@@ -173,6 +189,9 @@ export default {
         const response = await Api.get('/books/v1')
         this.books = response.data.Books
         this.clickedBooks = true
+        if (this.books.length === 0) {
+          this.bookMessage = 'No books found'
+        }
       } catch (error) {
         this.books = []
         console.log(error.message)
@@ -189,6 +208,9 @@ export default {
           response = await Api.get(`/books/v1?name=${title}&page=${page}`)
         }
         this.books = response.data.Books
+        if (this.books.length === 0) {
+          this.bookMessage = 'No books found'
+        }
         console.log(response.data)
       } catch (error) {
         this.books = []
@@ -203,38 +225,21 @@ export default {
         this.showModal = false
         this.newBookIsbn = ''
         this.addedBook = book
+        this.added = true
+        this.blmessage = `${this.chosenBook.name} was added to the booklists`
       } catch (error) {
-        console.error('Error adding the book 1', error)
-        this.blmessage = 'Error adding the book'
-      }
-    },
-    async addBookToTBR(book) {
-      try {
-        const response = await Api.post(`/users/v1/${this.username}/tbrList/books`, { isbn: book.isbn })
-        this.bookList = response.data
-        console.log(this.bookList)
-        this.showModal = false
-        this.newBookIsbn = ''
-        this.addedBook = book
-      } catch (error) {
-        console.error('Error adding the book 2', error)
-        this.blmessage = 'Error adding the book'
-      }
-    },
-    async addBookToCR(book) {
-      try {
-        const response = await Api.post(`/users/v1/${this.username}/currentReadList/books`, { isbn: book.isbn })
-        this.bookList = response.data
-        console.log(this.bookList)
-        this.showModal = false
-        this.newBookIsbn = ''
-        this.addedBook = book
-      } catch (error) {
-        console.error('Error adding the book 3', error)
-        this.blmessage = 'Error adding the book'
+        console.error('Error adding the book', error)
+        this.added = false
+        this.blmessage = `${this.chosenBook.name} was not added to booklist`
+        console.log(this.added)
       }
     },
     async addToBooklistModal(book) {
+      const username = localStorage.getItem('currentUser')
+      if (!username) {
+        this.isLoginModalVisible = true
+        return
+      }
       this.chosenBook = book
       this.isModalVisible = true
     },
@@ -250,16 +255,20 @@ export default {
               this.addBookToBooklist(list, this.chosenBook)
             }
           }
-          this.blmessage = `${this.chosenBook.name} was added to all booklists chosen`
         } else {
-          this.blmessage = 'Please choose at least one booklist'
+          this.blmessage = 'No booklist was chosen'
         }
+        this.isResponseModalVisible = true
       } catch (error) {
-        console.log('Error adding book to booklists')
+        this.blmessage = 'Error adding book to booklist'
+        console.log(error)
       }
     },
     cancelModal() {
       console.log('canceled')
+    },
+    redirectToLogin() {
+      this.$router.push('/login')
     }
   }
 }

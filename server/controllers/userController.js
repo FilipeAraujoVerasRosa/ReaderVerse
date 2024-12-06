@@ -13,6 +13,8 @@ const registerUser = async function (req, res) {
         }
 
         if (adminSecret && adminSecret !== process.env.ADMIN_SECRET) {
+            console.log(adminSecret);
+            console.log(process.env.ADMIN_SECRET);
             return res.status(400).json({ message: 'Invalid secret for admin registration.' });
         }
 
