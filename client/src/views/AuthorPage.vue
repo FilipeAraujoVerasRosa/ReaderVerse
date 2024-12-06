@@ -10,9 +10,9 @@
         <b-col cols="sm-10 mt-2">
           <div class="bio">
             <h2 class="username" style="place-self: center; font-size: larger;" >{{ author.fullname }}</h2>
-            <p class="userBio">Bio: {{ author.bio }}</p>
-            <p>Birthdate: {{ formatDate(author.birthdate) }}</p>
-            <p v-if="author.deathdate">Death date: {{ formatDate(author.deathdate) }}</p>
+            <p class="userBio">Bio <br>{{ author.bio }}</p>
+            <p>Birthdate <br>{{ formatDate(author.birthdate) }}</p>
+            <p v-if="author.deathdate">Death date <br>{{ formatDate(author.deathdate) }}</p>
           </div>
         </b-col>
       </b-row>
