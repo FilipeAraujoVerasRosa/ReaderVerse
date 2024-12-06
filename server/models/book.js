@@ -25,6 +25,10 @@ var bookSchema = new Schema({
         required: true,
     },
 
+    image: {
+        type: String
+    },
+
     publication_date: {
         type: Date,
         required: true

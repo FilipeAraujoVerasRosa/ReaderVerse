@@ -3,7 +3,16 @@
     <b-row class="book-section mb-2">
 
       <b-col>
-        <p>image here</p>
+        <img
+          v-if="book.image"
+          :src="book.image"
+          alt="Book Cover"
+          class="book-image"
+          style="width: 100%; max-width: 200px;"
+        />
+        <div v-else class="book-image-placeholder" style="width: 100%; max-width: 200px; text-align: center; padding: 10px;">
+          <p>Cover Image Unavailable</p>
+        </div>
       </b-col>
 
       <b-col sm="9" class="booklist">
