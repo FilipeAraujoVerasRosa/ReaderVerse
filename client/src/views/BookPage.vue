@@ -1,8 +1,7 @@
 <template>
   <div>
     <b-row class="book-section mb-2">
-
-      <b-col>
+      <b-col cols="sm-3" class="d-flex justify-content-center align-self-center mb-3">
         <img
           v-if="book.image"
           :src="book.image"
