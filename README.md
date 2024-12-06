@@ -77,7 +77,7 @@ The system provides a platform for readers to stay up-to-date with the book(ish)
 
 ## Teaser (MS3)
 
-![Teaser Resubmission](./images/Group%2011%20-%20Resubmission.png)
+![Teaser Resubmission](./images/Group11-%20Teaser%20Resubmission.png)
 
 ### Credits
 
