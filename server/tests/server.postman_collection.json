@@ -4,7 +4,7 @@
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "38096908",
-		"_collection_link": "https://group-11-web.postman.co/workspace/01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
+		"_collection_link": "https://group-11-web.postman.co/workspace/group-11-web-Workspace~01c3514c-64cf-4cfc-80fd-564e20bdba26/collection/38096908-3ec9ad93-58c4-4058-8bbd-614c6fdeb791?action=share&source=collection_link&creator=38096908"
 	},
 	"item": [
 		{
@@ -757,426 +757,6 @@
 						}
 					},
 					"response": []
-				},
-				{
-					"name": "Book to TBR",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Add book to list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{token}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn4}}\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/tbrList/books",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"tbrList",
-								"books"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Book to CurrentReads",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Add book to list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{token}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn4}}\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList/books",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"currentReadList",
-								"books"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Current Read list",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Retrieve specific list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"currentReadList"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "TBR list",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Retrieve specific list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/tbrList",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"tbrList"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Read List",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Retrieve specific list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/readList",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"readList"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Book to Read",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Add book to list\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"isbn\": \"{{isbn2}}\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/readList/books",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"readList",
-								"books"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete book from tbrList",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete book from TBR\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/tbrList/{{isbn4}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"tbrList",
-								"{{isbn4}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete book from tbrList Copy",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete book from Current Reads\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/currentReadList/{{isbn4}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1",
-								"{{username}}",
-								"currentReadList",
-								"{{isbn4}}"
-							]
-						}
-					},
-					"response": []
 				}
 			]
 		},
@@ -1800,7 +1380,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}/books/{{isbn2}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1808,7 +1388,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username}}",
+								"books",
 								"{{isbn2}}"
 							]
 						}
@@ -1844,7 +1426,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}/books/{{isbn3}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1852,7 +1434,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username}}",
+								"books",
 								"{{isbn3}}"
 							]
 						}
@@ -1888,7 +1472,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn4}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}/books/{{isbn4}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1896,7 +1480,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username}}",
+								"books",
 								"{{isbn4}}"
 							]
 						}
@@ -1932,7 +1518,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username3}}/{{isbn2}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username3}}/books/{{isbn2}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1940,7 +1526,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username3}}",
+								"books",
 								"{{isbn2}}"
 							]
 						}
@@ -2046,7 +1634,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn2}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}/books/{{isbn2}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2054,7 +1642,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username}}",
+								"books",
 								"{{isbn2}}"
 							]
 						}
@@ -2081,7 +1671,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/reviews/v1/{{username}}/{{isbn3}}",
+							"raw": "{{host}}/api/reviews/v1/users/{{username}}/books/{{isbn3}}",
 							"host": [
 								"{{host}}"
 							],
@@ -2089,7 +1679,9 @@
 								"api",
 								"reviews",
 								"v1",
+								"users",
 								"{{username}}",
+								"books",
 								"{{isbn3}}"
 							]
 						}
@@ -2361,7 +1953,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/users/v1/{{username}}/bookLists/",
+							"raw": "{{host}}/api/users/v1/{{username}}/bookLists",
 							"host": [
 								"{{host}}"
 							],
@@ -2370,8 +1962,7 @@
 								"users",
 								"v1",
 								"{{username}}",
-								"bookLists",
-								""
+								"bookLists"
 							]
 						}
 					},
@@ -3103,39 +2694,6 @@
 			"name": "Delete collections",
 			"item": [
 				{
-					"name": "Users",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Delete all users\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/users/v1",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"v1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Delete all authors",
 					"event": [
 						{
@@ -3162,6 +2720,39 @@
 							"path": [
 								"api",
 								"authors",
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete all users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Delete all users\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/users/v1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"users",
 								"v1"
 							]
 						}

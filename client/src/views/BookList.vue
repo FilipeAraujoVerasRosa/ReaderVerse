@@ -100,7 +100,11 @@ export default {
         this.newBookIsbn = ''
       } catch (error) {
         console.error('Error adding the book', error)
-        this.message = 'Failed to add the book. Please try again later.'
+        if (error.response && error.response.data.error === 'Book already included') {
+          this.message = 'This book is already in the list.'
+        } else {
+          this.message = 'Failed to add the book. Please try again later.'
+        }
         this.isAddErrorVisible = true
       }
     },

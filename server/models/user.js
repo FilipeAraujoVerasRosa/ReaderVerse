@@ -47,16 +47,6 @@ var userSchema = new Schema({
         }
     ],
 
-    currentReadList: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Book'
-    }],
-
-    tbrList: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Book'
-    }],
-
     bookLists: [{
         type: Schema.Types.ObjectId,
         ref: 'bookList'

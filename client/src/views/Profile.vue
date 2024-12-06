@@ -25,33 +25,7 @@
     <div v-if="user.username" class="booklists-section">
       <div class="d-flex justify-content-between align-items-center mt-2">
         <h3 class="booklist-title">BookLists:</h3>
-        <b-button p-2 variant="dark" class="btn_message" @click="showCreateBooklistModal">Create Booklist</b-button>
-      </div>
-
-      <div class="booklist">
-        <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/currentReadList`">
-        Currently Reading
-        </router-link>
-        <div class="scrollable-booklist">
-          <div class="book" v-for="book in user.currentReadList" :key="book._id">
-            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
-              {{ book.name }}
-            </router-link>
-          </div><br>
-        </div>
-      </div>
-
-      <div class="booklist">
-        <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/tbrList`">
-        To Be Read
-        </router-link>
-        <div class="scrollable-booklist">
-          <div class="book" v-for="book in user.tbrList" :key="book._id">
-            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
-              {{ book.name }}
-            </router-link>
-          </div><br>
-        </div>
+        <b-button p-2 variant="dark" class="btn_message" @click="openCreateBooklistModal">Create Booklist</b-button>
       </div>
 
       <div v-for="bookList in bookLists" :key="bookList._id" class="booklist">
@@ -59,8 +33,9 @@
           <router-link  class="booklist-title" style="color: black;" :to="`/${this.username}/booklist/${bookList._id}`">
           {{ bookList.name }}
           </router-link>
-          <b-dropdown  id="dropdown-dots" right text="⋮" variant="link">
+          <b-dropdown  id="dropdown-dots" boundary="viewport" right text="⋮" variant="link" v-if="!isUndeletable(bookList.name)">
             <b-dropdown-item @click="deleteBookList(bookList._id)">Delete</b-dropdown-item>
+            <b-dropdown-item @click="showEditNameModal(bookList._id)">Edit Booklist Name</b-dropdown-item>
           </b-dropdown>
         </div>
 
@@ -73,7 +48,7 @@
         </div>
       </div>
 
-      <b-modal v-model="isModalVisible" title="Create a new Booklist" @ok="createBookList">
+      <b-modal v-model="isCreateBooklistModalVisible" title="Create a new Booklist" @ok="createBookList">
         <b-form-group label="Booklist Name" label-for="booklist-name">
           <b-form-input id="booklist-name" v-model="newBooklistName" placeholder="Enter booklist name"></b-form-input>
         </b-form-group>
@@ -85,6 +60,26 @@
 
       <b-modal v-model="isCreateErrorVisible" title="Error Creating Booklist" @hide="clearErrorMessage" ok-only>
         <p class="my-2">{{ message }}</p>
+      </b-modal>
+
+      <b-modal v-model="isUpdateErrorVisible" title="Error Updating Booklist" @hide="clearErrorMessage" ok-only>
+        <p class="my-2">{{ message }}</p>
+      </b-modal>
+
+      <b-modal
+        v-model="isEditNameModalVisible"
+        title="Edit Booklist Name"
+        @ok="updateBooklistName"
+      >
+        <div class="form-group">
+          <label for="newName">New Name</label>
+          <input
+            type="text"
+            class="form-control"
+            v-model="newBooklistName"
+            placeholder="Enter new booklist name"
+          />
+        </div>
       </b-modal>
 
     </div>
@@ -102,9 +97,12 @@ export default {
       user: {},
       bookLists: [],
       newBooklistName: '',
-      isModalVisible: false,
+      isCreateBooklistModalVisible: false,
+      isEditNameModalVisible: false,
       isDeleteErrorVisible: false,
       isCreateErrorVisible: false,
+      isUpdateErrorVisible: false,
+      currentBookListId: null,
       message: ''
     }
   },
@@ -141,16 +139,52 @@ export default {
         })
         this.bookLists.push(response.data)
         this.newBooklistName = ''
-        this.isModalVisible = false
+        this.isCreateBooklistModalVisible = false
       } catch (error) {
         console.error('Error creating the booklist', error)
-        this.message = 'Failed to create the booklist. Please try again later.'
+        if (error.response && error.response.status === 400) {
+          this.message = error.response.data.message || 'An error occurred.'
+        } else {
+          this.message = 'Failed to create the booklist. Please try again later.'
+        }
         this.isCreateErrorVisible = true
       }
     },
 
-    showCreateBooklistModal() {
-      this.isModalVisible = true
+    async updateBooklistName() {
+      try {
+        const response = await Api.patch(`/users/v1/${this.username}/bookLists/${this.currentBookListId}`, {
+          name: this.newBooklistName
+        })
+        const bookListIndex = this.bookLists.findIndex(
+          (bookList) => bookList._id === this.currentBookListId
+        )
+        if (bookListIndex !== -1) {
+          this.bookLists[bookListIndex].name = response.data.name
+        }
+        this.message = 'Booklist name updated successfully'
+        this.isEditNameModalVisible = false
+        this.newBooklistName = ''
+      } catch (error) {
+        console.error('Error updating booklist name', error)
+        if (error.response && error.response.status === 400) {
+          this.message = error.response.data.message || 'An error occurred.'
+        } else {
+          this.message = 'Failed to update the booklist name. Please try again later.'
+        }
+        this.isUpdateErrorVisible = true
+      }
+    },
+
+    showEditNameModal(bookListId) {
+      this.newBooklistName = ''
+      this.isEditNameModalVisible = true
+      this.currentBookListId = bookListId
+    },
+
+    openCreateBooklistModal() {
+      this.newBooklistName = ''
+      this.isCreateBooklistModalVisible = true
     },
 
     async deleteBookList(bookListsId) {
@@ -165,12 +199,20 @@ export default {
       }
     },
 
+    isUndeletable(bookListName) {
+      const undeletableLists = ['To Be Read', 'Currently Reading']
+      return undeletableLists.includes(bookListName)
+    },
+
     goToEditProfile() {
       this.$router.push(`/edit-profile/${this.username}`)
     },
 
     clearErrorMessage() {
       this.message = ''
+      this.isDeleteErrorVisible = false
+      this.isCreateErrorVisible = false
+      this.isUpdateErrorVisible = false
     },
 
     logout() {
