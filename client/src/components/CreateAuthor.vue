@@ -1,6 +1,6 @@
 <template>
   <form class="mt-0 default-container createAuthors">
-    <b-form-group label="Author's fullname:" label-for="name"></b-form-group>
+    <b-form-group label="Full Name:" label-for="name"></b-form-group>
     <b-form-input class="mb-1"
       id="name"
       v-model="authorData.fullname"
@@ -8,7 +8,7 @@
       required>
     </b-form-input>
 
-    <b-form-group label="Birthdate:" label-for="birthdate"></b-form-group>
+    <b-form-group label="Birth Date:" label-for="birthdate"></b-form-group>
     <b-form-input class="mb-1"
       id="birthdate"
       v-model="authorData.birthdate"
@@ -17,7 +17,7 @@
       required>
     </b-form-input>
 
-    <b-form-group label="Deathdate:" label-for="deathdate"></b-form-group>
+    <b-form-group label="Death Date:" label-for="deathdate"></b-form-group>
     <b-form-input class="mb-1"
       id="deathdate"
       v-model="authorData.deathdate"
