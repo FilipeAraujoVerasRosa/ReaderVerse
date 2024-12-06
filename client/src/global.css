@@ -3,29 +3,27 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     background-color: #B3C99E;
     height: 100vh;
-    width: 100%;
 }
 
 nav {
     font-size: 20px;
-    border-style: outset;
+    border-style: groove;
     border-top: 0em;
+    border-left: 0em;
 }
 
 .navBar {
-    display: grid;
-    min-height: 13%;
-    width: 95%;
+    min-height: 10%;
     overflow: none;
-    padding: 10px;
 }
 
-.pages-row {
-    display: grid;
-    height: 87%;
-    width: 100%;
-    max-height: 85%;
+.page-content {
+    display: flex;
+    height: 90%;
     overflow: auto;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
 }
 
 .routers {
@@ -39,14 +37,21 @@ h1 {
     text-align: center;
 }
 
-.appDescription {
-    text-align: justify;
-    line-height: 1.6;
-    max-width: 90%;
-    margin: 20px auto;
-    margin-left: 30px;
-    font-size: 50px;
+.default-container {
+    border-radius: 12px;
+    border-style: groove;
+    background-color: rgba(245, 245, 245, 0.731);
+    box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
+    font-size: 20px;
+    color: black;
+    border: none;
+    text-align: left;
+    align-self: center;
+    font-size: 20px;
+    padding: 15px;
 }
+
+/* Home styling */
 
 .home-container {
     display: flex;
@@ -60,7 +65,14 @@ h1 {
     align-items: center;
 }
 
-.image-container {
+.home-text {
+    text-align: justify;
+    line-height: 1.6;
+    margin: 20px 10px 0 10px;
+    font-size: 20px;
+}
+
+.home-image {
     height: 100%;
     display: flex;
     justify-content: center;
@@ -70,12 +82,44 @@ h1 {
 #img {
     object-fit: fit;
     height: 90%;
-    width: 100vh;
-    margin-top: 10px;
     border-radius: 50px;
 }
 
-.default-container {
+/* Sing up styling */
+
+#signup-container {
+    height: 95%;
+    width: 35%;
+    padding: 25px;
+}
+
+/* Login styling */
+
+#login-container {
+    height: 70%;
+    width: 35%;
+    padding: 20px;
+}
+
+/* Error page styling */
+
+#error-container {
+    height: 40%;
+    width: 35%;
+    padding: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Books and Authors styling */
+
+#books,
+#authors {
+    padding: 0px;
+}
+
+.book-input,
+.author-input {
     border-radius: 12px;
     border-style: groove;
     background-color: rgba(245, 245, 245, 0.731);
@@ -85,55 +129,18 @@ h1 {
     border: none;
     text-align: left;
     align-self: center;
-}
-
-#signup-container {
-    height: 100%;
-    width: 35%;
-    padding: 20px;
-    margin-top: 5px;
-}
-
-#login-container {
-    height: 75%;
-    width: 35%;
-    padding: 20px;
-    margin-top: 50px;
-}
-
-#bookPage,
-#authorPage {
-    padding-left: 60px
-}
-
-.createBooks,
-.createAuthors {
-    border: none;
-    border-radius: 12px;
-    border-style: groove;
-    background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 10px rgba(8, 7, 16, 0.6);
-    color: black;
-    padding: 15px;
     font-size: 20px;
+    padding: 0px;
+}
+
+.book-info,
+.author-info {
+    display: flex;
+    justify-content: baseline;
     text-align: left;
 }
 
-.specificBook,
-.specificAuthor {
-    height: auto;
-    width: 60%;
-    max-width: 60%;
-    border: none;
-    border-radius: 12px;
-    border-style: groove;
-    background-color: rgba(245, 245, 245, 0.731);
-    box-shadow: 0 0 20px rgba(8, 7, 16, 0.6);
-    padding: 10px;
-    font-size: 18px;
-    color: black;
-    text-align: center;
-}
+/* Profile styling */
 
 .profile-info {
     border-radius: 8px;
@@ -154,7 +161,6 @@ h1 {
     height: 120px;
     border-radius: 50%;
     background-color: #CBD2A4;
-    /* Placeholder color */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,13 +169,12 @@ h1 {
     font-weight: bold;
 }
 
-.bio-container {
+.bio,
+h2 {
     color: Black;
     flex-grow: 1;
-    margin-left: 10px;
     text-align: left;
-    font-size: 1em;
-    padding-left: 20px;
+    font-size: 25px;
 }
 
 .followers-count {
@@ -180,18 +185,15 @@ h1 {
 
 #dropdown-dots {
     font-size: 20px;
-    /* Keep the size you want */
     cursor: pointer;
-    /* Change cursor on hover */
     color: #000 !important;
-    /* Set the dots color to black */
     margin-top: -15x;
-    /* Move the dots upwards (adjust as needed) */
     text-decoration: none;
-    /* Remove underline if any */
 }
 
-.booklists-section {
+.booklists-section,
+.book-section,
+.author-section {
     border-radius: 8px;
     margin: 10px, 20px, 10px, 20px;
     background-color: #6D8965;
@@ -200,15 +202,19 @@ h1 {
     text-align: left;
 }
 
-.booklist {
+.booklist,
+.book-container,
+.review {
     background-color: #CBD2A4;
-    /* Placeholder color */
-    padding: 10px;
+    padding: 10px 20px;
     margin-bottom: 10px;
     border-radius: 8px;
-    /* Rounded corners for individual booklists */
     overflow: hidden;
-    /* Ensure children don't overflow the rounded corners */
+
+}
+
+.user-review {
+    font-weight: bold;
 }
 
 .scrollable-booklist {
@@ -239,7 +245,8 @@ h1 {
     margin-bottom: 10px;
 }
 
-.logout-button {
+.logout-button,
+.edit-button {
     border: none;
     border-radius: 5px;
     color: white;
@@ -247,15 +254,8 @@ h1 {
     margin-left: 2%;
 }
 
-.edit-button {
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-    margin-right: 2%;
-}
-
-#icon {
+#icon,
+#author-icon {
     object-fit: fit;
     height: 100%;
     width: 100vh;
@@ -279,10 +279,16 @@ h1 {
     margin-bottom: 10px;
 }
 
+.book-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
 .book-details {
     display: flex;
     flex-direction: column;
-    padding: 10px;
 }
 
 .book-author {
@@ -308,6 +314,7 @@ h1 {
     color: #000000;
     margin-top: 10px;
     text-align: justify;
+    line-height: 1.6;
 }
 
 /* Media queries */
@@ -315,63 +322,51 @@ h1 {
 @media only screen and (min-width: 320px) {
 
     .navBar {
-        height: 30%;
-        width: 100%;
-        margin-bottom: 20px;
+        height: 22%;
     }
 
-    .pages-row {
-        height: 70%;
+    .page-content {
+        height: 78%;
         width: 100%;
-        display: flex;
-        flex-direction: column;
+        padding: 0 0 0 20px;
+        padding-bottom: 10px;
     }
 
     .routers {
+        font-size: 15px
+    }
+
+    .home-text,
+    .bio,
+    .username,
+    #usernameProfile,
+    .booklist-title,
+    .scrollable-booklist {
         font-size: 15px;
     }
 
-    .homeTitle {
-        font-size: 25px;
-        margin-top: 20px;
-        margin-left: 25px
-    }
-
-    .image-container {
-        margin-left: 10px;
-        width: auto;
+    h1,
+    .created-booklist {
+        font-size: 20px;
     }
 
     #img {
         object-fit: cover;
     }
 
-    .appDescription {
-        font-size: 15px;
-    }
-
-    .default-container {
-        height: auto;
-        width: 50%;
-    }
-
-    #signup-container {
+    #signup-container,
+    #login-container {
         height: auto;
         width: 85%;
-        margin-top: 20px;
-        margin-bottom: 10px;
     }
 
     #login-container {
-        height: auto;
-        margin-top: 20px;
-        padding-left: 15px;
-        width: 85%;
+        margin-top: 10px;
     }
 
-    #bookPage,
-    #authorPage {
-        padding-left: 30px;
+    #error-container {
+        height: auto;
+        width: 80%;
     }
 
     .createBooks,
@@ -379,378 +374,226 @@ h1 {
         margin-bottom: 20px;
     }
 
-    #newLayout {
-        margin-top: 30px;
-        margin-bottom: 40px;
+    #books,
+    #authors {
+        padding: 10px
     }
 
-    .profile-info {
-        height: 0%;
-        width: 85%;
-    }
-}
-
-@media only screen and (min-width: 600px) {
-
-
-    .navBar {
-        height: 15%;
-        width: 100%;
-        margin-bottom: 0;
+    .author-info,
+    .book-info {
+        text-align: center;
     }
 
-    .pages-row {
-        height: 85%;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 20px;
-        margin-left: 5px;
+    .delete,
+    #search-dropdown-dots {
+        visibility: hidden;
     }
 
-    #newLayout {
-        margin-top: 0;
-        margin-bottom: 30px;
+    .booklists-section {
+        padding: 10px;
+    }
+
+    .profile-picture {
+        width: 80px;
+        height: 80px;
     }
 
     #edit-Profile {
-        height: 70%;
-        width: 60%;
-        padding: 20px;
-        margin-top: 5px;
+        height: auto;
+        width: 95%;
+        margin: 0;
     }
 
-    #usernameProfile {
-        font-size: 1.25em;
-        color: black;
-        padding-left: 20px;
+    #author-icon {
+        height: 30%;
+        width: 30vh;
+        border-radius: 50%;
+        align-self: center;
     }
 
-    .bio-container {
-        color: Black;
-        flex-grow: 1;
-        margin-left: 60px;
-        text-align: left;
-        font-size: 1em;
-        padding-left: 20px;
+}
+
+@media only screen and (min-width: 375px) {
+    .navBar {
+        height: 23%;
+    }
+
+    .page-content {
+        height: 77%;
+    }
+
+    .routers {
+        font-size: 17px;
+    }
+}
+
+@media only screen and (min-width: 425px) {
+    .navBar {
+        height: 23%;
+    }
+
+    .page-content {
+        height: 77%;
+    }
+}
+
+@media only screen and (min-width: 555px) {
+    .navBar {
+        height: 15%;
+    }
+
+    .page-content {
+        height: 85%;
+    }
+
+    .routers {
+        font-size: 17px;
+    }
+
+    #author-icon {
+        height: 30%;
+        width: 30vh;
+        border-radius: 50%;
+        align-self: center;
+    }
+}
+
+@media only screen and (min-width: 604px) {
+    .navBar {
+        height: 15%
+    }
+
+    .page-content {
+        height: 85%;
+        padding-bottom: 10px;
+    }
+
+    .delete,
+    #search-dropdown-dots {
+        visibility: visible;
+    }
+
+    .author-info,
+    .book-info {
+        text-align: start;
     }
 
 }
 
 @media only screen and (min-width: 768px) {
+
     .navBar {
-        height: 15%;
-        width: 100%;
-        margin-bottom: 0;
-    }
-
-    .pages-row {
-        height: 85%;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-
-    }
-
-    .routers {
-        font-size: 20px;
-    }
-
-    .homeTitle {
-        font-size: 28px;
-        margin-top: 20px;
-    }
-
-    .appDescription {
-        font-size: 18px;
-    }
-
-    .default-container {
         height: auto;
-        width: 50%;
-    }
-
-    #signup-container {
-        height: auto;
-        width: 50%;
-    }
-
-    #login-container {
-        height: 80%;
-        width: 45%;
-    }
-
-    #bookPage,
-    #authorPage {
-        padding-left: 40px;
-    }
-
-    .createAuthorButtons,
-    .createBookButtons {
         margin-bottom: 15px;
     }
 
-    .profile-info {
-        height: 30%;
-        width: 100%;
-        margin-left: 10px;
-    }
-
-    .booklists-section {
-        height: 90%;
-        width: 100%;
-        margin-left: 10px;
-        margin-bottom: 0;
-    }
-
-    .profileBar {
-        height: 80%;
-    }
-
-    .userBio {
-        font-size: 30px;
-    }
-
-    .booklist {
-        margin-top: 10px;
-        height: 25%;
-    }
-
-    .booklists-section {
-        height: auto;
-    }
-
-}
-
-@media only screen and (min-width: 1024px) {
-    .navBar {
-        height: auto;
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    .pages-row {
-        height: 100%;
-        width: 100%;
+    .page-content {
+        height: 84%;
     }
 
     .routers {
-        font-size: 22px;
+        font-size: 18px;
     }
 
-    .homeTitle {
-        margin-top: 20px;
-        font-size: 25px;
+    .home-description {
+        margin-top: 25px;
     }
 
-    .appDescription {
-        font-size: 20px;
-    }
-
-    .default-container {
-        height: auto;
-        width: 50%;
+    .home-text {
+        font-size: 15px;
     }
 
     #signup-container {
         height: auto;
-        width: 40%;
-        margin-top: 20px;
+        width: 60%;
     }
 
     #login-container {
+        height: auto;
+        width: 50%;
+    }
+
+    .bio,
+    .username,
+    #usernameProfile,
+    .booklist-title,
+    .scrollable-booklist {
+        font-size: 20px;
+    }
+
+    #edit-Profile {
+        height: auto;
+        width: 60%;
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+
+    .navBar {
+        height: 10%;
+    }
+
+    .page-content {
         height: 80%;
+    }
+
+    .routers,
+    .home-text {
+        font-size: 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    #signup-container,
+    #login-container,
+    #edit-Profile {
+        height: auto;
         width: 40%;
     }
 
-    #bookPage,
-    #authorPage {
-        margin-left: 30px;
+    #books,
+    #authors {
+        padding-left: 20px;
     }
 
-    .profile-info {
-        height: auto;
-    }
-
-    .booklists-section {
-        height: auto;
+    .profile-picture {
+        width: 100px;
+        height: 100px;
     }
 }
 
 @media only screen and (min-width: 1440px) {
     .navBar {
-        height: auto;
-        width: 100%;
+        height: 5%;
     }
 
-    .pages-row {
-        height: 100%;
-        width: 100%;
-    }
-
-    .routers {
-        font-size: 25px;
-    }
-
-    .homeTitle {
-        margin-top: 20px;
+    h1 {
         font-size: 30px;
-
     }
 
-    .appDescription {
+    [variant|="dark"] {
         font-size: 20px;
     }
 
-    #signup-container {
-        height: auto;
-        width: 35%;
-        margin-top: 20px;
-    }
-
-    #login-container {
-        height: 70%;
-        width: 30%;
-    }
-
-    #bookPage,
-    #authorPage {
-        margin-left: 30px;
-    }
-
-    .profile-info {
-        height: auto;
-        margin-left: 20px;
-        width: 99%;
-        margin-bottom: 5px;
-    }
-
-    .booklists-section {
-        height: auto;
-        margin-left: 20px;
-    }
-
-    #usernameProfile {
-        font-size: 40px;
-    }
-}
-
-@media only screen and (min-width: 2560px) {
-    .navBar {
-        height: 5%;
-        width: 100%;
-    }
-
-    .pages-row {
-        display: grid;
-        height: 100%;
-        width: 100%;
-    }
-
-    .routers {
-        font-size: 40px;
-    }
-
-    .homeTitle {
-        font-size: 55px;
-
-    }
-
-    .appDescription {
-        font-size: 40px;
-    }
-
-    .title {
-        font-size: 70px;
-        font-weight: bold;
-        margin-bottom: 20px;
+    .routers,
+    .home-text,
+    .bio,
+    .username,
+    #usernameProfile,
+    .booklist-title,
+    .scrollable-booklist {
+        font-size: 22px;
     }
 
     .default-container {
-        font-size: 40px;
+        font-size: 20px;
     }
 
+    #login-container,
     #signup-container {
-        height: auto;
         width: 35%;
-        margin-top: 20px;
-        padding: 30px;
-
     }
 
-    #login-container {
-        height: 65%;
-        width: 30%;
-        padding: 40px;
-    }
-
-    .title {
-        font-size: 60px;
-        margin-bottom: 20px;
-    }
-
-    #bookPage,
-    #authorPage {
-        margin-left: 30px;
-    }
-
-    .createBooks,
-    .createAuthors,
-    .specificBook,
-    .specificAuthor {
-        font-size: 40px;
-        padding: 30px
-    }
-
-    #name,
-    #author,
-    #isbn,
-    #synopsis,
-    #genre,
-    #date,
-    #books,
-    #bio,
-    #deathdate,
-    #birthdate,
-    #username,
-    #password,
-    #email,
-    #button,
-    #specificButton {
-        font-size: 40px
-    }
-
-    #button {
-        margin-top: 40px;
-    }
-
-    .profile-info {
-        height: 25%;
-        width: 100%;
-        margin-left: 10px;
-    }
-
-    .profileBar {
-        height: 80%;
-    }
-
-    .profile-info {
-        height: 35%;
-    }
-
-    .userBio {
-        font-size: 50px;
-    }
-
-    #usernameProfile {
-        font-size: 50px;
-    }
-
-    .booklist-title {
-        font-size: 30px;
-    }
-
-    .scrollable-booklist {
-        font-size: 30px;
-    }
 }

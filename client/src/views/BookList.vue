@@ -1,23 +1,34 @@
 <template>
   <div>
-    <div class="booklists-section">
-      <div class="d-flex justify-content-between align-items-center">
-        <h3>{{ bookList.name }}</h3>
-        <b-button variant="dark" class="btn_message" @click="showModal = true">Add Book</b-button>
+    <div class="booklists-section mt-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3 class="created-booklist">{{ bookList.name }}</h3>
+        <b-button p-2 variant="dark" class="btn_message" @click="showModal = true">Add Book</b-button>
       </div>
 
       <div>
         <div class="booklist" v-for="book in bookList.books" :key="book._id">
           <div class="d-flex justify-content-between align-items-center">
             <div class="book-details">
-              <div class="booklist-title">{{ book.name }}</div>
-              <div class="book-author">{{ getAuthorNames(book.authors) }}</div>
+              <div class="booklist-title">
+                <router-link style="text-decoration: none; color: #1F4529;" :to="`/book/${book.isbn}`">
+                  {{ book.name }}
+                </router-link></div>
+              <div class="book-author" v-for="author in book.authors" :key="author.fullname">
+                <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
+                  {{ author.fullname }}
+                </router-link>
+              </div>
               <div class="book-publication-date">{{ formatDate(book.publication_date) }}</div>
               <div class="book-genre">{{ getGenres(book.genre) }}</div>
-              <div class="book-synopsis">{{ book.synopsis }}</div>
+              <div class="book-synopsis">
+                <div v-for="(paragraph, index) in book.synopsis" :key="index" class="book-synopsis-paragraph">
+                  {{ paragraph }}
+                </div>
+              </div>
             </div>
             <b-dropdown id="dropdown-dots" right text="⋮" variant="link" boundary="viewport">
-              <b-dropdown-item @click="deleteBook(book.isbn)">Delete</b-dropdown-item>
+              <b-dropdown-item @click="deleteBook(book.isbn)">Remove</b-dropdown-item>
             </b-dropdown>
           </div>
         </div>
@@ -28,6 +39,14 @@
           <label for="isbn">Enter ISBN</label>
           <input type="text" class="form-control" v-model="newBookIsbn" id="isbn" placeholder="Enter ISBN">
         </div>
+      </b-modal>
+
+      <b-modal v-model="isAddErrorVisible" title="Error Adding Book" @hide="clearErrorMessage" ok-only>
+        <p class="my-2">{{ message }}</p>
+      </b-modal>
+
+      <b-modal v-model="isDeleteErrorVisible" title="Error Deleting Book" @hide="clearErrorMessage" ok-only>
+        <p class="my-2">{{ message }}</p>
       </b-modal>
 
     </div>
@@ -44,9 +63,11 @@ export default {
         name: '',
         books: []
       },
-      message: '',
+      newBookIsbn: '',
       showModal: false,
-      newBookIsbn: ''
+      isDeleteErrorVisible: false,
+      isAddErrorVisible: false,
+      message: ''
     }
   },
   async mounted() {
@@ -60,7 +81,6 @@ export default {
 
         if (this.bookList.books.length > 0) {
           console.log(this.bookList.books)
-          this.message = 'Booklist loaded successfully'
         } else {
           this.message = 'No books found in this list'
         }
@@ -80,7 +100,12 @@ export default {
         this.newBookIsbn = ''
       } catch (error) {
         console.error('Error adding the book', error)
-        this.message = 'Error adding the book'
+        if (error.response && error.response.data.error === 'Book already included') {
+          this.message = 'This book is already in the list.'
+        } else {
+          this.message = 'Failed to add the book. Please try again later.'
+        }
+        this.isAddErrorVisible = true
       }
     },
     async deleteBook(bookIsbn) {
@@ -91,9 +116,11 @@ export default {
         this.message = 'Book deleted successfully'
       } catch (error) {
         console.error('Error deleting the book', error)
-        this.message = 'Error deleting the book'
+        this.message = 'Failed to remove the book. Please try again later.'
+        this.isDeleteErrorVisible = true
       }
     },
+
     formatDate(date) {
       const formattedDate = new Date(date).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -115,6 +142,12 @@ export default {
         return genres.join(', ')
       }
       return 'Unknown Genre'
+    },
+
+    clearErrorMessage() {
+      this.message = ''
+      this.isAddErrorVisible = false
+      this.isDeleteErrorVisible = false
     }
   }
 }

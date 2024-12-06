@@ -1,5 +1,5 @@
 <template>
-  <form id="form" class="mt-0 createBooks">
+  <form class="mt-0 default-container createBooks">
     <b-form-group label="Book Name:" label-for="name"></b-form-group>
     <b-form-input class="mb-1"
       id="name"
@@ -8,18 +8,25 @@
       required>
     </b-form-input>
 
-    <b-form-group label="Author:" label-for="author"></b-form-group>
+    <b-form-group label="Author ID:" label-for="author"></b-form-group>
     <b-form-input class="mb-1"
       id="author"
-      v-model="bookData.author"
+      v-model="bookData.authors"
+      required>
+    </b-form-input>
+
+    <b-form-group label="Book ISBN:" label-for="isbn"></b-form-group>
+    <b-form-input class="mb-1"
+      id="isbn"
+      v-model="bookData.isbn"
       type="text"
       required>
     </b-form-input>
 
-    <b-form-group label="Book isbn:" label-for="isbn"></b-form-group>
+    <b-form-group label="Book Cover Image:" label-for="image"></b-form-group>
     <b-form-input class="mb-1"
-      id="isbn"
-      v-model="bookData.isbn"
+      id="image"
+      v-model="bookData.image"
       type="text"
       required>
     </b-form-input>
@@ -32,7 +39,7 @@
       required>
     </b-form-input>
 
-    <b-form-group label="Publication date:" label-for="date"></b-form-group>
+    <b-form-group label="Publication Date:" label-for="date"></b-form-group>
     <b-form-input class="mb-1"
       id="date"
       v-model="bookData.publication_date"
@@ -41,7 +48,7 @@
       placeholder="yyyy-mm-dd">
     </b-form-input>
 
-    <b-form-group label="Synopisis:" label-for="synopsis"></b-form-group>
+    <b-form-group label="Synopsis:" label-for="synopsis"></b-form-group>
     <b-form-input class="mb-1"
       id="synopsis"
       v-model="bookData.synopsis"
@@ -49,12 +56,12 @@
     </b-form-input>
 
     <b-row class="mt-4">
-        <b-col>
-          <b-button id="button" class="mb-3" size="lg" variant="dark" @click="createBook">Create Book</b-button>
-        </b-col>
-        <b-col>
-          <b-button id="button" size="lg" variant="dark" @click="updateBook">Update Book</b-button>
-        </b-col>
+      <b-col class="d-flex justify-content-center">
+        <b-button size="lg" variant="dark" @click="createBook">Create Book</b-button>
+      </b-col>
+      <b-col class="d-flex justify-content-center">
+        <b-button size="lg" variant="dark" @click="updateBook">Update Book</b-button>
+      </b-col>
     </b-row>
     <p class="fw-bold mt-3 mb-0 d-flex justify-content-center">{{ message }}</p>
   </form>
@@ -71,8 +78,9 @@ export default {
       books: [],
       bookData: {
         name: '',
-        author: '',
+        authors: [],
         isbn: '',
+        image: '',
         genre: '',
         publication_date: '',
         synopsis: ''
@@ -86,8 +94,9 @@ export default {
         console.log(this.bookData)
         const response = await Api.post('/books/v1', {
           name: this.bookData.name,
-          author: this.bookData.author,
+          authors: this.bookData.authors,
           isbn: this.bookData.isbn,
+          image: this.bookData.image,
           genre: this.bookData.genre,
           publication_date: this.bookData.publication_date,
           synopsis: this.bookData.synopsis

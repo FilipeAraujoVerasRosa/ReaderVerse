@@ -77,6 +77,8 @@ The system provides a platform for readers to stay up-to-date with the book(ish)
 
 ## Teaser (MS3)
 
+![Teaser Resubmission](./images/Group11-%20Teaser%20Resubmission.png)
+
 ### Credits
 
 Profile icon: <a href="https://www.vecteezy.com/free-vector/people-icon">People Icon Vectors by Vecteezy</a>

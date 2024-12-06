@@ -27,7 +27,6 @@ var authorSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: 'Book'
     }]
-    // What about image?
 
 });
 

@@ -1,5 +1,5 @@
 <template>
-    <b-container fluid class="mt-3 default-container" id="edit-Profile">
+    <b-container fluid class="mt-2 default-container" id="edit-Profile">
       <h1 style="text-align: center;">Edit Profile</h1>
       <b-form @submit.prevent="submitChanges">
         <b-form-group class="m-1" label="Name" label-for="name" label-align-sm="left">
@@ -38,7 +38,7 @@
         </b-form-group>
 
         <div class="d-flex justify-content-center mt-3">
-          <b-button size="lg" type="submit" variant="dark">Save Changes</b-button>
+          <b-button p-2 type="submit" variant="dark">Save Changes</b-button>
         </div>
       </b-form>
       <p>{{ postMessage }}</p>

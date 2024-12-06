@@ -1,6 +1,6 @@
 <template>
-  <b-container fluid class="default-container" id="signup-container">
-    <h1 class="title">Sign up here</h1>
+  <b-container fluid class="default-container mt-3" id="signup-container">
+    <h1>Sign up here</h1>
     <b-form @submit.prevent="submitForm">
       <b-form-group class="mb-1" label="Username" label-for="username" label-align-sm="left">
         <b-form-input
@@ -31,20 +31,38 @@
         ></b-form-input>
       </b-form-group>
 
-      <b-form-group class="mb-1" label="Name" label-for="name">
+      <b-form-group class="mb-4" label="Name" label-for="name">
         <b-form-input
           id="name"
           v-model="name"
           required
           placeholder="Enter your name"
         ></b-form-input>
-      </b-form-group><br>
+      </b-form-group>
+
+      <b-form-group class="mb-3" label="Sign up as Admin" label-for="is-admin">
+        <b-form-checkbox id="is-admin" v-model="isAdmin">
+          Register as Admin
+        </b-form-checkbox>
+      </b-form-group>
+
+      <b-form-group v-if="isAdmin" class="mb-4" label="Admin Secret" label-for="admin-secret">
+        <b-form-input
+          id="admin-secret"
+          v-model="adminSecret"
+          type="password"
+          required
+          placeholder="Enter the admin secret"
+        ></b-form-input>
+      </b-form-group>
 
       <b-row>
-        <b-col class="d-flex justify-content-center">
-          <b-button id="button" size="lg" type="submit" variant="dark">Sign up</b-button>
+        <b-col class="d-flex justify-content-center mb-2">
+          <b-button v-b-modal.signup-modal size="lg" type="submit" variant="dark">Sign up</b-button>
         </b-col>
-        <b-col>
+      </b-row>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
           <p v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
@@ -63,29 +81,34 @@ export default {
       username: '',
       password: '',
       email: '',
-      name: ''
+      name: '',
+      isAdmin: false,
+      adminSecret: ''
     }
   },
   methods: {
     async submitForm() {
       try {
-        const response = await Api.post('/users/v1/register', {
+        const payload = {
           username: this.username,
           password: this.password,
           email: this.email,
           name: this.name,
-          followers: 0,
-          bio: ''
-        })
+          isAdmin: this.isAdmin,
+          adminSecret: this.isAdmin ? this.adminSecret : null
+        }
+
+        const response = await Api.post('/users/v1', payload)
         this.users.push(response.data)
-        this.message = 'User created successfully!'
+        this.message = 'User registered successfully!'
       } catch (error) {
         console.log(error)
-        this.message = 'Error creating user'
+        this.message = error.message
       }
     }
   }
 }
+
 </script>
 
 <style>

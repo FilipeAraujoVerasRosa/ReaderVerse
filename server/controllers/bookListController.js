@@ -6,11 +6,23 @@ const createBookList = async function (req, res) {
     try {
 
         const username = req.params.username;
-        const user = await User.findOne({ "username": username });
+        const { name } = req.body;
+
+        if (!name || name.trim() === "") {
+            return res.status(400).json({ message: "Booklist name cannot be empty" });
+        }
+
+        const user = await User.findOne({ "username": username }).populate('bookLists');
         if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
         console.log(req.body);
+
+        const duplicate = user.bookLists.some((bookList) => bookList.name === name);
+
+        if (duplicate) {
+            return res.status(400).json({ message: 'A booklist with this name already exists.' });
+        }
 
         const bookList = new BookList(req.body);
         await bookList.save();
@@ -123,6 +135,11 @@ const updateListName = async function (req, res) {
         console.log(req.params);
         const username = req.params.username;
         const listId = req.params._bookListsId;
+        const newName = req.body.name;
+
+        if (!newName || newName.trim() === "") {
+            return res.status(400).json({ message: "Booklist name cannot be empty" });
+        }
 
         const user = await User.findOne({ "username": username }).populate('bookLists');
 
@@ -133,7 +150,13 @@ const updateListName = async function (req, res) {
         const updatedList = user.bookLists.find(bookList => bookList._id.toString() === listId);
         console.log(updatedList);
 
-        updatedList.name = req.body.name;
+        const duplicate = user.bookLists.some((bookList) => bookList.name === newName);
+
+        if (duplicate) {
+            return res.status(400).json({ message: 'A booklist with this name already exists.' });
+        }
+
+        updatedList.name = newName;
         await updatedList.save();
 
         return res.status(200).json(updatedList);

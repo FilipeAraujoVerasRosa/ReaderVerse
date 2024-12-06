@@ -1,16 +1,16 @@
 <template>
   <b-container class="default-container" id="login-container">
-    <h1 class="title">Login here</h1>
+    <h1>Login here</h1>
     <b-form @submit.prevent="submitForm(username)">
-      <b-form-group label="Username" label-for="username" label-align>
+      <b-form-group class="mb-3" label="Username" label-for="username" label-align>
         <b-form-input
           id="username"
           v-model="username"
           required
           placeholder="Enter your username"
-        ></b-form-input><br>
+        ></b-form-input>
       </b-form-group>
-      <b-form-group label="Password" label-for="password">
+      <b-form-group class="mb-2" label="Password" label-for="password">
         <b-form-input
           id="password"
           type="password"
@@ -21,11 +21,13 @@
       </b-form-group>
 
       <b-row>
-        <b-col class="d-flex justify-content-center">
-          <b-button id="button" size="lg" type="submit" variant="dark">Log in</b-button>
+        <b-col class="d-flex justify-content-center mb-3">
+          <b-button v-b-modal.login-modal size="lg" type="submit" variant="dark">Log in</b-button>
         </b-col>
-        <b-col>
-          <p class="text-justify" v-if="message">{{ message }}</p>
+      </b-row>
+      <b-row>
+        <b-col class="d-flex justify-content-center">
+          <p v-if="message">{{ message }}</p>
         </b-col>
       </b-row>
 
@@ -41,7 +43,8 @@ export default {
     return {
       message: '',
       username: '',
-      password: ''
+      password: '',
+      visibleModal: false
     }
   },
   methods: {
@@ -53,16 +56,18 @@ export default {
 
         })
 
-        const { token } = response.data
+        const { token, user } = response.data
         console.log(response.data)
         localStorage.setItem('authToken', token)
-        localStorage.setItem('currentUser', this.username)
+        localStorage.setItem('currentUser', user.username)
+        localStorage.setItem('isAdmin', user.isAdmin)
 
-        this.message = 'Logged in successfully'
+        this.$emit('login')
+
         this.$router.push('/profile')
       } catch (error) {
-        console.error(error)// Shows the error details in the console
-
+        console.error(error)
+        this.visibleModal = true
         this.message = 'Username or password incorrect'
         console.log(error.message)
       }

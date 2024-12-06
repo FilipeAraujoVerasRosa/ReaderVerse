@@ -5,11 +5,13 @@ import Books from './views/Books.vue'
 import Authors from './views/Authors.vue'
 import SignUp from './views/SignUp.vue'
 import BookList from './views/BookList.vue'
-import TBRList from './views/TBRList.vue'
-import CurrentReadList from './views/CurrentReadList.vue'
 import Users from './views/Users.vue'
 import Profile from './views/Profile.vue'
 import Login from './views/Login.vue'
+import BookPage from './views/BookPage.vue'
+import AuthorPage from './views/AuthorPage.vue'
+import Search from './views/Search.vue'
+import ServerError from './views/ServerError.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -17,6 +19,8 @@ const routes = [
   { path: '/authors', name: 'authors', component: Authors },
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/users', name: 'users', component: Users },
+  { path: '/search', name: 'search', component: Search },
+  { path: '/server-error', name: 'ServerError', component: ServerError },
   {
     path: '/profile',
     name: 'profile',
@@ -36,16 +40,14 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    path: '/:username/tbrList',
-    name: 'TBRList',
-    component: TBRList,
-    meta: { requiresAuth: true }
+    path: '/book/:bookIsbn',
+    name: 'BookPage',
+    component: BookPage
   },
   {
-    path: '/:username/currentReadList',
-    name: 'CurrentReadList',
-    component: CurrentReadList,
-    meta: { requiresAuth: true }
+    path: '/author/:authorId',
+    name: 'AuthorPage',
+    component: AuthorPage
   },
   { path: '/login', name: 'login', component: Login }
 ]

@@ -1,0 +1,97 @@
+<template>
+  <b-container>
+    <div class="profile-info mt-4">
+      <b-row class="profileBar">
+        <b-col cols="sm-2 d-flex justify-content-center align-self-center">
+          <div class="profile-picture">
+            <b-img id="icon" src="/images/user_icon_001.jpg" fluid></b-img>
+          </div>
+        </b-col>
+        <b-col cols="sm-10 mt-2">
+          <div class="bio">
+            <h2 class="username" style="place-self: center; font-size: larger;" >{{ author.fullname }}</h2>
+            <p class="userBio">Bio <br>{{ author.bio }}</p>
+            <p>Birthdate <br>{{ formatDate(author.birthdate) }}</p>
+            <p v-if="author.deathdate">Death date <br>{{ formatDate(author.deathdate) }}</p>
+          </div>
+        </b-col>
+      </b-row>
+    </div>
+      <div class="booklists-section">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h3 class="booklist-title">Books:</h3>
+        </div>
+        <div v-for="book in author.books" :key="book._id" class="booklist">
+          <div class="d-flex justify-content-between align-items-center">
+            <p>
+              <router-link style="text-decoration: none; font-size: 20px; color: #1F4529;" :to="`/book/${book.isbn}`">
+                {{ book.name }}
+              </router-link><br>
+              <span v-for="(paragraph, index) in book.synopsis" :key="index"> {{ paragraph }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+  </b-container>
+</template>
+
+<script>
+import { Api } from '@/Api'
+
+export default {
+  data() {
+    return {
+      author: {
+        fullname: '',
+        birthdate: '',
+        deathdate: '',
+        bio: '',
+        books: []
+      },
+      message: ''
+    }
+  },
+  async mounted() {
+    await this.fetchAuthorData()
+  },
+  methods: {
+    async fetchAuthorData() {
+      try {
+        const response = await Api.get(`/authors/v1/${this.$route.params.authorId}/books`)
+        this.author = response.data
+        console.log(this.author)
+
+        if (this.author > 0) {
+          console.log(this.author)
+          this.message = 'Author loaded successfully'
+        } else {
+          this.message = 'No author found'
+        }
+
+        if (this.author.books > 0) {
+          console.log(this.author.books)
+          this.message = 'Books loaded successfully'
+        } else {
+          this.message = 'No books found'
+        }
+      } catch (error) {
+        console.error(error)
+        this.message = 'Error fetching book'
+      }
+      console.log(this.message)
+    },
+    formatDate(date) {
+      const formattedDate = new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
+      return formattedDate
+    }
+  }
+}
+</script>
+
+<style>
+@import '../global.css';
+</style>

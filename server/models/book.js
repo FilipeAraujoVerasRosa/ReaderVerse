@@ -25,14 +25,18 @@ var bookSchema = new Schema({
         required: true,
     },
 
+    image: {
+        type: String
+    },
+
     publication_date: {
         type: Date,
         required: true
     },
 
     synopsis: {
-        type: String,
-        default: "No synopsis available yet."
+        type: [String],
+        default: ["No synopsis available yet."]
     }
 
 });
