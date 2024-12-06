@@ -12,9 +12,9 @@ const {
 
 router.get('/users/:username', getReviewsByUser);
 router.get('/books/:bookIsbn', getReviewsByBook);
-router.post('/:username/:bookIsbn', createReview);
-router.get('/:username/:bookIsbn', getReviewByUserAndBook);
-router.patch('/:username/:bookIsbn', updateReview);
-router.delete('/:username/:bookIsbn', deleteReview);
+router.post('/users/:username/books/:bookIsbn', createReview);
+router.get('/users/:username/books/:bookIsbn', getReviewByUserAndBook);
+router.patch('/users/:username/books/:bookIsbn', updateReview);
+router.delete('/users/:username/books/:bookIsbn', deleteReview);
 
 module.exports = router;

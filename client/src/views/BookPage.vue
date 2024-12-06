@@ -138,6 +138,7 @@ export default {
     async fetchReviews() {
       try {
         const response = await Api.get(`/reviews/v1/books/${this.$route.params.bookIsbn}`)
+        console.log(response.data)
         const currentUser = localStorage.getItem('currentUser')
         this.reviews = response.data
 
@@ -163,7 +164,7 @@ export default {
           reviewText: this.newReviewText,
           rating: this.newReviewRating
         }
-        await Api.post(`/reviews/v1/${username}/${this.$route.params.bookIsbn}`, reviewData)
+        await Api.post(`/reviews/v1/users/${username}/books/${this.$route.params.bookIsbn}`, reviewData)
         this.newReviewText = ''
         this.newReviewRating = ''
         await this.fetchReviews()
