@@ -74,6 +74,7 @@ The system provides a platform for readers to stay up-to-date with the book(ish)
 ### Entity-Relationship (ER) Diagram
 
 ![ER Diagram](./images/er_diagram.png)
+![Teaser Resubmission](./images/Group%2011%20-%20Resubmission.png)
 
 ## Teaser (MS3)
 
