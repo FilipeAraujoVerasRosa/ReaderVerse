@@ -11,7 +11,7 @@
           <div class="d-flex justify-content-between align-items-center">
             <div class="book-details">
               <div class="booklist-title">
-                <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+                <router-link style="text-decoration: none; color: #1F4529;" :to="`/book/${book.isbn}`">
                   {{ book.name }}
                 </router-link></div>
               <div class="book-author" v-for="author in book.authors" :key="author.fullname">
