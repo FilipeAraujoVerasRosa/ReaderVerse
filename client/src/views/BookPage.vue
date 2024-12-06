@@ -16,7 +16,7 @@
 
       <b-col sm="9" class="booklist">
         <div class="book-details">
-          <div class="booklist-title">{{ book.name }}</div>
+          <div class="booklist-title" style="color: black;">{{ book.name }}</div>
           <div class="book-author">
             <span v-for="(author, index) in book.authors" :key="author._id">
               <router-link style="text-decoration: none; color: inherit;" :to="`/author/${author._id}`">
@@ -129,6 +129,7 @@ export default {
       try {
         const response = await Api.get(`/books/v1/${this.$route.params.bookIsbn}`)
         this.book = response.data
+        console.log(this.book)
 
         if (this.book > 0) {
           console.log(this.books)

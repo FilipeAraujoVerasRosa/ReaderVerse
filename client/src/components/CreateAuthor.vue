@@ -37,7 +37,7 @@
     <b-form-group label="Books:" label-for="books"></b-form-group>
     <b-form-input class="mb-1"
       id="books"
-      v-model="authorData.books"
+      v-model="authorData.booksInput"
       type="text"
       required>
     </b-form-input>
@@ -68,6 +68,7 @@ export default {
         birthdate: '',
         deathdate: '',
         bio: '',
+        booksInput: '',
         books: []
       },
       message: ''
@@ -76,6 +77,8 @@ export default {
   methods: {
     async createAuthor() {
       try {
+        this.authorData.books = this.authorData.booksInput.split(',').map(bookId => bookId.trim())
+
         console.log(this.authorData)
         const response = await Api.post('/authors/v1', {
           author: this.authorData,
@@ -85,6 +88,8 @@ export default {
           bio: this.authorData.bio,
           books: this.authorData.books
         })
+        console.log(this.authorData)
+        console.log(response)
         this.authors.push(response.data)
         this.message = 'Author created successfully!'
       } catch (error) {
@@ -94,6 +99,8 @@ export default {
     },
     async updateAuthor() {
       try {
+        this.authorData.books = this.authorData.booksInput.split(',').map(bookId => bookId.trim())
+
         console.log(this.authorData)
         await Api.patch(`/authors/v1/name/${this.authorData.fullname}`, {
           author: this.authorData,

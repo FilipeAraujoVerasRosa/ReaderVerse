@@ -23,7 +23,7 @@
                 <b-col md="10">
                   <p>
                     <span>
-                      <router-link style="text-decoration: none; color: green;" :to="`/book/${book.isbn}`">
+                      <router-link style="text-decoration: none; color: darkgreen;" :to="`/book/${book.isbn}`">
                         {{ book.name }}
                       </router-link>
                     </span>

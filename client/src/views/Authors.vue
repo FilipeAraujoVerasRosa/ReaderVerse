@@ -22,7 +22,7 @@
               <b-row>
                 <b-col md="10">
                   <p><span>
-                    <router-link style="text-decoration: none; color: green;" :to="`/author/${author._id}`">
+                    <router-link style="text-decoration: none; color: darkgreen;" :to="`/author/${author._id}`">
                       {{ author.fullname }}
                     </router-link>
                   </span> - {{ author.bio }}

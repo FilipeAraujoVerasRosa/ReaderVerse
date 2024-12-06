@@ -41,7 +41,7 @@
 
         <div class="scrollable-booklist">
           <div class="book" v-for="book in bookList.books" :key="book._id">
-            <router-link style="text-decoration: none; color: inherit;" :to="`/book/${book.isbn}`">
+            <router-link style="text-decoration: none; color: #1F4529;" :to="`/book/${book.isbn}`">
               {{ book.name }}
             </router-link>
           </div><br>

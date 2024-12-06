@@ -79,7 +79,7 @@ const deleteAllBooks = async function (req, res) {
 const getBookById = async function (req, res) {
     try {
         const isbn = req.params.isbn;
-        const book = await Book.findOne({ "isbn": isbn }).populate('authors', 'fullname').exec();
+        const book = await Book.findOne({ "isbn": isbn }).populate('authors');
 
         if (!book) {
             return res.status(404).json({ message: 'Book not found' });
@@ -154,7 +154,7 @@ const patchBook = async function (req, res) {
         }
 
         updatedBook.name = (req.body.name || updatedBook.name);
-        updatedBook.author = (req.body.author || updatedBook.author);
+        updatedBook.authors = (req.body.authors || updatedBook.authors);
         updatedBook.isbn = (req.body.isbn || updatedBook.isbn);
         updatedBook.genre = (req.body.genre || updatedBook.genre);
         updatedBook.publication_date = (req.body.publication_date || updatedBook.publication_date);

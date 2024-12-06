@@ -24,11 +24,10 @@
         <div v-for="book in author.books" :key="book._id" class="booklist">
           <div class="d-flex justify-content-between align-items-center">
             <p>
-              <span>
-                <router-link style="text-decoration: none; color: black;" :to="`/book/${book.isbn}`">
-                  {{ book.name }}
-                </router-link>
-              </span> :   <span v-for="(paragraph, index) in book.synopsis" :key="index"> {{ paragraph }}</span>
+              <router-link style="text-decoration: none; font-size: 20px; color: #1F4529;" :to="`/book/${book.isbn}`">
+                {{ book.name }}
+              </router-link><br>
+              <span v-for="(paragraph, index) in book.synopsis" :key="index"> {{ paragraph }}</span>
             </p>
           </div>
         </div>
