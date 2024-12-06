@@ -17,7 +17,7 @@
       <b-row class="mt-3">
         <b-col cols="sm-12" class="buttons d-flex justify-content-end">
           <b-button p-2 variant="dark" class="edit-button" @click="goToEditProfile">Edit Profile</b-button>
-          <b-button p-2 variant="dark" class="logout-button ml-2" @click="logout">Log out</b-button>
+          <b-button p-2 variant="dark" class="logout-button ml-2" @click="this.$refs.logoutModal.show()">Log out</b-button>
         </b-col>
       </b-row>
     </div>
@@ -80,6 +80,16 @@
             placeholder="Enter new booklist name"
           />
         </div>
+      </b-modal>
+
+      <b-modal
+        id="logout-modal"
+        ref="logoutModal"
+        title="Logging Out"
+        ok-title="Log Out"
+        @ok="logout"
+      >
+        <p class="my-2">Are you sure?</p>
       </b-modal>
 
     </div>
